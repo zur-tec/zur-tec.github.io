@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחשבון צריכת חשמל לשבת | צור מערכות</title>
+<meta name="description" content="בחרו את המכשירים שפועלים אצלכם בשבת וקבלו הערכה של גודל המערכת: מצברים וממיר.">
+<meta property="og:title" content="מחשבון צריכת חשמל לשבת | צור מערכות">
+<meta property="og:description" content="בחרו את המכשירים שפועלים אצלכם בשבת וקבלו הערכה של גודל המערכת: מצברים וממיר.">
+<meta property="og:image" content="https://zur-tec.com/assets/icon-512.png">
+<meta name="theme-color" content="#060709">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/zur.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/symbol.svg" alt=""><span>צור</span></a>
+<nav class="nav" aria-label="ניווט ראשי"><a href="/מצברים/">מצברים</a><a href="/מערכות-סולאריות/">מערכות סולאריות</a><a href="/מחשבון/" aria-current="page">מחשבון</a><a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/אודות/">אודות</a><a href="/צור-קשר/">צור קשר</a></nav>
+<a class="phone" href="tel:026447181">02.644.71.81</a>
+<details class="menu"><summary>תפריט</summary><div class="menu-list"><a href="/">דף הבית</a><a href="/מצברים/">מצברים</a><a href="/מערכות-סולאריות/">מערכות סולאריות</a><a href="/מחשבון/">מחשבון</a><a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/אודות/">אודות</a><a href="/צור-קשר/">צור קשר</a><a href="tel:026447181" style="direction:ltr;text-align:right;color:#E6C992">02.644.71.81</a></div></details>
+</div></header>
+<main>
+
+<section class="page-head wrap"><p class="label">בחשבון פשוט</p><h1 class="hero-title" style="font-size:clamp(44px,6.5vw,88px);margin-top:14px">כמה חשמל אתם<br>צריכים לשבת?</h1>
+<p class="lead">בחרו את המכשירים שעובדים אצלכם בשבת. המקרר, המקפיא והתאורה כבר ברשימה, ואפשר למחוק או להוסיף.</p></section>
+<section class="wrap calc" style="padding-top:56px">
+<div class="box" style="padding:32px"><div class="tablewrap"><table>
+<thead><tr><th style="min-width:200px">מכשיר</th><th>כמות</th><th>הספק (וואט)</th><th>שעות בשבת</th><th>אחוז פעילות</th><th>קוט״ש</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="btns" style="margin-top:20px"><button class="btn" type="button" id="add">+ הוספת מכשיר</button><button class="btn" type="button" id="reset">התחלה מחדש</button></div></div>
+<div class="result" aria-live="polite">
+<div class="card"><p class="label">צריכה בשבת</p><div class="big" id="kwh">0 <small>קוט״ש</small></div><p class="muted" style="font-size:14px">כולל 20% מרווח לפריקה בטוחה של המצברים</p></div>
+<div class="card"><p class="label">הספק שיא</p><div class="big" id="peak">0 <small>וואט</small></div><p class="muted" style="font-size:14px">כולל 40% מרווח לממיר</p></div>
+<div class="card pick"><p class="label">המערכת המתאימה</p><p id="rec" style="font-size:22px;font-weight:300;margin:20px 0 0">בחרו מכשירים</p><p class="muted" style="font-size:14px">הערכה בלבד, על סמך הנתונים שהזנתם. אינה מחייבת.</p></div>
+</div>
+<div class="btns" style="justify-content:center"><a class="btn btn-p" id="send" href="/צור-קשר/">שלחו לי הצעה מותאמת</a><a class="btn" href="tel:026447181">לבדיקה עם נציג</a></div>
+</section>
+<script>
+var DEV={"מזגן 1 כח סוס": [745, 65, 10], "מזגן 1.25 כח סוס": [930, 65, 10], "מזגן 1.5 כח סוס": [1200, 65, 10], "מזגן 2 כח סוס": [1500, 65, 10], "מזגן 2.5 כח סוס": [1900, 65, 10], "מזגן 3 כח סוס": [2300, 65, 10], "מזגן 3.5 כח סוס": [2600, 65, 10], "מזגן 4 כח סוס": [3000, 65, 10], "מזגן 4.5 כח סוס": [3400, 65, 10], "מזגן מיני מרכזי": [4500, 65, 10], "מקרר ממוצע": [180, 60, 26], "מקפיא גדול": [200, 60, 26], "תאורה פלורסנט לד": [24, 100, 26], "תאורה נורת לד": [18, 100, 26], "תאורת לד דקורטיבית גדולה": [100, 100, 26], "פלטה ארבעה סירים": [400, 65, 20], "פלטה שישה סירים": [600, 65, 20], "מאוורר": [130, 100, 26], "מיחם": [140, 45, 26]};
+var rows=document.getElementById('rows');
+function opt(sel){var o='<option value="">מכשיר אחר</option>';for(var k in DEV)o+='<option'+(k===sel?' selected':'')+'>'+k+'</option>';return o;}
+function add(name){var d=DEV[name]||[0,100,10];var tr=document.createElement('tr');
+tr.innerHTML='<td><select aria-label="מכשיר">'+opt(name)+'</select></td><td><input type="number" min="0" value="1" aria-label="כמות"></td><td><input type="number" min="0" value="'+d[0]+'" aria-label="הספק בוואט"></td><td><input type="number" min="0" max="72" value="'+d[2]+'" aria-label="שעות"></td><td><input type="number" min="0" max="100" value="'+d[1]+'" aria-label="אחוז פעילות"></td><td class="k">0</td><td><button class="x" type="button" aria-label="מחיקה">×</button></td>';
+rows.appendChild(tr);var s=tr.querySelector('select');s.onchange=function(){var v=DEV[s.value];if(v){var i=tr.querySelectorAll('input');i[1].value=v[0];i[2].value=v[2];i[3].value=v[1];}calc();};
+tr.querySelector('.x').onclick=function(){tr.remove();calc();};tr.querySelectorAll('input').forEach(function(i){i.oninput=calc;});calc();}
+function calc(){var e=0,p=0,list=[];rows.querySelectorAll('tr').forEach(function(tr){var v=[].map.call(tr.querySelectorAll('input'),function(x){return +x.value||0;});var k=v[0]*v[1]*v[2]*v[3]/100/1000;tr.querySelector('.k').textContent=k.toFixed(2);e+=k;p+=v[0]*v[1];var n=tr.querySelector('select').value||'מכשיר אחר';if(v[0])list.push(v[0]+' × '+n);});
+var need=e*1.2,peak=p*1.4;document.getElementById('kwh').innerHTML=need.toFixed(1)+' <small>קוט״ש</small>';document.getElementById('peak').innerHTML=Math.round(peak).toLocaleString('he-IL')+' <small>וואט</small>';
+var b=Math.max(1,Math.ceil(need/15.3)),inv=[6,8,10,15,20].find(function(x){return x*1000>=peak;});
+var rec=e?(b+' '+(b>1?'מצברי':'מצבר')+' ליתיום 15.3 קוט״ש<br>'+(inv?'ממיר '+inv+' קילוואט':'ממיר מעל 20 קילוואט – נבנה לכם פתרון מיוחד')):'בחרו מכשירים';
+document.getElementById('rec').innerHTML=rec;
+var m='בדקתי במחשבון באתר: צריכה בשבת כ-'+need.toFixed(1)+' קוט״ש, הספק שיא כ-'+Math.round(peak)+' וואט. מכשירים: '+list.join(', ')+'. אשמח להצעה מותאמת.';
+document.getElementById('send').href='/צור-קשר/?m='+encodeURIComponent(m);}
+function start(){rows.innerHTML='';add('מקרר ממוצע');add('מקפיא גדול');add('תאורה נורת לד');}
+document.getElementById('add').onclick=function(){add('');};document.getElementById('reset').onclick=start;start();
+</script>
+</main>
+<footer class="foot"><div class="wrap">
+<a href="/"><img src="/assets/logo.svg" alt="צור מערכות חשמל מתקדמות"></a>
+<div class="info">צור מערכות חשמל מתקדמות בע״מ<br>מדבר סיני 67, ירושלים<br>לקוח של צור ונתקלת בבעיה? 02.644.71.81, הקש 9</div>
+<div class="info" style="direction:ltr;text-align:left"><a class="tel" href="tel:026447181">02.644.71.81</a><br><a href="mailto:office@zur-tec.com">office@zur-tec.com</a></div>
+</div></footer>
+</body>
+</html>
