@@ -40,7 +40,7 @@
 <p id="formerr" class="muted" style="display:none;font-size:14px">משהו השתבש. אפשר להתקשר: 02.644.71.81</p>
 </form>
 </section>
-<script>var FORM_URL='';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
+<script>var FORM_URL='https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
 var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='שולח...';
 fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){location.href='/תודה/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='שלחו';});});})();</script>
 </main>
