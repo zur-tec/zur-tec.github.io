@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מערכות סולאריות לבית ולמוסדות | צור מערכות</title>
-<meta name="description" content="לוחות סולאריים שמחוברים למצברים: השמש טוענת את המצברים, ואתם משתמשים בחשמל בשבת ובחול וחוסכים בחשבון החשמל.">
+<meta name="description" content="שלוש דרכים לנצל את הגג: סולארי שמוכר לחברת החשמל, סולארי שטוען מצברים לשבת, או שילוב של שניהם. השוואה ברורה של היתרונות והחסרונות.">
 <meta property="og:title" content="מערכות סולאריות לבית ולמוסדות | צור מערכות">
-<meta property="og:description" content="לוחות סולאריים שמחוברים למצברים: חשמל מהשמש לשימוש בשבת ובחול, וחיסכון בחשבון החשמל.">
+<meta property="og:description" content="שלוש דרכים לנצל את הגג: סולארי שמוכר לחברת החשמל, סולארי שטוען מצברים לשבת, או שילוב של שניהם. השוואה ברורה של היתרונות והחסרונות.">
 <meta property="og:image" content="https://zur-tec.com/assets/icon-512.png">
 <meta name="theme-color" content="#060709">
 <link rel="icon" href="/favicon.ico">
@@ -23,52 +23,76 @@
 <details class="menu"><summary>תפריט</summary><div class="menu-list"><a href="/">דף הבית</a><a href="/מצברים/">מצברים</a><a href="/מערכות-סולאריות/">מערכות סולאריות</a><a href="/מחשבון/">מחשבון</a><a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/אודות/">אודות</a><a href="/צור-קשר/">צור קשר</a><a href="tel:026447181" style="direction:ltr;text-align:right;color:#E6C992">02.644.71.81</a></div></details>
 </div></header>
 <main>
-<section class="page-head wrap split">
-<div><p class="label">מערכות סולאריות</p><h1 class="hero-title" style="font-size:clamp(44px,6.4vw,88px);margin-top:14px">השמש טוענת.<br>אתם חוסכים.</h1>
-<p class="lead">לוחות סולאריים על הגג שמחוברים למערכת המצברים. השמש טוענת את המצברים כל יום, ואתם משתמשים בחשמל הזה בשבת, בחג וגם בימי החול, ומשלמים פחות לחברת החשמל.</p>
-<div class="btns"><a class="btn btn-p" href="/צור-קשר/">לבדיקת התאמה</a><a class="btn" href="tel:026447181" style="direction:ltr">02.644.71.81</a></div></div>
-<div class="box" aria-label="שמש, לוחות, מצברים, בית">
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center;text-align:center">
-<div><div style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:#E6C992;box-shadow:0 0 40px rgba(230,201,146,.55)"></div><p style="margin:16px 0 0;font-size:16px">שמש</p></div>
-<div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:64px;margin:0 auto;transform:skewY(-8deg)">
-<span style="aspect-ratio:1.5;border:1px solid #9A9CA1;border-radius:3px;background:#1A1C21"></span><span style="aspect-ratio:1.5;border:1px solid #9A9CA1;border-radius:3px;background:#1A1C21"></span><span style="aspect-ratio:1.5;border:1px solid #9A9CA1;border-radius:3px;background:#1A1C21"></span><span style="aspect-ratio:1.5;border:1px solid #9A9CA1;border-radius:3px;background:#1A1C21"></span></div><p style="margin:16px 0 0;font-size:16px">לוחות על הגג</p></div>
-<div><div style="width:34px;height:56px;margin:0 auto;border:1px solid #C9CACD;border-radius:6px;position:relative;overflow:hidden"><span style="position:absolute;bottom:0;left:0;right:0;height:70%;background:linear-gradient(#E6C992,#8A6238)"></span></div><p style="margin:16px 0 0;font-size:16px">מצברים</p></div>
-<div><svg width="58" height="56" viewBox="0 0 58 56" fill="none" stroke="#F2F2F0" stroke-width="1.5" style="display:block;margin:0 auto"><path d="M4 26 29 5l25 21"/><path d="M11 21v31h36V21"/><rect x="24" y="34" width="10" height="18"/></svg><p style="margin:16px 0 0;font-size:16px">הבית</p></div>
-</div>
-<p class="muted center" style="margin:30px 0 0;font-size:15px">החשמל עובר מהגג למצברים, ומהמצברים לבית.</p></div>
-</section>
+<style>
+.opt h3{margin:14px 0 0}.opt .who{color:#E6C992;font-size:15px;margin:10px 0 0}
+.opt ul{list-style:none;padding:0;margin:18px 0 0;font-size:16px;line-height:1.7}
+.opt li{padding-inline-start:22px;position:relative}.opt li::before{position:absolute;inset-inline-start:0}
+.opt .plus li::before{content:"+";color:#E6C992}.opt .minus li::before{content:"–";color:#9A9CA1}
+.opt .minus{color:#9A9CA1}.opt .lbl{margin:22px 0 0;font-size:13px;color:#C9CACD}
+.cmp{width:100%;border-collapse:collapse;font-size:16px;margin-top:40px;min-width:640px}
+.cmp th,.cmp td{padding:16px 14px;border-bottom:1px solid #26282E;text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:right;color:#C9CACD;font-weight:300}
+.cmp thead th{font-weight:400;color:#F2F2F0}.cmp .y{color:#E6C992}.cmp .n{color:#727375}
+.note{border:1px solid #8A6238;border-radius:14px;padding:28px 32px;background:rgba(230,201,146,.05)}
+</style>
+<section class="page-head wrap center"><p class="label">מערכות סולאריות</p>
+<h1 class="hero-title" style="font-size:clamp(44px,6.4vw,88px);margin-top:14px">חשמל מהשמש.<br>בדרך שמתאימה לכם.</h1>
+<p class="lead">יש שלוש דרכים לנצל את הגג: למכור את החשמל לחברת החשמל, לאגור אותו במצברים לשבת, או לשלב בין השתיים. לכל דרך יתרונות וחסרונות, וכל אחת מתאימה ללקוח אחר. כאן תמצאו את ההבדלים.</p>
+<div class="btns" style="justify-content:center"><a class="btn btn-p" href="#options">להשוואת האפשרויות</a><a class="btn" href="/צור-קשר/">לייעוץ אישי</a></div></section>
 
-<section class="sec wrap"><div class="center"><p class="label">איך זה עובד</p><h2 class="h2">שלושה שלבים. כל יום.</h2></div>
-<div class="pillars" style="margin-top:48px">
-<div class="pillar"><p class="n">01</p><h3 class="h3">הלוחות מייצרים חשמל</h3><p>הלוחות על הגג מייצרים חשמל מהשמש רוב שעות היום. לוח דו-צדדי קולט גם את האור שחוזר מהגג.</p></div>
-<div class="pillar"><p class="n">02</p><h3 class="h3">המצברים נטענים</h3><p>החשמל מהלוחות נאגר במערכת המצברים, כך שהוא זמין גם כשאין שמש.</p></div>
-<div class="pillar"><p class="n">03</p><h3 class="h3">הבית משתמש בחשמל</h3><p>ביום, בלילה ובשבת הבית עובד מהמצברים. כשאין מספיק שמש, משתמשים מעט מאוד בחשמל מהרשת.</p></div>
-</div></section>
-
-<section class="sec wrap"><div class="center"><p class="label">למי זה מתאים</p><h2 class="h2">לבית ולמוסד.</h2></div>
+<section id="options" class="sec wrap"><div class="center"><p class="label">שלוש האפשרויות</p><h2 class="h2">מה מתאים לכם?</h2></div>
 <div class="cards">
-<div class="card"><h3 class="h3">בית פרטי</h3><p class="muted" style="margin:10px 0 0;font-size:16px">יש לכם גג פנוי ורוצים מצברים מלאים לשבת וחשבון חשמל נמוך יותר.</p></div>
-<div class="card pick"><h3 class="h3">כבר יש לכם מצברים</h3><p class="muted" style="margin:10px 0 0;font-size:16px">מוסיפים לוחות למערכת הקיימת, והשמש טוענת את המצברים במקום חברת החשמל.</p></div>
-<div class="card"><h3 class="h3">מוסדות</h3><p class="muted" style="margin:10px 0 0;font-size:16px">ישיבות, בתי כנסת ומבני ציבור עם גג גדול שיכול לייצר הרבה חשמל.</p></div>
+<div class="card opt"><span class="tag">אפשרות 1</span><h3 class="h3">סולארי שמוכר לחברת החשמל</h3>
+<p class="muted" style="margin:10px 0 0;font-size:16px">לוחות על הגג שמחוברים לרשת, בלי מצברים. ביום הבית משתמש בחשמל מהגג, ומה שלא נצרך נמכר לחברת החשמל.</p>
+<p class="who">מתאים למי שרוצה בעיקר השקעה כלכלית ויש לו גג גדול ושמשי.</p>
+<p class="lbl">יתרונות</p><ul class="plus"><li>ההשקעה ההתחלתית הנמוכה מבין האפשרויות</li><li>חיסכון בחשבון ותשלום על החשמל שנמכר</li><li>פשוטה, כמעט בלי תחזוקה</li></ul>
+<p class="lbl">חסרונות</p><ul class="minus"><li>לא נותנת חשמל כשר לשבת: בשבת הבית ממשיך לצרוך מחברת החשמל</li><li>בהפסקת חשמל המערכת נכבית</li><li>התמורה תלויה בתעריפי המדינה, שמשתנים</li></ul></div>
+
+<div class="card opt"><span class="tag">אפשרות 2</span><h3 class="h3">סולארי שטוען מצברים לשבת</h3>
+<p class="muted" style="margin:10px 0 0;font-size:16px">הלוחות טוענים את מערכת המצברים, והבית משתמש בחשמל מהמצברים בשבת, בחג ובימי החול. לא מוכרים חשמל לרשת.</p>
+<p class="who">מתאים למי שהעיקר אצלו חשמל כשר לשבת ושקט מהגנרטור.</p>
+<p class="lbl">יתרונות</p><ul class="plus"><li>חשמל כשר לשבת וליום טוב, ממקור משלכם</li><li>המצברים נטענים מהשמש במקום מחברת החשמל</li><li>חשמל גם בזמן הפסקת חשמל</li></ul>
+<p class="lbl">חסרונות</p><ul class="minus"><li>אין הכנסה ממכירת חשמל</li><li>כשהמצברים מלאים, עודפי השמש לא מנוצלים</li><li>עלות המצברים מוסיפה להשקעה</li></ul></div>
+
+<div class="card opt pick"><span class="tag">אפשרות 3 · השילוב</span><h3 class="h3">סולארי עם מצברים ומכירה</h3>
+<p class="muted" style="margin:10px 0 0;font-size:16px">הלוחות טוענים קודם את המצברים, משמשים את הבית, ומה שנשאר נמכר לחברת החשמל. מערכת אחת שעושה הכול.</p>
+<p class="who">מתאים למי שרוצה גם שבת שלמה וגם תשואה, ומוכן להשקעה גדולה יותר.</p>
+<p class="lbl">יתרונות</p><ul class="plus"><li>חשמל כשר לשבת וגם תמורה על העודפים</li><li>כמעט כל קילוואט שהגג מייצר מנוצל</li><li>חשמל גם בזמן הפסקת חשמל</li></ul>
+<p class="lbl">חסרונות</p><ul class="minus"><li>ההשקעה ההתחלתית הגבוהה ביותר</li><li>תהליך אישור וחיבור מול חברת החשמל</li><li>תכנון מורכב יותר, שחייב להיות מדויק</li></ul></div>
 </div></section>
+
+<section class="sec wrap"><div class="center"><p class="label">במבט אחד</p><h2 class="h2">ההשוואה.</h2></div>
+<div class="tablewrap"><table class="cmp">
+<thead><tr><th></th><th>1 · מכירה</th><th>2 · מצברים לשבת</th><th>3 · השילוב</th></tr></thead>
+<tbody>
+<tr><td>חשמל כשר לשבת</td><td class="n">לא</td><td class="y">כן</td><td class="y">כן</td></tr>
+<tr><td>תמורה מחברת החשמל</td><td class="y">כן</td><td class="n">לא</td><td class="y">על העודפים</td></tr>
+<tr><td>חשמל בהפסקת חשמל</td><td class="n">לא</td><td class="y">כן</td><td class="y">כן</td></tr>
+<tr><td>חיסכון בחשבון החשמל</td><td class="y">כן</td><td class="y">כן</td><td class="y">כן</td></tr>
+<tr><td>השקעה התחלתית</td><td>נמוכה</td><td>בינונית</td><td>גבוהה</td></tr>
+</tbody></table></div></section>
 
 <section class="sec wrap split">
-<div><p class="label">מה מרוויחים</p><h2 class="h2">גג שעובד בשבילכם.</h2>
-<p class="text" style="margin-top:22px">השקעה חד-פעמית שמחזירה את עצמה לאורך השנים: פחות תשלומים לחברת החשמל, ומצברים שנטענים מעצמם.</p></div>
+<div><p class="label">איך בוחרים</p><h2 class="h2">שלוש שאלות.</h2>
+<p class="text" style="margin-top:22px">לא צריך להבין בחשמל. מספיק לענות על שלוש שאלות, ואנחנו נתאים את הפתרון.</p></div>
 <div class="pillars" style="gap:28px">
-<div class="pillar"><h3 class="h3">חיסכון בחשבון החשמל</h3><p>החשמל מהשמש מחליף חלק גדול מהחשמל שקונים מהרשת, גם בימי החול.</p></div>
-<div class="pillar"><h3 class="h3">שקט בשבת ובחג</h3><p>המצברים נטענים מהשמש, ופחות חוששים שיתרוקנו בשבת ויום טוב צמודים.</p></div>
-<div class="pillar"><h3 class="h3">בלי טיפול שוטף</h3><p>המערכת עובדת לבד, בטוחה ולא דורשת ניהול.</p></div></div>
+<div class="pillar"><p class="n">01</p><h3 class="h3">מה הכי חשוב לכם?</h3><p>שבת שלמה בלי גנרטור, תשואה על הכסף, או שתיהן.</p></div>
+<div class="pillar"><p class="n">02</p><h3 class="h3">כמה גג יש לכם?</h3><p>גג גדול ושמשי מתאים למכירה. גם גג קטן יכול לטעון מצברים לשבת.</p></div>
+<div class="pillar"><p class="n">03</p><h3 class="h3">מה התקציב?</h3><p>אפשר להתחיל מאפשרות אחת ולהרחיב בהמשך, אם מתכננים נכון מההתחלה.</p></div></div>
 </section>
+
+<section class="sec wrap"><div class="note">
+<p class="label">כדאי לדעת</p>
+<p class="text" style="margin:12px 0 0">מסלולי התעריף הנוכחיים למכירת חשמל סולארי פתוחים להצטרפות עד סוף 2026. למצטרפים מ-2027 צפוי תעריף נמוך יותר. מי שמתלבט בין אפשרות 1 לאפשרות 3, זה הזמן לבדוק.</p></div></section>
 
 <section class="sec wrap"><div class="center"><p class="label">התהליך</p><h2 class="h2">מהשיחה הראשונה ועד הגג.</h2></div>
 <div class="pillars" style="margin-top:48px">
-<div class="pillar"><p class="n">01</p><h3 class="h3">שיחה עם נציג</h3><p>מספרים לנו על הבית, הגג והצריכה שלכם.</p></div>
-<div class="pillar"><p class="n">02</p><h3 class="h3">הצעה אישית</h3><p>מתאימים את הלוחות והמצברים לצריכה ולתקציב, עם מחיר גלוי.</p></div>
+<div class="pillar"><p class="n">01</p><h3 class="h3">שיחה עם נציג</h3><p>מספרים לנו על הבית, הגג, הצריכה ומה חשוב לכם.</p></div>
+<div class="pillar"><p class="n">02</p><h3 class="h3">הצעה אישית</h3><p>ממליצים על האפשרות שמתאימה לכם, עם מחיר גלוי.</p></div>
 <div class="pillar"><p class="n">03</p><h3 class="h3">התקנה</h3><p>מתקינים מוסמכים מתקינים את המערכת ומסבירים איך היא עובדת.</p></div>
 </div></section>
 
-<section class="sec center wrap"><h2 class="h2">רוצים לדעת אם הגג שלכם מתאים?</h2><p class="lead">נציג אנושי יבדוק אתכם בשיחה קצרה.</p><div class="btns"><a class="btn btn-p" href="/צור-קשר/">לבדיקת התאמה</a><a class="btn" href="tel:026447181" style="direction:ltr">02.644.71.81</a></div></section>
+<section class="sec center wrap"><h2 class="h2">לא בטוחים מה מתאים לכם?</h2><p class="lead">נציג אנושי יעזור לכם לבחור, בלי התחייבות.</p><div class="btns"><a class="btn btn-p" href="/צור-קשר/">לייעוץ אישי</a><a class="btn" href="tel:026447181" style="direction:ltr">02.644.71.81</a></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <a href="/"><img src="/assets/logo.svg" alt="צור מערכות חשמל מתקדמות"></a>
