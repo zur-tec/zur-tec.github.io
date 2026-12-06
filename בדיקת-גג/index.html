@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בדיקת הגג – כמה הגג שלכם שווה? | צור מערכות</title>
+<meta name="description" content="מסמנים את הגג על מפת לוויין ומקבלים הערכה של גודל המערכת הסולארית, התפוקה והחיסכון: סולארי, אגירה או שילוב. בלי הרשמה.">
+<meta property="og:title" content="בדיקת הגג – כמה הגג שלכם שווה? | צור מערכות">
+<meta property="og:description" content="מסמנים את הגג על מפת לוויין ומקבלים הערכה של גודל המערכת הסולארית, התפוקה והחיסכון: סולארי, אגירה או שילוב. בלי הרשמה.">
+<meta property="og:image" content="https://zur-tec.com/assets/icon-512.png">
+<meta name="theme-color" content="#060709">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/zur.css?v=1">
+<link rel="stylesheet" href="/assets/roof.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/assets/symbol.svg" alt=""><span>צור</span></a>
+<nav class="nav" aria-label="ניווט ראשי"><a href="/מצברים/">מצברים</a><a href="/מערכות-סולאריות/" aria-current="page">מערכות סולאריות</a><a href="/מחשבון/">מחשבון</a><a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/אודות/">אודות</a><a href="/צור-קשר/">צור קשר</a></nav>
+<a class="phone" href="tel:026447181">02.644.71.81</a>
+<details class="menu"><summary>תפריט</summary><div class="menu-list"><a href="/">דף הבית</a><a href="/מצברים/">מצברים</a><a href="/מערכות-סולאריות/">מערכות סולאריות</a><a href="/מחשבון/">מחשבון</a><a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/אודות/">אודות</a><a href="/צור-קשר/">צור קשר</a><a href="tel:026447181" style="direction:ltr;text-align:right;color:#E6C992">02.644.71.81</a></div></details>
+</div></header>
+<main>
+<div class="rt">
+<div class="rt-head"><p class="label">כלי חינמי · בלי הרשמה</p><h1 style="font-size:clamp(40px,5.5vw,72px);margin-top:12px">כמה הגג שלכם שווה?</h1><p class="sub" style="max-width:600px;margin:12px auto 0">מסמנים את הגג על מפת לוויין, עונים על כמה שאלות, ומקבלים הערכה של גודל המערכת והחיסכון.</p></div>
+
+  <ol class="progress" aria-label="שלבים"><li id="p1" class="cur">כתובת</li><li id="p2">סימון הגג</li><li id="p3">סוג הגג</li><li id="p4">צל</li><li id="p5">תוצאה</li></ol>
+
+  <section class="card" id="s1">
+    <h1>איפה הבית?</h1>
+    <p class="sub">כתבו כתובת, ונראה את הבית מלמעלה.</p>
+    <label for="addr">כתובת</label>
+    <input id="addr" type="search" placeholder="למשל: מדבר סיני 67, ירושלים" autocomplete="street-address">
+    <div class="btns"><button class="btn primary" id="findBtn">מצאו את הבית ←</button><button class="btn ghost" id="locBtn">אני נמצא בבית עכשיו</button></div>
+    <div id="addrErr" class="msg warn hidden" role="alert"></div>
+  </section>
+
+  <section class="card hidden" id="mapCard">
+    <div class="maphint" id="hint"></div>
+    <div id="gmap" class="hidden" role="application" aria-label="תצלום אוויר ממשלתי"></div>
+    <div id="map" role="application" aria-label="מפת לוויין"></div>
+    <p class="sub small" style="margin:6px 0 0"><span id="mapSrc"></span> <button type="button" id="mapSwitch" class="linkbtn hidden"></button></p>
+    <div class="btns" id="drawBtns">
+      <button class="btn ghost small" id="undoBtn">↶ ביטול נקודה אחרונה</button>
+      <button class="btn ghost small" id="clearBtn">ניקוי</button>
+      <button class="btn primary" id="doneBtn" disabled>סיימתי לסמן ←</button>
+    </div>
+    <p class="sub" id="areaTxt" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card hidden" id="s3">
+    <h1>איזה גג זה?</h1>
+    <div class="choices" role="group" aria-label="סוג גג">
+      <button class="choice" data-roof="pitched" aria-pressed="true">גג רעפים משופע</button>
+      <button class="choice" data-roof="flat" aria-pressed="false">גג בטון שטוח</button>
+    </div>
+    <div id="slopeBox">
+      <h3>לאן יורד השיפוע של הגג?</h3>
+      <p class="sub">זיהינו את הכיוונים לפי הסימון שלכם. בחרו את הצד שאליו הגג משתפע (יורד), במקום שבו יעמדו הפאנלים. החץ מופיע גם על המפה.</p>
+      <div class="choices" id="slopes" role="group" aria-label="כיוון השיפוע"></div>
+    </div>
+    <p id="flatNote" class="msg info hidden">בגג שטוח מעמידים את הפאנלים על מתקן בהטיה קלה לדרום – הכיוון לא משנה.</p>
+    <div class="btns"><button class="btn primary" id="toShade">המשך ←</button><button class="btn ghost" id="back2">→ חזרה למפה</button></div>
+  </section>
+
+  <section class="card hidden" id="s4">
+    <h1>האם משהו מצל על הגג?</h1>
+    <p class="sub">חשבו על בניין גבוה, עץ או דוד מים שמסתירים את השמש בחלק מהיום.</p>
+    <div class="choices" role="group" aria-label="הצללה">
+      <button class="choice" data-shade="1" aria-pressed="true">לא, הגג פתוח<small>שמש כל היום</small></button>
+      <button class="choice" data-shade="0.9" aria-pressed="false">קצת<small>צל בבוקר או אחר הצהריים</small></button>
+      <button class="choice" data-shade="0.75" aria-pressed="false">הרבה<small>צל בחלק גדול מהיום</small></button>
+    </div>
+    <h3>מי אתם?</h3>
+    <div class="choices" role="group" aria-label="סוג לקוח">
+      <button class="choice" data-cust="home" aria-pressed="true">בית פרטי<small>מערכת עד 15 קילוואט</small></button>
+      <button class="choice" data-cust="inst" aria-pressed="false">מוסד, ישיבה או עסק<small>מערכת גדולה יותר</small></button>
+    </div>
+    <label for="bill">חשבון החשמל הממוצע לחודשיים (₪) – לא חובה</label>
+    <input id="bill" type="number" min="0" step="10" placeholder="למשל 800" inputmode="numeric">
+    <div class="btns"><button class="btn primary" id="calcBtn">הראו לי את התוצאה ←</button><button class="btn ghost" id="back3">→ חזרה</button></div>
+  </section>
+
+  <section id="result" class="hidden" aria-live="polite">
+    <div class="card">
+      <p class="headline" id="headline" tabindex="-1"></p>
+      <p class="sub" id="subline"></p>
+      <div id="capMsg" class="msg info hidden"></div>
+      <div id="northMsg" class="msg warn hidden">השיפוע פונה לצפון – הגג מקבל פחות שמש. מומלץ בדיקה של איש מקצוע לפני החלטה.</div>
+      <div class="stats" id="stats"></div>
+      <p class="sub">הפאנלים מסומנים על המפה למעלה. כל מלבן = פאנל של 650 וואט.</p>
+    </div>
+    <div class="card" id="gridCard">
+      <h2>אפשר לחבר את המערכת לרשת החשמל באזור שלכם?</h2>
+      <div id="gridBody"><p class="sub">בודקים במפת חברת החשמל…</p></div>
+      <p class="sub small">מקור: <a href="https://experience.arcgis.com/experience/50e8bc89f74449298c103615c2899697?locale=he" target="_blank" rel="noopener">מפת הסבירות לחיבור מתקני ייצור של חברת החשמל</a>. זו הערכה ראשונית בלבד, ולא תחליף לבקשה רשמית ולתשובה של חברת החשמל.</p>
+    </div>
+    <div class="card chart"><h2>כמה כסף בכל חודש</h2><div id="chartSvg"></div></div>
+    <div class="card" id="savCard">
+      <h2>סולארי, אגירה או שילוב – מה משתלם לכם?</h2>
+      <p class="sub">אגירה = סוללה שטוענת חשמל כשהוא זול ומשתמשת בו בשעות היקרות של הערב, או במקום גנרטור בשבת.</p>
+      <div class="assume">
+        <div><label for="sTariff">איך אתם משלמים על החשמל?</label>
+          <select id="sTariff"><option value="flat">תעריף רגיל – מחיר אחד כל היום</option><option value="tou">תעו"ז – מחיר לפי שעות</option></select></div>
+        <div><label for="sEve">צריכה בשעות הערב, 17:00 עד 23:00 (קוט"ש ליום)</label><input id="sEve" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div><label for="sBat">גודל הסוללה (קוט"ש)</label><input id="sBat" type="number" min="0" step="5" inputmode="numeric"></div>
+        <div><label for="sShab">חשמל בשבת מגנרטור (קוט"ש לשבת)</label><input id="sShab" type="number" min="0" step="10" value="0" inputmode="numeric"></div>
+      </div>
+      <div class="opts" id="savOpts"></div>
+      <p id="savNote" class="msg info hidden"></p>
+      <details><summary>איך חישבנו</summary>
+        <ul class="sub" style="font-size:.88rem">
+          <li id="asTar"></li>
+          <li>שעות פסגה: בחורף 17:00 עד 22:00 כל יום; בקיץ 17:00 עד 23:00 ובעונות המעבר 17:00 עד 22:00, רק בימים א'–ה'.</li>
+          <li>הסוללה נטענת בשפל ונפרקת בפסגה. קיבולת שימושית = הקיבולת חלקי 1.1 (10% רזרבה). מקדם פריקה 0.956 וטעינה 0.973.</li>
+          <li>בפועל זה כ-180 ימי פסגה משמעותיים בשנה – חורף וימי חול בקיץ – כמו 170 ימי התעו"ז שבמודלים של צור מערכות. בעונות המעבר הפער בין פסגה לשפל קטן מאוד.</li>
+          <li id="asShab"></li>
+          <li id="asSolar"></li>
+          <li id="asStor"></li>
+          <li>בתעו"ז משתלם לטעון את הסוללה מהרשת בשפל ולמכור את כל הייצור הסולארי. בתעריף רגיל הסוללה נטענת מהשמש ומשמשת בערב.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="card">
+      <h2>כמה זה עולה ומתי זה חוזר</h2>
+      <p id="costText"></p>
+      <details><summary>הנחות החישוב</summary>
+        <div class="assume hidden" aria-hidden="true">
+          <div><label for="aTariff">תשלום על כל קוט"ש (₪)</label><input id="aTariff" type="number" step="0.01" min="0" value="0.48"></div>
+          <div><label for="aDeg">ירידה שנתית בתפוקה (%)</label><input id="aDeg" type="number" step="0.1" min="0" value="0.5"></div>
+          <div><label for="aPrice">מחיר מערכת סולארית לקילוואט, לפני מע"מ (₪)</label><input id="aPrice" type="number" step="100" min="0" value="4000"></div>
+        </div>
+        <ul class="sub" style="font-size:.88rem">
+          <li id="priceLi"></li>
+          <li>פאנל 650 וואט (1.30×2.38 מ'). שוליים מקצה הגג: 0.3 מ' בגג משופע, 0.5 מ' בשטוח, ובגג שטוח מרווח בין שורות שמונע הצללה בחורף. מקסימום 15 קילוואט לבית, 300 למוסד או עסק.</li>
+          <li>נתוני שמש: PVGIS 5.3 של הנציבות האירופית לעיר הקרובה, לפי הכיוון שבחרתם. הטיה 25° בגג משופע, 10° בשטוח. הפסדי מערכת 14%. הצל מהשטח מסביב כלול; צל מבניינים ועצים – לפי התשובה שלכם.</li>
+          <li id="asFeed"></li>
+        </ul>
+      </details>
+    </div>
+    <div class="card">
+      <h2>מה עכשיו?</h2>
+      <ol><li>לבדוק את הגג עם איש מקצוע: חוזק, הצללות וגודל חיבור החשמל.</li><li>לבחור בין מכירה לחברת החשמל, מצברים לשבת או שילוב.</li><li>לקבל הצעה מסודרת ולהשוות לפי מחיר לקילוואט, סוג הציוד והאחריות.</li></ol>
+      <h3>כבר קיבלתם הצעת מחיר? בדקו אותה</h3>
+      <div class="row"><div><label for="qPrice">המחיר בהצעה (₪)</label><input id="qPrice" type="number" min="0" step="500"></div>
+      <div><label for="qKw">גודל המערכת (קילוואט)</label><input id="qKw" type="number" min="0" step="0.1"></div></div>
+      <p class="qres" id="qRes" aria-live="polite"></p>
+    </div>
+    <div class="cta"><h2>רוצים לדעת מה מתאים לכם?</h2><p>נציג של צור יעבור איתכם על התוצאה, ויתאים את האפשרות הנכונה: מכירה לחברת החשמל, מצברים לשבת או שילוב.</p><p class="btns" style="justify-content:center"><a class="btn primary" href="/צור-קשר/?m=%D7%91%D7%93%D7%A7%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%92%D7%92%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5" style="text-decoration:none">לייעוץ אישי</a><a class="btn" href="tel:026447181" style="direction:ltr;text-decoration:none">02.644.71.81</a></p></div>
+    <p class="disclaimer"><b>חשוב לדעת:</b> זו הערכה בלבד – לא הצעת מחיר ולא תכנון הנדסי. התוצאה בפועל תלויה בהצללות, בציוד, במצב הגג ובאישור חברת החשמל.</p>
+    <div class="btns"><button class="btn ghost" id="redoBtn">לסמן את הגג מחדש</button></div>
+  </section>
+
+<p class="rt-foot">נתוני שמש: PVGIS 5.3, הנציבות האירופית · מפה: Google</p>
+</div>
+<script>
+const PVDATA = {"_meta":{"source":"PVGIS 5.3 (JRC, European Commission), database PVGIS-SARAH3","retrieved":"2026-11-17","units":"kWh per 1 kWp installed, per month (Jan..Dec)","assumptions":"system losses 14%; S/SE/SW/E/W = tilt 25deg with aspect 0/-45/45/-90/90 (PVGIS aspect: 0=south, -90=east, 90=west); FLAT = tilt 10deg facing south (typical flat-roof mounting)"},
+"data":{"ירושלים":{"S":[111,111,144,156,166,166,171,170,157,141,118,110],"SE":[101,104,136,150,164,167,171,166,150,131,108,100],"SW":[99,102,139,155,168,171,175,169,152,131,106,98],"E":[77,85,120,140,159,167,170,157,135,109,83,73],"W":[74,83,122,146,166,174,176,162,137,108,80,71],"FLAT":[93,99,136,155,173,178,181,172,151,127,100,91]},"בית שמש":{"S":[102,102,134,149,162,165,171,168,153,135,112,104],"SE":[93,96,127,143,159,164,168,162,145,125,103,94],"SW":[91,94,129,147,165,170,176,169,149,126,101,92],"E":[72,80,112,134,154,163,165,152,130,105,79,69],"W":[68,76,114,139,163,173,177,162,135,104,77,67],"FLAT":[86,91,127,148,168,176,180,170,147,122,96,85]},"בני ברק":{"S":[104,108,142,155,166,166,172,169,157,140,114,103],"SE":[94,100,133,148,161,164,168,162,147,128,103,92],"SW":[93,100,137,154,169,173,178,170,153,131,104,91],"E":[71,81,116,137,156,162,164,152,130,105,78,67],"W":[70,81,121,145,167,176,179,164,138,109,79,66],"FLAT":[87,96,134,154,172,177,181,171,150,125,97,84]},"תל אביב":{"S":[105,112,147,158,167,167,172,169,158,141,116,104],"SE":[95,103,137,150,162,165,169,163,148,129,104,93],"SW":[95,104,142,157,170,172,176,170,154,133,106,93],"E":[71,83,119,139,157,163,165,152,131,105,79,67],"W":[71,84,124,148,168,175,177,163,138,109,80,67],"FLAT":[88,99,138,157,173,177,181,171,151,127,98,85]},"חיפה":{"S":[97,105,141,154,169,169,175,171,156,137,112,96],"SE":[88,97,132,148,165,167,172,165,147,126,102,87],"SW":[86,96,135,152,171,173,178,170,151,128,100,84],"E":[67,79,116,137,159,165,169,154,130,103,77,64],"W":[64,78,118,143,167,174,177,162,135,106,75,61],"FLAT":[81,93,132,153,175,179,183,172,149,123,95,79]},"באר שבע":{"S":[113,114,147,157,167,168,173,172,159,146,123,115],"SE":[103,106,138,151,163,166,170,165,150,135,112,104],"SW":[101,106,143,157,170,174,179,173,156,136,111,102],"E":[78,87,121,140,158,166,166,154,134,111,86,76],"W":[76,86,126,148,169,178,181,167,141,113,84,74],"FLAT":[95,102,139,157,174,179,183,174,153,131,105,95]},"אשדוד":{"S":[107,111,146,157,168,167,172,169,157,142,117,106],"SE":[96,103,137,150,164,165,169,163,148,130,105,94],"SW":[96,103,141,157,171,173,177,170,154,133,107,95],"E":[72,84,119,139,158,164,166,153,131,106,80,69],"W":[72,84,125,148,169,176,178,164,139,111,81,69],"FLAT":[89,99,138,157,175,178,181,171,151,127,99,87]},"נתניה":{"S":[102,108,143,154,165,166,171,168,156,139,114,101],"SE":[92,100,135,148,161,164,168,162,147,127,102,90],"SW":[92,100,138,153,168,171,176,168,152,130,103,90],"E":[69,81,117,136,155,162,165,152,130,104,78,66],"W":[69,82,121,144,166,174,176,161,137,108,78,65],"FLAT":[86,96,135,153,172,176,180,169,149,124,96,83]},"מודיעין עילית":{"S":[103,103,134,149,163,165,171,168,153,135,113,104],"SE":[94,97,127,144,160,164,167,161,145,126,103,94],"SW":[92,95,129,148,166,171,176,169,149,126,102,92],"E":[72,80,112,134,155,163,164,150,129,105,79,69],"W":[69,77,114,140,164,174,178,162,135,104,78,67],"FLAT":[87,92,127,149,169,176,180,170,147,122,96,85]},"ביתר עילית":{"S":[103,106,139,152,165,167,172,170,157,140,116,105],"SE":[95,99,131,147,163,167,172,166,150,130,107,94],"SW":[92,98,133,151,168,172,176,170,152,129,104,94],"E":[72,82,115,137,159,166,170,157,134,108,82,69],"W":[69,79,117,142,166,175,177,163,136,107,78,68],"FLAT":[88,95,131,152,172,178,182,173,150,126,99,88]},"אלעד":{"S":[103,104,136,150,163,165,171,167,153,135,113,102],"SE":[94,97,128,144,159,163,167,160,145,125,102,93],"SW":[92,96,130,149,166,171,176,169,149,126,102,91],"E":[71,80,113,134,154,162,163,150,129,104,79,68],"W":[69,78,115,141,165,174,177,162,135,105,77,66],"FLAT":[86,93,128,149,169,176,180,169,147,122,96,84]},"צפת":{"S":[95,100,134,149,164,167,173,171,156,135,111,95],"SE":[86,93,126,142,160,166,171,165,148,125,100,86],"SW":[86,93,130,148,168,173,178,171,152,126,100,85],"E":[66,76,111,132,155,165,167,155,131,103,76,62],"W":[65,76,115,139,166,176,178,164,136,104,75,62],"FLAT":[80,89,126,148,171,178,182,172,149,121,93,78]},"טבריה":{"S":[93,99,130,143,157,160,166,163,150,129,107,94],"SE":[86,92,123,137,153,158,162,156,141,121,98,85],"SW":[82,92,123,141,159,165,170,165,145,120,95,83],"E":[65,75,108,128,148,157,157,145,125,100,74,62],"W":[62,74,108,133,157,166,169,157,129,99,72,60],"FLAT":[79,88,123,142,162,170,174,165,143,117,91,77]},"אילת":{"S":[133,133,163,162,165,161,166,170,163,155,138,134],"SE":[121,123,154,158,165,164,168,168,156,145,126,121],"SW":[118,121,155,159,166,164,168,169,156,142,124,118],"E":[91,100,135,148,162,167,169,161,141,120,96,88],"W":[88,97,135,150,163,166,168,162,141,117,94,85],"FLAT":[111,118,153,162,173,174,178,174,157,140,117,110]},"עפולה":{"S":[98,104,137,150,163,164,169,166,153,135,113,99],"SE":[89,97,129,144,159,162,166,159,144,125,102,89],"SW":[88,96,132,149,167,170,175,168,149,126,102,88],"E":[68,79,113,134,154,161,162,149,128,103,77,65],"W":[66,78,117,140,165,173,176,161,134,104,77,64],"FLAT":[83,93,129,149,170,175,178,168,146,121,95,81]},"רחובות":{"S":[106,108,141,154,165,166,172,169,156,139,116,106],"SE":[96,100,132,147,161,164,168,163,147,128,104,95],"SW":[95,100,136,153,169,173,178,171,153,131,105,94],"E":[73,82,116,136,156,163,165,152,131,105,80,69],"W":[71,82,121,145,167,176,179,164,138,109,80,69],"FLAT":[89,96,133,153,172,177,181,171,150,125,98,87]},"פתח תקווה":{"S":[104,107,141,154,165,167,172,169,156,139,114,103],"SE":[94,99,132,147,161,164,168,162,147,127,103,92],"SW":[93,99,135,153,169,173,178,170,152,130,103,92],"E":[71,81,116,136,155,163,164,152,131,105,79,67],"W":[70,80,120,145,167,176,179,163,138,108,79,67],"FLAT":[87,95,132,153,172,177,181,171,149,125,97,84]},"קריית שמונה":{"S":[93,97,133,147,165,169,175,173,157,135,108,91],"SE":[86,93,126,142,161,168,173,167,149,127,100,84],"SW":[81,87,125,142,165,173,178,169,148,123,95,79],"E":[65,76,111,132,156,167,169,156,132,104,76,62],"W":[60,70,109,132,160,173,176,159,130,100,70,56],"FLAT":[78,87,125,145,170,180,184,174,149,121,92,75]},"דימונה":{"S":[122,123,156,163,170,168,173,172,161,149,128,122],"SE":[112,115,148,157,167,169,172,168,154,139,118,111],"SW":[109,112,150,161,172,173,177,171,156,138,115,108],"E":[85,95,130,146,163,170,171,159,139,115,90,81],"W":[81,90,131,152,170,176,178,164,140,114,87,78],"FLAT":[103,109,147,162,177,180,183,175,155,134,109,100]},"אשקלון":{"S":[109,112,146,157,167,166,171,167,156,141,118,107],"SE":[98,104,137,150,163,164,167,161,146,129,105,96],"SW":[98,104,141,156,171,172,176,169,152,132,107,96],"E":[74,84,119,138,157,163,164,151,130,106,80,70],"W":[74,85,125,147,169,175,178,162,137,110,82,70],"FLAT":[91,100,138,156,174,177,180,170,149,126,100,88]}}};
+// גרסה 2 – גאומטריה של גג משורטט על המפה ותפוקה לפי כיוון אמיתי
+const CITY_COORDS = {"ירושלים":[31.778,35.235],"בית שמש":[31.747,34.988],"בני ברק":[32.084,34.834],"תל אביב":[32.085,34.781],"חיפה":[32.794,34.990],"באר שבע":[31.252,34.791],"אשדוד":[31.804,34.655],"נתניה":[32.321,34.853],"מודיעין עילית":[31.932,35.043],"ביתר עילית":[31.697,35.115],"אלעד":[32.052,34.951],"צפת":[32.965,35.496],"טבריה":[32.794,35.531],"אילת":[29.558,34.952],"עפולה":[32.608,35.289],"רחובות":[31.894,34.811],"פתח תקווה":[32.087,34.887],"קריית שמונה":[33.207,35.571],"דימונה":[31.069,35.033],"אשקלון":[31.668,34.571]};
+
+function nearestCity(lat, lng) {
+  let best = null, bd = Infinity;
+  for (const [c, [la, lo]] of Object.entries(CITY_COORDS)) {
+    const d = (la - lat) ** 2 + ((lo - lng) * Math.cos(lat * Math.PI / 180)) ** 2;
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
+}
+
+// המרה לרשת מקומית במטרים סביב נקודת ייחוס
+function toLocal(pts) {
+  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length;
+  const lng0 = pts.reduce((s, p) => s + p.lng, 0) / pts.length;
+  const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  return { lat0, lng0, kx, ky, xy: pts.map(p => ({ x: (p.lng - lng0) * kx, y: (p.lat - lat0) * ky })) };
+}
+const fromLocal = (L, x, y) => ({ lat: L.lat0 + y / L.ky, lng: L.lng0 + x / L.kx });
+
+function polyArea(xy) { let a = 0; for (let i = 0; i < xy.length; i++) { const p = xy[i], q = xy[(i + 1) % xy.length]; a += p.x * q.y - q.x * p.y; } return a / 2; }
+
+// כיוון (אזימוט) של קו: 0=צפון, 90=מזרח (במעלות מצפון, עם כיוון השעון)
+const bearing = (dx, dy) => (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+
+// מחזיר את ארבעת כיווני השיפוע האפשריים: ניצבים לצלע הארוכה ולצלע הניצבת לה
+function slopeOptions(pts) {
+  const L = toLocal(pts); const xy = L.xy;
+  let best = 0, ang = 0;
+  for (let i = 0; i < xy.length; i++) { const p = xy[i], q = xy[(i + 1) % xy.length];
+    const len = Math.hypot(q.x - p.x, q.y - p.y); if (len > best) { best = len; ang = Math.atan2(q.y - p.y, q.x - p.x); } }
+  const edgeBearing = bearing(Math.cos(ang), Math.sin(ang));
+  return { axisAngle: ang, options: [0, 90, 180, 270].map(o => (edgeBearing + 90 + o) % 360) };
+}
+
+const COMPASS = [[0,'צפון'],[45,'צפון-מזרח'],[90,'מזרח'],[135,'דרום-מזרח'],[180,'דרום'],[225,'דרום-מערב'],[270,'מערב'],[315,'צפון-מערב']];
+function compassName(b) { let best = COMPASS[0]; for (const c of COMPASS) { const d = Math.min(Math.abs(c[0] - b), 360 - Math.abs(c[0] - b)); if (d < Math.min(Math.abs(best[0] - b), 360 - Math.abs(best[0] - b))) best = c; } return best[1]; }
+
+// תפוקה חודשית לקוט"פ לפי אזימוט (מעלות מצפון). אינטרפולציה בין E/SE/S/SW/W
+function monthlyYield(cityData, facing, flat) {
+  if (flat) return cityData.FLAT.slice();
+  const az = ((facing - 180 + 540) % 360) - 180; // 0=דרום, שלילי=מזרח, חיובי=מערב
+  const keys = [[-90,'E'],[-45,'SE'],[0,'S'],[45,'SW'],[90,'W']];
+  const a = Math.max(-90, Math.min(90, az));
+  let lo = keys[0], hi = keys[4];
+  for (let i = 0; i < 4; i++) if (a >= keys[i][0] && a <= keys[i + 1][0]) { lo = keys[i]; hi = keys[i + 1]; break; }
+  const t = hi[0] === lo[0] ? 0 : (a - lo[0]) / (hi[0] - lo[0]);
+  let m = cityData[lo[1]].map((v, i) => v + (cityData[hi[1]][i] - v) * t);
+  if (Math.abs(az) > 90) { const f = 1 - (Math.abs(az) - 90) / 90 * 0.3; m = m.map(v => v * f); } // שיפוע צפוני – הערכה גסה
+  return m;
+}
+
+function pointInPoly(x, y, xy) { let c = false; for (let i = 0, j = xy.length - 1; i < xy.length; j = i++) {
+  const a = xy[i], b = xy[j]; if (((a.y > y) !== (b.y > y)) && (x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x)) c = !c; } return c; }
+function distToSeg(px, py, a, b) { const dx = b.x - a.x, dy = b.y - a.y; const l2 = dx * dx + dy * dy;
+  let t = l2 ? ((px - a.x) * dx + (py - a.y) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - a.x - t * dx, py - a.y - t * dy); }
+function insideWithSetback(x, y, xy, s) { if (!pointInPoly(x, y, xy)) return false;
+  for (let i = 0; i < xy.length; i++) if (distToSeg(x, y, xy[i], xy[(i + 1) % xy.length]) < s - 1e-9) return false; return true; }
+
+// פריסת פאנלים בתוך המצולע, מיושרת לצלע הארוכה
+function layoutOnRoof(pts, flat, panel, maxPanels) {
+  // פריסה: מנסים ליישר לכל אחת מצלעות הגג, לאורך ולרוחב, ובהזזות קטנות של הרשת – ובוחרים את הפריסה שמכניסה הכי הרבה פאנלים
+  const L = toLocal(pts);
+  const setback = flat ? 0.5 : 0.3;            // מרחק מקצה הגג (מ')
+  const gap = 0.02;                             // מרווח בין פאנלים סמוכים
+  const tilt = 10 * Math.PI / 180;              // הטיה בגג שטוח
+  const sunWinter = 32 * Math.PI / 180;         // גובה שמש בצהרי דצמבר בישראל – למניעת הצללה בין שורות
+  const n = L.xy.length, angles = [];
+  for (let i = 0; i < n; i++) {
+    const a = L.xy[i], b = L.xy[(i + 1) % n];
+    if (Math.hypot(b.x - a.x, b.y - a.y) < 1) continue;
+    let ang = Math.atan2(b.y - a.y, b.x - a.x) % (Math.PI / 2); if (ang < 0) ang += Math.PI / 2;
+    if (!angles.some(x => Math.abs(x - ang) < 0.03)) angles.push(ang);
+  }
+  if (!angles.length) angles.push(0);
+  let best = [], bestAng = 0;
+  for (const ang of angles) {
+    const c = Math.cos(-ang), s = Math.sin(-ang);
+    const rxy = L.xy.map(p => ({ x: p.x * c - p.y * s, y: p.x * s + p.y * c }));
+    const minX = Math.min(...rxy.map(p => p.x)), maxX = Math.max(...rxy.map(p => p.x));
+    const minY = Math.min(...rxy.map(p => p.y)), maxY = Math.max(...rxy.map(p => p.y));
+    for (const orient of ['portrait', 'landscape']) {
+      const pw = orient === 'portrait' ? panel.w : panel.h;
+      const pd0 = orient === 'portrait' ? panel.h : panel.w;
+      const pd = flat ? pd0 * Math.cos(tilt) : pd0;
+      const rowGap = flat ? pd0 * Math.sin(tilt) / Math.tan(sunWinter) : gap;
+      const pitch = pd + rowGap, step = pw + gap;
+      for (let ox = 0; ox < step; ox += 0.25) for (let oy = 0; oy < pitch; oy += 0.25) {
+        const placed = [];
+        for (let y = minY + setback + oy; y + pd <= maxY - setback + 1e-9; y += pitch)
+          for (let x = minX + setback + ox; x + pw <= maxX - setback + 1e-9; x += step) {
+            const corners = [[x, y], [x + pw, y], [x + pw, y + pd], [x, y + pd]];
+            if (corners.every(([cx, cy]) => insideWithSetback(cx, cy, rxy, setback))) placed.push(corners);
+          }
+        if (placed.length > best.length) { best = placed; bestAng = ang; }
+      }
+    }
+  }
+  const capped = best.length > maxPanels; best = best.slice(0, maxPanels);
+  const cc = Math.cos(bestAng), ss = Math.sin(bestAng);
+  const back = (x, y) => fromLocal(L, x * cc - y * ss, x * ss + y * cc);
+  return { count: best.length, capped, area: Math.abs(polyArea(L.xy)), panels: best.map(cs => cs.map(([x, y]) => back(x, y))) };
+}
+
+if (typeof module !== 'undefined') module.exports = { nearestCity, slopeOptions, compassName, monthlyYield, layoutOnRoof, toLocal, CITY_COORDS };
+
+// מנוע חיסכון: סולארי בלבד / אגירה בלבד / שילוב – לפי שיטת החישוב של צור מערכות (אקסלי "התאמת מערכת" ו"חישוב חיסכון צבירה")
+// כל התעריפים באגורות לקוט"ש לפני מע"מ, ספר התעריפים של רשות החשמל – יולי 2026
+const TARIFFS = {
+  flat: 53.83,                                    // תעריף ביתי אחיד
+  tou: {                                          // תעו"ז מתח נמוך, לוח 5.2-1
+    winter:     { peak: 97.20,  off: 39.52, days: 90,  peakDaysShare: 1,     peakHours: 5 }, // דצמ'–פבר', כל הימים 17–22
+    transition: { peak: 42.02,  off: 38.80, days: 153, peakDaysShare: 5 / 7, peakHours: 5 }, // מרץ–מאי, אוק'–נוב', א–ה 17–22
+    summer:     { peak: 145.96, off: 42.73, days: 122, peakDaysShare: 5 / 7, peakHours: 6 }  // יוני–ספט', א–ה 17–23
+  },
+  feedIn: [[15, 48], [100, 41], [300, 24.5], [630, 18.91]], // מדרגות תעריף מכירה לחח"י (קילוואט, אגורות)
+  vat: 0.18
+};
+const SAV_DEFAULTS = {
+  dischargeEff: 0.956,   // מקדם פריקה – כמו באקסל
+  chargeFactor: 0.973,   // מקדם טעינה – כמו באקסל
+  reserve: 1.1,          // תוספת אגירה חובה 10%: קיבולת שימושית = נומינלית / 1.1
+  shabbatot: 60,         // שבתות וימים טובים בשנה
+  genCost: 2.5,          // עלות קוט"ש מגנרטור (₪)
+  storagePerKwh: 900,    // ₪ לקוט"ש אגירה, לפני מע"מ
+  inverterPerKw: 300,    // ₪ לקילוואט ממיר, לפני מע"מ
+  storageFixed: { home: 10000, inst: 47000 }, // התקנה, לוח וכבילה (במוסד: 35,000 + 12,000 כבילת AC כמו באקסל)
+  solarLife: 25, storageLife: 15
+};
+
+// תעריף מכירה משוקלל לפי גודל המערכת (מדרגות)
+function feedInRate(kw) {
+  let prev = 0, sum = 0;
+  for (const [cap, ag] of TARIFFS.feedIn) { if (kw <= prev) break; sum += (Math.min(kw, cap) - prev) * ag; prev = cap; }
+  if (kw > prev) sum += (kw - prev) * TARIFFS.feedIn[TARIFFS.feedIn.length - 1][1];
+  return kw > 0 ? sum / kw / 100 : TARIFFS.feedIn[0][1] / 100; // ₪ לקוט"ש
+}
+
+// ארביטראז' תעו"ז: טעינה בשפל ופריקה בפסגה, לפי עונות
+// opts.allDays=true + opts.seasonShares משחזרים בדיוק את האקסל (שבו כל ימי השנה נספרים כימי פסגה)
+function touArbitrage(usable, inverterKw, eveningKwh, vatMul, opts = {}) {
+  const T = opts.tariffs || TARIFFS.tou, E = opts.dischargeEff ?? SAV_DEFAULTS.dischargeEff, C = opts.chargeFactor ?? SAV_DEFAULTS.chargeFactor;
+  let total = 0, energy = 0; const bySeason = {};
+  for (const [name, s] of Object.entries(T)) {
+    const daily = Math.min(usable, inverterKw > 0 ? inverterKw * s.peakHours : usable, eveningKwh > 0 ? eveningKwh : usable);
+    const days = opts.seasonShares ? 365 * opts.seasonShares[name] : s.days * (opts.allDays ? 1 : s.peakDaysShare);
+    const perKwh = Math.max(0, (s.peak * E - s.off * C) / 100) * vatMul;
+    bySeason[name] = days * daily * perKwh; total += bySeason[name]; energy += days * daily;
+  }
+  return { total, energy, bySeason };
+}
+
+// inp: { kw, kwh (ייצור שנתי), customer:'home'|'inst', tariff:'flat'|'tou', eveningKwh (צריכת פסגה יומית), batteryKwh (נומינלי),
+//        shabbatKwh, genCost, solarCostPerKw (₪ כולל מע"מ), vatIncluded }
+function computeSavings(inp) {
+  const D = SAV_DEFAULTS, vatMul = inp.vatIncluded === false ? 1 : 1 + TARIFFS.vat;
+  const fi = feedInRate(inp.kw);
+  const usable = (inp.batteryKwh || 0) / D.reserve;
+  const inverterKw = Math.max(5, Math.ceil(usable / 2 / 5) * 5);
+  const offAvg = Object.values(TARIFFS.tou).reduce((a, s) => a + s.off * s.days, 0) / 365 / 100;
+  const chargePrice = inp.tariff === 'tou' ? offAvg : TARIFFS.flat / 100;
+  const genCost = inp.genCost ?? D.genCost;
+
+  // 1. סולארי בלבד – מכירת כל הייצור לחח"י
+  const solarSave = inp.kwh * fi;
+  const solarCost = inp.kw * inp.solarCostPerKw;
+
+  // 2. אגירה בלבד
+  const fixed = D.storageFixed[inp.customer === 'inst' ? 'inst' : 'home'];
+  const storageCost = usable > 0 ? (inp.batteryKwh * D.storagePerKwh + inverterKw * D.inverterPerKw + fixed) * (1 + TARIFFS.vat) : 0;
+  const arb = inp.tariff === 'tou' && usable > 0 ? touArbitrage(usable, inverterKw, inp.eveningKwh, vatMul) : { total: 0, energy: 0, bySeason: {} };
+  const shabbatKwh = Math.min(inp.shabbatKwh || 0, usable);
+  const shabbatSave = usable > 0 ? D.shabbatot * shabbatKwh * Math.max(0, genCost - chargePrice * vatMul) : 0;
+  const storageSave = arb.total + shabbatSave;
+
+  // 3. שילוב: בתעו"ז הסוללה נטענת מהרשת בשפל (זול מתעריף המכירה) והסולארי נמכר; בתעריף אחיד היא נטענת מהשמש ופורקת בערב
+  let comboExtra = 0;
+  if (usable > 0 && inp.tariff !== 'tou' && inp.kwh > 0) {
+    const daily = Math.min(usable, inp.eveningKwh > 0 ? inp.eveningKwh : usable, inp.kwh / 365);
+    comboExtra = 365 * daily * Math.max(0, (TARIFFS.flat / 100) * vatMul * D.dischargeEff - fi * D.chargeFactor);
+  }
+  const comboSave = solarSave + storageSave + comboExtra;
+  const comboCost = solarCost + storageCost;
+
+  // השוואה: כמה הייתה חוסכת אגירה במעבר לתעו"ז (כשהלקוח בתעריף אחיד)
+  const touIfSwitch = inp.tariff !== 'tou' && usable > 0 ? touArbitrage(usable, inverterKw, inp.eveningKwh, vatMul).total : 0;
+
+  const pay = (c, s) => (s > 0 ? c / s : Infinity);
+  return {
+    feedIn: fi, usable, inverterKw,
+    solar:    { cost: solarCost,   save: solarSave,   payback: pay(solarCost, solarSave),   life: solarSave * D.solarLife - solarCost },
+    storage:  { cost: storageCost, save: storageSave, payback: pay(storageCost, storageSave), life: storageSave * D.storageLife - storageCost, arbitrage: arb.total, shabbat: shabbatSave, bySeason: arb.bySeason },
+    combined: { cost: comboCost,   save: comboSave,   payback: pay(comboCost, comboSave),   extra: comboExtra },
+    touIfSwitch
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { TARIFFS, SAV_DEFAULTS, feedInRate, touArbitrage, computeSavings };
+
+
+// ===== הגדרות מנהל המערכת =====
+// ערכי ברירת המחדל כאן. מנהל המערכת משנה אותם במסך הניהול (admin.html) והם נשמרים במסד הנתונים; הלקוחות לא יכולים לשנות אותם.
+const SETTINGS = { priceHome: 4000, priceInst: 3400, degradation: 0.5 };
+const SETTINGS_URL = 'https://firestore.googleapis.com/v1/projects/zur-solar/databases/(default)/documents/config/settings';
+// [מפתח, תיאור, מינימום, מקסימום, קבוצה, קריאה, כתיבה]
+const SETTING_FIELDS = [
+  ['priceHome', 'מערכת סולארית לבית – ₪ לקילוואט, לפני מע"מ', 1000, 15000, 'מחירי מערכת סולארית', () => SETTINGS.priceHome, v => SETTINGS.priceHome = v],
+  ['priceInst', 'מערכת סולארית למוסד או עסק – ₪ לקילוואט, לפני מע"מ', 1000, 15000, 'מחירי מערכת סולארית', () => SETTINGS.priceInst, v => SETTINGS.priceInst = v],
+  ['degradation', 'ירידה בתפוקה בשנה (%)', 0, 3, 'מחירי מערכת סולארית', () => SETTINGS.degradation, v => SETTINGS.degradation = v],
+  ['storagePerKwh', 'סוללה – ₪ לקוט"ש, לפני מע"מ', 100, 5000, 'מחירי אגירה', () => SAV_DEFAULTS.storagePerKwh, v => SAV_DEFAULTS.storagePerKwh = v],
+  ['inverterPerKw', 'ממיר – ₪ לקילוואט, לפני מע"מ', 0, 3000, 'מחירי אגירה', () => SAV_DEFAULTS.inverterPerKw, v => SAV_DEFAULTS.inverterPerKw = v],
+  ['storageFixedHome', 'עלות קבועה לבית (התקנה ולוח) – ₪, לפני מע"מ', 0, 200000, 'מחירי אגירה', () => SAV_DEFAULTS.storageFixed.home, v => SAV_DEFAULTS.storageFixed.home = v],
+  ['storageFixedInst', 'עלות קבועה למוסד (התקנה, לוח וכבילה) – ₪, לפני מע"מ', 0, 500000, 'מחירי אגירה', () => SAV_DEFAULTS.storageFixed.inst, v => SAV_DEFAULTS.storageFixed.inst = v],
+  ['genCost', 'עלות חשמל מגנרטור – ₪ לקוט"ש', 0.5, 10, 'שבת וגנרטור', () => SAV_DEFAULTS.genCost, v => SAV_DEFAULTS.genCost = v],
+  ['shabbatot', 'שבתות וימים טובים בשנה', 0, 80, 'שבת וגנרטור', () => SAV_DEFAULTS.shabbatot, v => SAV_DEFAULTS.shabbatot = v],
+  ['flat', 'תעריף רגיל (אחיד)', 10, 300, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.flat, v => TARIFFS.flat = v],
+  ['winPeak', 'תעו"ז חורף – פסגה', 10, 500, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.tou.winter.peak, v => TARIFFS.tou.winter.peak = v],
+  ['winOff', 'תעו"ז חורף – שפל', 10, 500, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.tou.winter.off, v => TARIFFS.tou.winter.off = v],
+  ['trPeak', 'תעו"ז מעבר (אביב וסתיו) – פסגה', 10, 500, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.tou.transition.peak, v => TARIFFS.tou.transition.peak = v],
+  ['trOff', 'תעו"ז מעבר (אביב וסתיו) – שפל', 10, 500, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.tou.transition.off, v => TARIFFS.tou.transition.off = v],
+  ['sumPeak', 'תעו"ז קיץ – פסגה', 10, 500, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.tou.summer.peak, v => TARIFFS.tou.summer.peak = v],
+  ['sumOff', 'תעו"ז קיץ – שפל', 10, 500, 'תעריפי חשמל – אגורות לקוט"ש, לפני מע"מ', () => TARIFFS.tou.summer.off, v => TARIFFS.tou.summer.off = v],
+  ['feed15', 'מכירה לחברת החשמל – עד 15 קילוואט', 1, 200, 'תעריפי מכירת חשמל סולארי – אגורות לקוט"ש', () => TARIFFS.feedIn[0][1], v => TARIFFS.feedIn[0][1] = v],
+  ['feed100', 'מכירה – מ-15 עד 100 קילוואט', 1, 200, 'תעריפי מכירת חשמל סולארי – אגורות לקוט"ש', () => TARIFFS.feedIn[1][1], v => TARIFFS.feedIn[1][1] = v],
+  ['feed300', 'מכירה – מ-100 עד 300 קילוואט', 1, 200, 'תעריפי מכירת חשמל סולארי – אגורות לקוט"ש', () => TARIFFS.feedIn[2][1], v => TARIFFS.feedIn[2][1] = v],
+  ['feed630', 'מכירה – מ-300 עד 630 קילוואט', 1, 200, 'תעריפי מכירת חשמל סולארי – אגורות לקוט"ש', () => TARIFFS.feedIn[3][1], v => TARIFFS.feedIn[3][1] = v],
+  ['vatPct', 'מע"מ (%)', 0, 30, 'מע"מ', () => Math.round(TARIFFS.vat * 1000) / 10, v => TARIFFS.vat = v / 100]
+];
+function currentSettings() { const o = {}; SETTING_FIELDS.forEach(f => o[f[0]] = f[5]()); return o; }
+// מחיל ערכים שהגיעו מהמסד; ערך חסר, לא מספרי או מחוץ לטווח – נשאר ערך ברירת המחדל
+function applySettings(vals) {
+  let n = 0;
+  SETTING_FIELDS.forEach(([k, , min, max, , , set]) => { const v = vals ? Number(vals[k]) : NaN; if (vals && vals[k] != null && isFinite(v) && v >= min && v <= max) { set(v); n++; } });
+  return n;
+}
+function parseFirestoreDoc(doc) {
+  const o = {}; const f = (doc && doc.fields) || {};
+  for (const k in f) { const v = f[k]; if ('doubleValue' in v) o[k] = Number(v.doubleValue); else if ('integerValue' in v) o[k] = Number(v.integerValue); }
+  return o;
+}
+async function loadSettings() {
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(SETTINGS_URL, { signal: ctl.signal, cache: 'no-store' }); clearTimeout(t);
+    if (!r.ok) return 0;
+    return applySettings(parseFirestoreDoc(await r.json()));
+  } catch (e) { return 0; }
+}
+
+
+// ===== מפת GovMap (המרכז למיפוי ישראל) – תצלום אוויר חד לסימון הגג =====
+// המרות בין WGS84 (lat/lng) לרשת ישראל החדשה ITM (EPSG:2039): Transverse Mercator על GRS80 + העתקת דאטום 7 פרמטרים
+const ITM = (() => {
+  const a = 6378137, f = 1 / 298.257222101, e2 = f * (2 - f), k0 = 1.0000067, FE = 219529.584, FN = 626907.39;
+  const lat0 = (31 + 44 / 60 + 3.8170 / 3600) * Math.PI / 180, lon0 = (35 + 12 / 60 + 16.2610 / 3600) * Math.PI / 180;
+  const aW = 6378137, fW = 1 / 298.257223563, e2W = fW * (2 - fW);
+  const H = { dx: -24.0024, dy: -17.1032, dz: -17.8444, rx: -0.33077, ry: -1.85269, rz: 1.66969, s: 5.4248 }; // Israel 1993 -> WGS84 (position vector)
+  const sec = Math.PI / 648000;
+  const M = p => { const e4 = e2 * e2, e6 = e4 * e2;
+    return a * ((1 - e2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * p - (3 * e2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * p) + (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * p) - (35 * e6 / 3072) * Math.sin(6 * p)); };
+  const M0 = M(lat0);
+  const toXYZ = (lat, lon, A, E2) => { const N = A / Math.sqrt(1 - E2 * Math.sin(lat) ** 2); return [N * Math.cos(lat) * Math.cos(lon), N * Math.cos(lat) * Math.sin(lon), N * (1 - E2) * Math.sin(lat)]; };
+  const toGeo = ([X, Y, Z], A, E2) => { const lon = Math.atan2(Y, X), p = Math.hypot(X, Y); let lat = Math.atan2(Z, p * (1 - E2));
+    for (let i = 0; i < 6; i++) { const N = A / Math.sqrt(1 - E2 * Math.sin(lat) ** 2); lat = Math.atan2(Z + E2 * N * Math.sin(lat), p); } return [lat, lon]; };
+  const helmert = ([X, Y, Z], sign) => { const rx = sign * H.rx * sec, ry = sign * H.ry * sec, rz = sign * H.rz * sec, m = 1 + sign * H.s * 1e-6;
+    return [sign * H.dx + m * (X - rz * Y + ry * Z), sign * H.dy + m * (rz * X + Y - rx * Z), sign * H.dz + m * (-ry * X + rx * Y + Z)]; };
+  function fromLatLng(latDeg, lngDeg) {
+    let [lat, lon] = toGeo(helmert(toXYZ(latDeg * Math.PI / 180, lngDeg * Math.PI / 180, aW, e2W), -1), a, e2);
+    const ep2 = e2 / (1 - e2), N = a / Math.sqrt(1 - e2 * Math.sin(lat) ** 2), T = Math.tan(lat) ** 2, C = ep2 * Math.cos(lat) ** 2, A = (lon - lon0) * Math.cos(lat);
+    const x = FE + k0 * N * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120);
+    const y = FN + k0 * (M(lat) - M0 + N * Math.tan(lat) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6 / 720));
+    return { x, y };
+  }
+  function toLatLng(x, y) {
+    const ep2 = e2 / (1 - e2), M1 = M0 + (y - FN) / k0, mu = M1 / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256)), e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    const p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + (151 * e1 ** 3 / 96) * Math.sin(6 * mu) + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+    const N1 = a / Math.sqrt(1 - e2 * Math.sin(p1) ** 2), T1 = Math.tan(p1) ** 2, C1 = ep2 * Math.cos(p1) ** 2, R1 = a * (1 - e2) / (1 - e2 * Math.sin(p1) ** 2) ** 1.5, D = (x - FE) / (N1 * k0);
+    const lat = p1 - (N1 * Math.tan(p1) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D ** 4 / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D ** 6 / 720);
+    const lon = lon0 + (D - (1 + 2 * T1 + C1) * D ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D ** 5 / 120) / Math.cos(p1);
+    const [la, lo] = toGeo(helmert(toXYZ(lat, lon, a, e2), 1), aW, e2W);
+    return { lat: la * 180 / Math.PI, lng: lo * 180 / Math.PI };
+  }
+  return { fromLatLng, toLatLng };
+})();
+if (typeof module !== 'undefined') module.exports = { ITM };
+
+const GM = { token: '', state: 'off', active: false, timer: null, pending: null, center: null };
+// state: off (לא נטען) | loading | ready | failed
+function gmLoadScript() {
+  return new Promise((res, rej) => { if (window.govmap) return res();
+    const s = document.createElement('script'); s.src = 'https://www.govmap.gov.il/govmap/api/govmap.api.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+function gmShow(on) {
+  GM.active = on; $('gmap').classList.toggle('hidden', !on); $('map').classList.toggle('hidden', on);
+  $('mapSwitch').textContent = on ? 'התצלום לא ברור? עברו לתצלום של גוגל' : 'חזרה לתצלום האוויר הממשלתי (חד יותר)';
+  $('mapSwitch').classList.toggle('hidden', GM.state !== 'ready');
+  $('mapSrc').textContent = on ? 'תצלום אוויר: המרכז למיפוי ישראל (GovMap)' : '';
+  if (!on && window.google && map) { google.maps.event.trigger(map, 'resize'); if (GM.center) map.setCenter(GM.center); }
+}
+function gmFail() { if (GM.state === 'ready') return; GM.state = 'failed'; gmShow(false); }
+// פותח את המפה הממשלתית במיקום הבית; אם היא לא עולה תוך 12 שניות – נשארים עם גוגל
+function gmOpen(loc) {
+  GM.center = loc; const c = ITM.fromLatLng(loc.lat, loc.lng);
+  if (GM.state === 'failed' || !/^[0-9a-f-]{36}$/.test(GM.token)) return;
+  if (GM.state === 'ready') { govmap.zoomToXY({ x: c.x, y: c.y, level: 13, marker: false }); gmShow(true); gmSync(); return; }
+  if (GM.state === 'loading') { GM.pending = c; return; }
+  GM.state = 'loading'; gmShow(true);
+  const to = setTimeout(gmFail, 12000);
+  gmLoadScript().then(() => {
+    govmap.createMap('gmap', { token: GM.token, background: '2', center: { x: c.x, y: c.y }, level: 13, identifyOnClick: false, layersMode: 4, bgButton: false, zoomButtons: true, showXY: false, setMapMarker: false,
+      onError: () => gmFail(),
+      onLoad: () => { clearTimeout(to); if (GM.state === 'failed') return; GM.state = 'ready'; gmShow(GM.active);
+        govmap.onEvent(govmap.events.CLICK).progress(e => { if (!GM.active || $('drawBtns').classList.contains('hidden') || !e || !e.mapPoint) return; addPoint(ITM.toLatLng(e.mapPoint.x, e.mapPoint.y)); });
+        if (GM.pending) { govmap.zoomToXY({ x: GM.pending.x, y: GM.pending.y, level: 13, marker: false }); GM.pending = null; }
+        gmSync(); } });
+  }).catch(gmFail);
+}
+const gmWkt = pts => { const q = pts.map(p => { const c = ITM.fromLatLng(p.lat, p.lng); return c.x.toFixed(2) + ' ' + c.y.toFixed(2); }); return q; };
+const gmPoly = pts => { const q = gmWkt(pts); return 'POLYGON((' + q.concat(q[0]).join(',') + '))'; };
+// מצייר מחדש על המפה הממשלתית את כל מה שמסומן: פינות, קו הגג, פאנלים וחץ השיפוע
+function gmSync() { clearTimeout(GM.timer); GM.timer = setTimeout(gmDraw, 60); }
+function gmDraw() {
+  if (GM.state !== 'ready') return;
+  const gold = [242, 177, 52], navy = [15, 42, 68], polys = [], syms = [], lines = [];
+  const done = !!S.poly;
+  if (S.pts.length >= 3) { polys.push(gmPoly(S.pts)); syms.push({ outlineColor: [...gold, 1], outlineWidth: 3, fillColor: [...gold, done ? 0.12 : 0.2] }); }
+  else if (S.pts.length === 2) lines.push('LINESTRING(' + gmWkt(S.pts).join(',') + ')');
+  (S.panelPaths || []).forEach(p => { polys.push(gmPoly(p)); syms.push({ outlineColor: [159, 195, 232, 1], outlineWidth: 1, fillColor: [29, 79, 134, 0.85] }); });
+  if (!done) S.pts.forEach(p => { const c = ITM.fromLatLng(p.lat, p.lng), r = 0.45, q = [];
+    for (let i = 0; i <= 12; i++) q.push((c.x + r * Math.cos(i * Math.PI / 6)).toFixed(2) + ' ' + (c.y + r * Math.sin(i * Math.PI / 6)).toFixed(2));
+    polys.push('POLYGON((' + q.join(',') + '))'); syms.push({ outlineColor: [...navy, 1], outlineWidth: 2, fillColor: [...gold, 1] }); });
+  if (S.arrowSeg) { const a = ITM.fromLatLng(S.arrowSeg[0].lat, S.arrowSeg[0].lng), b = ITM.fromLatLng(S.arrowSeg[1].lat, S.arrowSeg[1].lng);
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, h = 1.4, w = 0.8;
+    lines.push(`LINESTRING(${a.x.toFixed(2)} ${a.y.toFixed(2)},${b.x.toFixed(2)} ${b.y.toFixed(2)})`);
+    const t = [[b.x + ux * h, b.y + uy * h], [b.x - uy * w, b.y + ux * w], [b.x + uy * w, b.y - ux * w]].map(v => v[0].toFixed(2) + ' ' + v[1].toFixed(2));
+    polys.push('POLYGON((' + t.concat(t[0]).join(',') + '))'); syms.push({ outlineColor: [...navy, 1], outlineWidth: 1, fillColor: [255, 255, 255, 1] }); }
+  const base = { showBubble: false, symbols: [] };
+  const first = polys.length ? { ...base, wkts: polys, names: polys.map((_, i) => 'p' + i), geometryType: govmap.geometryType.POLYGON, defaultSymbol: syms[0], symbols: syms, clearExisting: true, data: { tooltips: polys.map(() => '') } } : null;
+  const second = lines.length ? { ...base, wkts: lines, names: lines.map((_, i) => 'l' + i), geometryType: govmap.geometryType.POLYLINE, defaultSymbol: { color: done ? [255, 255, 255, 1] : [...gold, 1], width: 4 }, clearExisting: !first, data: { tooltips: lines.map(() => '') } } : null;
+  if (!first && !second) { govmap.displayGeometries({ ...base, wkts: [], names: [], geometryType: govmap.geometryType.POLYGON, defaultSymbol: { outlineColor: [0, 0, 0, 0], outlineWidth: 0, fillColor: [0, 0, 0, 0] }, clearExisting: true, data: { tooltips: [] } }); return; }
+  Promise.resolve(first ? govmap.displayGeometries(first) : null).then(() => second && govmap.displayGeometries(second)).catch(() => {});
+}
+
+// הגדרות מנהל המערכת – הלקוחות לא יכולים לשנות אותן. לשינוי: לעדכן כאן ולהעלות גרסה
+const PANEL = { watt: 650, w: 1.303, h: 2.384 }, MAX_KW = { home: 15, inst: 300 };
+const maxPanels = () => Math.floor(MAX_KW[S.cust] * 1000 / PANEL.watt);
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('he-IL'), fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('he-IL');
+const MONTHS = ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+const S = { pts: [], roofType: 'pitched', facing: null, shade: 1, cust: 'home', markers: [], poly: null, panelPolys: [], panelPaths: [], arrow: null, arrowSeg: null, kw: 0, kwh: 0, edited: {} };
+let map, geocoder, line;
+
+function step(n) {
+  for (let i = 1; i <= 5; i++) $('p' + i).className = i < n ? 'done' : i === n ? 'cur' : '';
+  $('s1').classList.toggle('hidden', n !== 1);
+  $('mapCard').classList.toggle('hidden', n === 1);
+  $('drawBtns').classList.toggle('hidden', n !== 2);
+  $('s3').classList.toggle('hidden', n !== 3);
+  $('s4').classList.toggle('hidden', n !== 4);
+  $('result').classList.toggle('hidden', n !== 5);
+  const hints = {2: 'לחצו על <b>הפינות של הגג</b>, אחת אחרי השנייה, מסביב לגג. כשסיימתם – לחצו "סיימתי לסמן".',
+    3: 'מעולה! עכשיו ספרו לנו על הגג.', 4: 'עוד שאלה אחת קטנה.', 5: 'הפאנלים שנכנסים על הגג שלכם מסומנים בכחול.'};
+  if (hints[n]) $('hint').innerHTML = hints[n];
+}
+
+window.initMap = function () {
+  map = new google.maps.Map($('map'), { center: { lat: 31.78, lng: 35.21 }, zoom: 8, mapTypeId: 'satellite', tilt: 0,
+    streetViewControl: false, fullscreenControl: true, mapTypeControl: false, rotateControl: false, gestureHandling: 'greedy' });
+  geocoder = new google.maps.Geocoder();
+  line = new google.maps.Polyline({ map, strokeColor: '#E6C992', strokeWeight: 3 });
+  map.addListener('click', e => { if ($('drawBtns').classList.contains('hidden')) return; addPoint(e.latLng); });
+};
+
+function showHouse(loc) { map.setCenter(loc); map.setZoom(19); step(2);
+  const ll = typeof loc.lat === 'function' ? { lat: loc.lat(), lng: loc.lng() } : loc; gmOpen(ll); setTimeout(() => window.scrollTo({ top: $('mapCard').offsetTop - 8, behavior: 'smooth' }), 50); }
+
+$('findBtn').onclick = () => {
+  const a = $('addr').value.trim(), err = $('addrErr');
+  if (!a) { err.textContent = 'נא לכתוב כתובת.'; err.classList.remove('hidden'); return; }
+  if (!geocoder) { err.textContent = 'המפה עדיין נטענת – נסו שוב בעוד רגע.'; err.classList.remove('hidden'); return; }
+  geocoder.geocode({ address: a, region: 'IL', language: 'he' }, (res, status) => {
+    if (status === 'OK' && res[0]) { err.classList.add('hidden'); showHouse(res[0].geometry.location); }
+    else { err.textContent = 'לא מצאנו את הכתובת. נסו לכתוב רחוב, מספר ועיר.'; err.classList.remove('hidden'); }
+  });
+};
+$('addr').addEventListener('keydown', e => { if (e.key === 'Enter') $('findBtn').click(); });
+$('locBtn').onclick = () => {
+  const err = $('addrErr');
+  if (!navigator.geolocation) { err.textContent = 'הדפדפן לא מאפשר לאתר מיקום. כתבו כתובת.'; err.classList.remove('hidden'); return; }
+  navigator.geolocation.getCurrentPosition(p => showHouse({ lat: p.coords.latitude, lng: p.coords.longitude }),
+    () => { err.textContent = 'לא הצלחנו לאתר מיקום. כתבו כתובת.'; err.classList.remove('hidden'); }, { enableHighAccuracy: true, timeout: 10000 });
+};
+
+function addPoint(ll) {
+  const pt = typeof ll.lat === 'function' ? { lat: ll.lat(), lng: ll.lng() } : { lat: ll.lat, lng: ll.lng };
+  S.pts.push(pt);
+  S.markers.push(new google.maps.Marker({ map, position: pt, icon: { path: google.maps.SymbolPath.CIRCLE, scale: 7, fillColor: '#E6C992', fillOpacity: 1, strokeColor: '#060709', strokeWeight: 2 } }));
+  redrawDraft();
+}
+function redrawDraft() {
+  line.setPath(S.pts.concat(S.pts.length > 2 ? [S.pts[0]] : []));
+  $('doneBtn').disabled = S.pts.length < 3;
+  if (S.pts.length >= 3) { const a = layoutOnRoof(S.pts, false, PANEL, 0).area; $('areaTxt').textContent = `שטח הגג שסימנתם: כ-${fmt(a)} מ"ר`; }
+  else $('areaTxt').textContent = S.pts.length ? `סימנתם ${S.pts.length} פינות. צריך לפחות 3.` : '';
+  gmSync();
+}
+function clearAll() {
+  S.pts = []; S.markers.forEach(m => m.setMap(null)); S.markers = []; line.setPath([]);
+  if (S.poly) S.poly.setMap(null); S.poly = null; clearPanels(); if (S.arrow) S.arrow.setMap(null); S.arrow = null; S.arrowSeg = null; redrawDraft();
+}
+function clearPanels() { S.panelPolys.forEach(p => p.setMap(null)); S.panelPolys = []; S.panelPaths = []; gmSync(); }
+$('mapSwitch').onclick = () => gmShow(!GM.active);
+$('undoBtn').onclick = () => { S.pts.pop(); const m = S.markers.pop(); if (m) m.setMap(null); redrawDraft(); };
+$('clearBtn').onclick = clearAll;
+$('doneBtn').onclick = () => {
+  const area = layoutOnRoof(S.pts, false, PANEL, 0).area;
+  if (area < 6) { $('areaTxt').textContent = 'השטח שסימנתם קטן מדי. ודאו שסימנתם את פינות הגג כולו.'; return; }
+  line.setPath([]); S.markers.forEach(m => m.setMap(null));
+  S.poly = new google.maps.Polygon({ map, paths: S.pts, strokeColor: '#E6C992', strokeWeight: 3, fillColor: '#E6C992', fillOpacity: 0.12, clickable: false });
+  gmSync(); buildSlopes(); step(3);
+};
+
+function buildSlopes() {
+  const so = slopeOptions(S.pts);
+  const order = so.options.slice().sort((a, b) => Math.abs(((a - 180 + 540) % 360) - 180) - Math.abs(((b - 180 + 540) % 360) - 180));
+  S.facing = order[0];
+  $('slopes').innerHTML = order.map((b, i) => {
+    const az = Math.abs(((b - 180 + 540) % 360) - 180), tagTxt = az <= 45 ? 'מצוין' : az <= 115 ? 'סביר' : 'לא מומלץ';
+    return `<button class="choice" data-face="${b}" aria-pressed="${i === 0}"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#727375" stroke-width="1.5"/><g transform="rotate(${b} 17 17)"><path d="M17 5 L22 17 L17 14 L12 17 Z" fill="#E6C992"/></g></svg>${compassName(b)}<small>${tagTxt}</small></button>`;
+  }).join('');
+  drawArrow();
+}
+$('slopes').onclick = e => { const b = e.target.closest('[data-face]'); if (!b) return; S.facing = +b.dataset.face;
+  $('slopes').querySelectorAll('[data-face]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawArrow(); };
+function drawArrow() {
+  if (S.arrow) S.arrow.setMap(null);
+  S.arrowSeg = null; gmSync();
+  if (S.roofType === 'flat') return;
+  const c = S.pts.reduce((a, p) => ({ lat: a.lat + p.lat / S.pts.length, lng: a.lng + p.lng / S.pts.length }), { lat: 0, lng: 0 });
+  const r = S.facing * Math.PI / 180, d = 4, kx = 111320 * Math.cos(c.lat * Math.PI / 180);
+  const end = { lat: c.lat + Math.cos(r) * d / 110540, lng: c.lng + Math.sin(r) * d / kx };
+  S.arrowSeg = [c, end]; gmSync();
+  S.arrow = new google.maps.Polyline({ map, path: [c, end], strokeColor: '#ffffff', strokeWeight: 4,
+    icons: [{ icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 4, fillColor: '#ffffff', fillOpacity: 1, strokeColor: '#060709' }, offset: '100%' }] });
+}
+document.querySelectorAll('[data-roof]').forEach(b => b.onclick = () => { S.roofType = b.dataset.roof;
+  document.querySelectorAll('[data-roof]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('slopeBox').classList.toggle('hidden', S.roofType === 'flat'); $('flatNote').classList.toggle('hidden', S.roofType !== 'flat'); drawArrow(); });
+document.querySelectorAll('[data-shade]').forEach(b => b.onclick = () => { S.shade = +b.dataset.shade;
+  document.querySelectorAll('[data-shade]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+document.querySelectorAll('[data-cust]').forEach(b => b.onclick = () => { S.cust = b.dataset.cust; S.edited = {};
+  // מחיר מערכת סולארית לקילוואט לפני מע"מ: בית 4,000, מוסד 3,400 – ניתן לשינוי בהנחות
+  $('aPrice').value = S.cust === 'inst' ? SETTINGS.priceInst : SETTINGS.priceHome;
+  document.querySelectorAll('[data-cust]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+['sTariff','sEve','sBat','sShab'].forEach(id => $(id).addEventListener(id === 'sTariff' ? 'change' : 'input', () => { S.edited[id] = true; renderSavings(); }));
+$('toShade').onclick = () => step(4);
+$('back2').onclick = () => { clearAll(); step(2); };
+$('back3').onclick = () => step(3);
+$('redoBtn').onclick = () => { clearAll(); step(2); window.scrollTo({ top: $('mapCard').offsetTop - 8, behavior: 'smooth' }); };
+$('calcBtn').onclick = () => { render(); step(5); $('headline').focus(); };
+$('aPrice').value = SETTINGS.priceHome; $('aDeg').value = SETTINGS.degradation;
+loadSettings().then(n => { if (!n) return;
+  $('aPrice').value = S.cust === 'inst' ? SETTINGS.priceInst : SETTINGS.priceHome; $('aDeg').value = SETTINGS.degradation;
+  if (!$('result').classList.contains('hidden') && S.pts.length >= 3) render(); });
+
+// מפת הסבירות לחיבור לרשת – חברת החשמל (שכבה ציבורית)
+const GRID_URL = 'https://services3.arcgis.com/IwBfWsA3Hiwd5dEw/arcgis/rest/services/LV_DAY/FeatureServer/3/query';
+const GRID_LVL = { 'גבוהה מאוד': 5, 'גבוהה': 4, 'בינונית': 3, 'נמוכה': 2, 'נמוכה מאוד': 1 };
+let gridKey = '';
+function gridRow(title, sub, v) {
+  const n = GRID_LVL[v] || 0;
+  return `<div class="grid-row"><div><b>${title}</b><br><span class="sub small">${sub}</span></div><span class="lvl lvl${n}">${v ? 'סבירות ' + v : 'אין מידע'}</span></div>`;
+}
+async function checkGrid(lat, lng) {
+  const key = lat.toFixed(4) + ',' + lng.toFixed(4) + S.cust; if (key === gridKey) return; gridKey = key;
+  const box = $('gridBody'); box.innerHTML = '<p class="sub">בודקים במפת חברת החשמל…</p>';
+  try {
+    const q = `${GRID_URL}?f=json&geometry=${lng},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=TRANSMISSIONSTATIONNAME,POTENTIALITY_TO_CONNECT_D_LV,POTENTIALITY_TO_CONNECT_N_LV,POTENTIALITY_TO_CONNECT_D_MV,POTENTIALITY_TO_CONNECT_N_MV`;
+    const r = await fetch(q).then(x => x.json());
+    if (key !== gridKey) return;
+    const a = r.features && r.features[0] && r.features[0].attributes;
+    if (!a) { box.innerHTML = '<p class="sub">לכתובת הזו אין מידע במפה של חברת החשמל. כדאי לפנות לחברת החשמל או אלינו לבדיקה.</p>'; return; }
+    const inst = S.cust === 'inst';
+    const day = inst ? a.POTENTIALITY_TO_CONNECT_D_MV || a.POTENTIALITY_TO_CONNECT_D_LV : a.POTENTIALITY_TO_CONNECT_D_LV;
+    const night = inst ? a.POTENTIALITY_TO_CONNECT_N_MV || a.POTENTIALITY_TO_CONNECT_N_LV : a.POTENTIALITY_TO_CONNECT_N_LV;
+    const lv = GRID_LVL[day] || 0;
+    const msg = lv >= 4 ? 'הרשת באזור שלכם פנויה יחסית – סביר שיהיה אפשר לחבר מערכת סולארית.'
+      : lv === 3 ? 'הרשת באזור עמוסה חלקית. ייתכן שיהיה צורך בהמתנה או בהגבלת גודל המערכת.'
+      : lv > 0 ? 'הרשת באזור עמוסה. ייתכן שחברת החשמל לא תאשר חיבור כרגע, או תאשר רק מערכת קטנה. במקרה כזה אגירה יכולה לעזור.'
+      : 'אין מידע לאזור הזה. כדאי לבדוק מול חברת החשמל.';
+    box.innerHTML = `<p>${msg}</p>` +
+      gridRow('ייצור ביום', 'מערכת סולארית · 09:00 עד 16:30', day) +
+      gridRow('בערב ובלילה', 'מערכת עם סוללה · 16:30 עד 09:00', night) +
+      (a.TRANSMISSIONSTATIONNAME ? `<p class="sub small">תחנת המשנה של האזור: ${a.TRANSMISSIONSTATIONNAME}${inst ? ' · מוצג מתח גבוה למוסדות ועסקים' : ' · מוצג מתח נמוך לבית פרטי'}</p>` : '');
+  } catch (e) {
+    if (key === gridKey) { gridKey = ''; box.innerHTML = '<p class="sub">לא הצלחנו לבדוק כרגע את מפת חברת החשמל. אפשר לבדוק ישירות בקישור למטה.</p>'; }
+  }
+}
+
+// שורות "איך חישבנו" – נכתבות מתוך ההגדרות, כדי שיתעדכנו כשמנהל המערכת משנה אותן
+function renderAssumptions() {
+  const n = v => String(Math.round(v * 100) / 100), T = TARIFFS.tou, F = TARIFFS.feedIn, D = SAV_DEFAULTS;
+  $('asTar').textContent = `תעריפי חשמל לפי ספר התעריפים של רשות החשמל: תעריף רגיל ${n(TARIFFS.flat)} אג' לקוט"ש. תעו"ז: קיץ ${n(T.summer.peak)}/${n(T.summer.off)}, חורף ${n(T.winter.peak)}/${n(T.winter.off)}, מעבר ${n(T.transition.peak)}/${n(T.transition.off)} אג' (פסגה/שפל). המחירים כאן לפני מע"מ; בחישוב נוסף מע"מ ${n(TARIFFS.vat * 100)}%.`;
+  $('asShab').textContent = `שבת: ${n(D.shabbatot)} שבתות וימים טובים בשנה, גנרטור ${n(D.genCost)} ₪ לקוט"ש.`;
+  $('asSolar').textContent = `מערכת סולארית: ${fmt(SETTINGS.priceHome)} ₪ לקילוואט בבית ו-${fmt(SETTINGS.priceInst)} במוסד, לפני מע"מ.`;
+  $('asStor').textContent = `מחיר סוללה ${fmt(D.storagePerKwh)} ₪ לקוט"ש, ממיר ${fmt(D.inverterPerKw)} ₪ לקילוואט, ועוד התקנה ולוח (${fmt(D.storageFixed.home)} ₪ בבית, ${fmt(D.storageFixed.inst)} במוסד) – לפני מע"מ. מכירת חשמל סולארי לפי מדרגות: ${n(F[0][1])} אג' עד 15 קילוואט, ${n(F[1][1])} עד 100, ${n(F[2][1])} עד 300.`;
+  $('asFeed').textContent = `${n(F[0][1])} אגורות לקוט"ש – התעריף הנפוץ למצטרפים עד סוף 2026 (במערכת גדולה מ-15 קילוואט התעריף יורד במדרגות). התעריפים מ-2027 עוד לא נקבעו.`;
+}
+
+function render() {
+  renderAssumptions();
+  const flat = S.roofType === 'flat';
+  const lay = layoutOnRoof(S.pts, flat, PANEL, maxPanels());
+  clearPanels();
+  lay.panels.forEach(p => S.panelPolys.push(new google.maps.Polygon({ map, paths: p, strokeColor: '#E6C992', strokeWeight: 1, fillColor: '#111317', fillOpacity: 0.88, clickable: false })));
+  S.panelPaths = lay.panels; gmSync();
+  const c = S.pts[0], city = nearestCity(c.lat, c.lng);
+  checkGrid(c.lat, c.lng);
+  const kw = lay.count * PANEL.watt / 1000;
+  const monthly = monthlyYield(PVDATA.data[city], S.facing, flat).map(v => v * kw * S.shade);
+  const kwh = monthly.reduce((a, b) => a + b, 0);
+  if (!S.edited.aTariff) $('aTariff').value = feedInRate(kw).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+  S.kw = kw; S.kwh = kwh;
+  $('priceLi').textContent = `מחיר מערכת סולארית: ${fmt(+$('aPrice').value)} ₪ לקילוואט לפני מע"מ (${S.cust === 'inst' ? 'מוסד או עסק' : 'בית פרטי'}). ירידה בתפוקה ${SETTINGS.degradation}% בשנה.`;
+  const A = { tariff: S.edited.aTariff ? (+$('aTariff').value || 0.48) : feedInRate(kw), deg: +$('aDeg').value || 0, ...priceBand() };
+  const inc = kwh * A.tariff, costL = kw * A.low, costH = kw * A.high, half = x => Math.round(x * 2) / 2;
+  const pL = inc > 0 ? half(costL / inc) : 0, pH = inc > 0 ? half(costH / inc) : 0;
+  let t25 = 0; for (let y = 0; y < 25; y++) t25 += inc * Math.pow(1 - A.deg / 100, y);
+  const bill = parseFloat($('bill').value);
+  if (lay.count === 0) {
+    $('headline').innerHTML = 'לפי הסימון, אין על הגג מספיק מקום לפאנל אחד אחרי שוליי הבטיחות.';
+    $('subline').textContent = 'נסו לסמן שוב את פינות הגג, או פנו אלינו לבדיקה.'; $('stats').innerHTML = ''; $('chartSvg').innerHTML = ''; $('costText').textContent = ''; renderSavings(); return;
+  }
+  const dirTxt = flat ? 'גג שטוח' : 'שיפוע ל' + compassName(S.facing);
+  $('headline').innerHTML = `על הגג שלכם נכנסים <b>${lay.count} פאנלים</b>. הם יכניסו בערך <b>${fmt(inc)} ₪ בשנה</b>.`;
+  $('subline').textContent = `${dirTxt} · שטח מסומן כ-${fmt(lay.area)} מ"ר · נתוני שמש של ${city}` + (S.shade < 1 ? ' · כולל הפחתה בגלל צל' : '');
+  $('capMsg').classList.toggle('hidden', !lay.capped);
+  $('capMsg').textContent = S.cust === 'home' ? `על הגג נכנסים יותר פאנלים, אבל מערכת ביתית מוגבלת ל-15 קילוואט, ולכן חישבנו ${maxPanels()} פאנלים.`
+    : `על הגג נכנסים יותר פאנלים, אבל חישבנו עד 300 קילוואט (${maxPanels()} פאנלים). מערכת גדולה יותר דורשת תכנון מיוחד.`;
+  const az = Math.abs(((S.facing - 180 + 540) % 360) - 180); $('northMsg').classList.toggle('hidden', flat || az <= 115);
+  const pay = pL === pH ? fmt1(pL) : `${fmt1(pL)} עד ${fmt1(pH)}`;
+  const cov = bill > 0 ? (inc >= bill * 6 ? 'יותר מכל חשבון החשמל שלכם' : `בערך ${fmt(inc / (bill * 6) * 100)}% מחשבון החשמל`) : `בערך ${fmt(inc / 6)} ₪ לכל חשבון דו-חודשי`;
+  $('stats').innerHTML = [['גודל המערכת', fmt1(kw) + ' קילוואט', `${lay.count} פאנלים של 650 וואט`], ['ייצור חשמל בשנה', fmt(kwh) + ' קוט"ש', 'קוט"ש = יחידת חשמל, כמו בחשבון'],
+    ['הכנסה בשנה', fmt(inc) + ' ₪', cov], ['ההשקעה חוזרת תוך', pay + ' שנים', 'אחר כך – רווח נקי']]
+    .map(([k, v, e]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="e">${e}</div></div>`).join('');
+  $('chartSvg').innerHTML = chart(monthly.map(v => v * A.tariff));
+  $('costText').innerHTML = `מערכת של ${fmt1(kw)} קילוואט עולה בדרך כלל <b>${fmt(costL)} עד ${fmt(costH)} ₪</b>. ההשקעה חוזרת תוך <b>${pay} שנים</b>, ובמשך 25 שנה המערכת צפויה להכניס כ-<b>${fmt(t25)} ₪</b>.`;
+  $('qKw').placeholder = fmt1(kw); quote(); renderSavings();
+}
+function renderSavings() {
+  const inst = S.cust === 'inst', bill = parseFloat($('bill').value);
+  // ברירות מחדל: צריכה שנתית מהחשבון (או הערכה), 35% ממנה בשעות הערב
+  const annual = bill > 0 ? bill * 6 / (TARIFFS.flat / 100 * (1 + TARIFFS.vat)) : (inst ? 60000 : 7000);
+  if (!S.edited.sTariff) $('sTariff').value = inst ? 'tou' : 'flat';
+  if (!S.edited.sEve) $('sEve').value = Math.max(1, Math.round(annual / 365 * 0.35));
+  const eve = +$('sEve').value || 0;
+  if (!S.edited.sBat) $('sBat').value = Math.max(10, Math.ceil(eve * 1.1 / 5) * 5);
+  const solarCostPerKw = (+$('aPrice').value || 4000) * (1 + TARIFFS.vat);
+  const r = computeSavings({ kw: S.kw, kwh: S.kwh, customer: S.cust, tariff: $('sTariff').value, eveningKwh: eve,
+    batteryKwh: +$('sBat').value || 0, shabbatKwh: +$('sShab').value || 0, solarCostPerKw });
+  const yrs = p => isFinite(p) ? fmt1(Math.round(p * 2) / 2) + ' שנים' : '—';
+  const opts = [['סולארי בלבד', r.solar, S.kw > 0], ['אגירה בלבד', r.storage, +$('sBat').value > 0], ['סולארי + אגירה', r.combined, S.kw > 0 && +$('sBat').value > 0]];
+  const valid = opts.filter(o => o[2] && o[1].save > 0);
+  const best = valid.length ? valid.reduce((a, b) => (b[1].payback < a[1].payback ? b : a)) : null;
+  $('savOpts').innerHTML = opts.map(([name, o, ok]) => {
+    if (!ok) return `<div class="opt"><h3>${name}</h3><p class="none">${name.includes('אגירה') && !(+$('sBat').value > 0) ? 'הזינו גודל סוללה' : 'אין מקום לפאנלים בסימון'}</p></div>`;
+    if (!(o.save > 0)) return `<div class="opt"><h3>${name}</h3><p class="none">בתעריף רגיל ובלי גנרטור בשבת, סוללה לבדה כמעט לא חוסכת – המחיר זהה בכל שעה.</p></div>`;
+    return `<div class="opt${best && best[0] === name ? ' best' : ''}">${best && best[0] === name ? '<span class="tag">ההחזר המהיר ביותר</span>' : ''}<h3>${name}</h3>
+      <dl><dt>השקעה משוערת</dt><dd>${fmt(o.cost)} ₪</dd><dt>חיסכון והכנסה בשנה</dt><dd>${fmt(o.save)} ₪</dd><dt>ההשקעה חוזרת תוך</dt><dd>${yrs(o.payback)}</dd></dl></div>`;
+  }).join('');
+  const notes = [];
+  if ($('sTariff').value === 'flat' && r.touIfSwitch > 0) notes.push(`במעבר לתעו"ז, סוללה של ${fmt(+$('sBat').value)} קוט"ש הייתה חוסכת בערך ${fmt(r.touIfSwitch)} ₪ בשנה מהפרשי התעריפים. אפשר לבקש מעבר לתעו"ז מספק החשמל, אבל אז גם השימוש הרגיל בערב מתייקר – כדאי לבדוק לפני.`);
+  if (r.storage.shabbat > 0) notes.push(`מתוך החיסכון באגירה, כ-${fmt(r.storage.shabbat)} ₪ בשנה הם מהחלפת הגנרטור בשבת.`);
+  if (+$('sShab').value > r.usable + 0.5) notes.push(`צריכת השבת גדולה מהסוללה (${fmt(r.usable)} קוט"ש שימושיים). כדי לכסות את כל השבת צריך סוללה של כ-${fmt(Math.ceil(+$('sShab').value * 1.1 / 5) * 5)} קוט"ש.`);
+  $('savNote').innerHTML = notes.join('<br>'); $('savNote').classList.toggle('hidden', !notes.length);
+}
+function chart(vals) {
+  const W = 640, H = 280, top = 28, bottom = 40, bw = (W - 20) / 12, max = Math.max(...vals) * 1.15 || 1; let g = '';
+  vals.forEach((v, i) => { const x = W - 10 - (i + 1) * bw + 6, bh = v / max * (H - top - bottom), y = H - bottom - bh;
+    g += `<rect x="${x}" y="${y}" width="${bw - 12}" height="${bh}" rx="4" fill="${i >= 4 && i <= 8 ? '#E6C992' : '#8A6238'}"/><text x="${x + (bw - 12) / 2}" y="${y - 6}" text-anchor="middle" font-size="17" fill="#F2F2F0">${fmt(v)}</text><text x="${x + (bw - 12) / 2}" y="${H - bottom + 22}" text-anchor="middle" font-size="17" fill="#9A9CA1">${MONTHS[i]}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="הכנסה חודשית בשקלים"><line x1="10" y1="${H - bottom}" x2="${W - 10}" y2="${H - bottom}" stroke="#2A2C32"/>${g}</svg>`;
+}
+// טווח מחיר כולל מע"מ סביב המחיר שבהנחות: 10% מתחת עד 15% מעל
+function priceBand() { const p = (+$('aPrice').value || 4000) * (1 + TARIFFS.vat); return { low: p * 0.9, high: p * 1.15 }; }
+function quote() {
+  const p = parseFloat($('qPrice').value), k = parseFloat($('qKw').value), el = $('qRes');
+  if (!(p > 0) || !(k > 0)) { el.textContent = ''; el.className = 'qres'; return; }
+  const per = p / k, { low: lo, high: hi } = priceBand(), lvl = per < lo ? 'low' : per > hi ? 'high' : 'ok';
+  el.textContent = { low: `המחיר יוצא ${fmt(per)} ₪ לקילוואט – נמוך מהמקובל. כדאי לבדוק את סוג הציוד והאחריות.`, ok: `המחיר יוצא ${fmt(per)} ₪ לקילוואט – בטווח המקובל.`, high: `המחיר יוצא ${fmt(per)} ₪ לקילוואט – גבוה מהמקובל. כדאי לבקש פירוט או הצעה נוספת.` }[lvl];
+  el.className = 'qres ' + lvl;
+}
+$('qPrice').oninput = quote; $('qKw').oninput = quote;
+window.gm_authFailure = () => { $('addrErr').textContent = 'המפה לא נטענה כרגע. נסו שוב מאוחר יותר.'; $('addrErr').classList.remove('hidden'); };
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-Mwvyx2sLwaC-lhDKDaVDoCHWcNN-Z7I&language=he&region=IL&callback=initMap&loading=async"></script>
+</main>
+<footer class="foot"><div class="wrap">
+<a href="/"><img src="/assets/logo.svg" alt="צור מערכות חשמל מתקדמות"></a>
+<div class="info">צור מערכות חשמל מתקדמות בע״מ<br>מדבר סיני 67, ירושלים<br>לקוח של צור ונתקלת בבעיה? 02.644.71.81, הקש 9</div>
+<div class="info" style="direction:ltr;text-align:left"><a class="tel" href="tel:026447181">02.644.71.81</a><br><a href="mailto:office@zur-tec.com">office@zur-tec.com</a></div>
+</div></footer>
+</body>
+</html>
