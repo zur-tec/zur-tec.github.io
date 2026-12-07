@@ -1,0 +1,59 @@
+/* תוספות: תמונות, מספרים, פס מוצר, מפרט, שאלות, תנועה */
+.photo{filter:saturate(.55) brightness(.82) contrast(1.05)}
+.hero-img{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;overflow:hidden}
+.hero-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(6,7,9,0) 25%,rgba(6,7,9,.78) 62%,#060709 100%),linear-gradient(to top,#060709 0%,rgba(6,7,9,0) 30%)}
+.hero-img .wrap{position:relative;z-index:1;width:100%;display:flex;justify-content:flex-end}
+.hero-img .copy{max-width:560px}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:44px;padding-bottom:44px;text-align:center}
+.stat .v{font-size:clamp(40px,5vw,64px);font-weight:200;line-height:1;color:var(--ink)}
+.stat .v small{font-size:.38em;color:var(--gold);margin-inline-start:6px}
+.stat .k{margin-top:10px;font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:56px}
+.tile{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,7,9,.85) 0%,rgba(6,7,9,.15) 45%,rgba(6,7,9,.7) 100%)}
+.tile .t{position:absolute;z-index:1;top:28px;right:28px;left:28px}
+.tile h3{font-size:28px;font-weight:300}
+.tile p{margin:10px 0 0;color:var(--soft);font-size:15px;line-height:1.6}
+.tile .go{position:absolute;z-index:1;bottom:24px;right:28px;border:1px solid rgba(242,242,240,.5);border-radius:999px;padding:8px 20px;font-size:14px}
+.tile:hover .go{border-color:var(--gold);color:var(--gold)}
+.ico{width:44px;height:44px;color:var(--gold);display:block;margin-bottom:18px}
+.copper{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line)}
+.copper>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.copper::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(6,7,9,.2),rgba(6,7,9,.9) 70%)}
+.copper .in{position:relative;z-index:1;padding:80px 56px}
+/* פס מוצר דביק */
+.pbar{position:sticky;top:72px;z-index:15;background:rgba(17,19,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.pbar b{font-weight:400;font-size:17px}
+.pbar nav{display:flex;gap:10px;align-items:center}
+.pbar a.l{font-size:14px;color:var(--soft);padding:6px 10px}
+.pbar a.c{font-size:14px;border-radius:999px;padding:7px 18px;background:var(--ink);color:var(--bg);font-weight:500}
+.pbar a.c:hover{background:var(--gold)}
+@media(max-width:700px){.pbar a.l{display:none}}
+/* תמונת מוצר */
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EFE7DD}
+.shot img{display:block;width:100%;height:auto}
+/* טבלת מפרט */
+.spec{width:100%;border-collapse:collapse;font-size:16px;min-width:620px}
+.spec th,.spec td{padding:15px 14px;border-bottom:1px solid #26282E;text-align:right;vertical-align:top}
+.spec thead th{font-weight:400;color:var(--ink);font-size:17px;border-bottom:1px solid var(--gold)}
+.spec tbody th{font-weight:300;color:var(--muted);width:24%}
+.spec td{color:var(--soft)}
+/* שאלות */
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--soft);margin:14px 0 0;line-height:1.8}
+/* תנועה בגלילה */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.week span{transform-origin:bottom;transform:scaleY(.05);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.week.in span{transform:scaleY(1)}
+.week.in span:nth-child(2){transition-delay:.08s}.week.in span:nth-child(3){transition-delay:.16s}.week.in span:nth-child(4){transition-delay:.24s}.week.in span:nth-child(5){transition-delay:.32s}.week.in span:nth-child(6){transition-delay:.4s}.week.in span:nth-child(7){transition-delay:.55s}
+@media (prefers-reduced-motion:reduce){.rv,.week span{opacity:1;transform:none;transition:none}}
