@@ -57,3 +57,4 @@
 .week.in span{transform:scaleY(1)}
 .week.in span:nth-child(2){transition-delay:.08s}.week.in span:nth-child(3){transition-delay:.16s}.week.in span:nth-child(4){transition-delay:.24s}.week.in span:nth-child(5){transition-delay:.32s}.week.in span:nth-child(6){transition-delay:.4s}.week.in span:nth-child(7){transition-delay:.55s}
 @media (prefers-reduced-motion:reduce){.rv,.week span{opacity:1;transform:none;transition:none}}
+.cnt{font-variant-numeric:tabular-nums}
