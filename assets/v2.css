@@ -1,0 +1,5 @@
+.photo{filter:none}
+.copper>img{transform:scaleX(-1)}
+.copper::after{background:linear-gradient(to right,rgba(6,7,9,.15),rgba(6,7,9,.9) 65%)}
+.shot{background:#060709}
+.tile img.r{object-position:80% center}
