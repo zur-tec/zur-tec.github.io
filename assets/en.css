@@ -7,3 +7,4 @@ body{font-family:"Noto Sans","Noto Sans Hebrew",system-ui,sans-serif}
 .hero-title{letter-spacing:-.01em}
 .lang{font-size:14px;color:var(--soft,#BDBDB8);border:1px solid rgba(242,242,240,.25);border-radius:999px;padding:6px 14px;white-space:nowrap;margin-inline-end:10px}
 .lang:hover{color:#E6C992;border-color:#E6C992}
+.top .lang{margin-left:auto;margin-right:-6px}
