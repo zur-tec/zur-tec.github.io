@@ -81,7 +81,7 @@
     </div>
     <h3>מי אתם?</h3>
     <div class="choices" role="group" aria-label="סוג לקוח">
-      <button class="choice" data-cust="home" aria-pressed="true">בית פרטי<small>מערכת עד 15 קילוואט</small></button>
+      <button class="choice" data-cust="home" aria-pressed="true">בית פרטי<small>לפי גודל הגג</small></button>
       <button class="choice" data-cust="inst" aria-pressed="false">מוסד, ישיבה או עסק<small>מערכת גדולה יותר</small></button>
     </div>
     <label for="bill">חשבון החשמל הממוצע לחודשיים (₪) – לא חובה</label>
@@ -140,7 +140,7 @@
         </div>
         <ul class="sub" style="font-size:.88rem">
           <li id="priceLi"></li>
-          <li>פאנל 650 וואט (1.30×2.38 מ'). שוליים מקצה הגג: 0.3 מ' בגג משופע, 0.5 מ' בשטוח, ובגג שטוח מרווח בין שורות שמונע הצללה בחורף. מקסימום 15 קילוואט לבית, 300 למוסד או עסק.</li>
+          <li>פאנל 650 וואט (1.30×2.38 מ'). שוליים מקצה הגג: 0.3 מ' בגג משופע, 0.5 מ' בשטוח, ובגג שטוח מרווח בין שורות שמונע הצללה בחורף. מקסימום 300 קילוואט. מערכת גדולה יותר דורשת תכנון מיוחד.</li>
           <li>נתוני שמש: PVGIS 5.3 של הנציבות האירופית לעיר הקרובה, לפי הכיוון שבחרתם. הטיה 25° בגג משופע, 10° בשטוח. הפסדי מערכת 14%. הצל מהשטח מסביב כלול; צל מבניינים ועצים – לפי התשובה שלכם.</li>
           <li id="asFeed"></li>
         </ul>
@@ -509,7 +509,7 @@ function gmDraw() {
 }
 
 // הגדרות מנהל המערכת – הלקוחות לא יכולים לשנות אותן. לשינוי: לעדכן כאן ולהעלות גרסה
-const PANEL = { watt: 650, w: 1.303, h: 2.384 }, MAX_KW = { home: 15, inst: 300 };
+const PANEL = { watt: 650, w: 1.303, h: 2.384 }, MAX_KW = { home: 300, inst: 300 };
 const maxPanels = () => Math.floor(MAX_KW[S.cust] * 1000 / PANEL.watt);
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('he-IL'), fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('he-IL');
@@ -712,8 +712,7 @@ function render() {
   $('headline').innerHTML = `על הגג שלכם נכנסים <b>${lay.count} פאנלים</b>. הם יכניסו בערך <b>${fmt(inc)} ₪ בשנה</b>.`;
   $('subline').textContent = `${dirTxt} · שטח מסומן כ-${fmt(lay.area)} מ"ר · נתוני שמש של ${city}` + (S.shade < 1 ? ' · כולל הפחתה בגלל צל' : '');
   $('capMsg').classList.toggle('hidden', !lay.capped);
-  $('capMsg').textContent = S.cust === 'home' ? `על הגג נכנסים יותר פאנלים, אבל מערכת ביתית מוגבלת ל-15 קילוואט, ולכן חישבנו ${maxPanels()} פאנלים.`
-    : `על הגג נכנסים יותר פאנלים, אבל חישבנו עד 300 קילוואט (${maxPanels()} פאנלים). מערכת גדולה יותר דורשת תכנון מיוחד.`;
+  $('capMsg').textContent = `על הגג נכנסים יותר פאנלים, אבל חישבנו עד 300 קילוואט (${maxPanels()} פאנלים). מערכת גדולה יותר דורשת תכנון מיוחד.`;
   const az = Math.abs(((S.facing - 180 + 540) % 360) - 180); $('northMsg').classList.toggle('hidden', flat || az <= 115);
   const pay = pL === pH ? fmt1(pL) : `${fmt1(pL)} עד ${fmt1(pH)}`;
   const cov = bill > 0 ? (inc >= bill * 6 ? 'יותר מכל חשבון החשמל שלכם' : `בערך ${fmt(inc / (bill * 6) * 100)}% מחשבון החשמל`) : `בערך ${fmt(inc / 6)} ₪ לכל חשבון דו-חודשי`;
