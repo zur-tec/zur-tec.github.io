@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="/assets/zur.css?v=1">
-<link rel="stylesheet" href="/assets/roof.css?v=1">
+<link rel="stylesheet" href="/assets/roof.css?v=2">
 <link rel="stylesheet" href="/assets/extra.css?v=1">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
@@ -45,6 +45,7 @@
   <section class="card hidden" id="mapCard">
     <div class="maphint" id="hint"></div>
     <div id="gmap" class="hidden" role="application" aria-label="תצלום אוויר ממשלתי"></div>
+    <div class="addrbar hidden" id="addrBar"><span class="pin">⌖</span> <span id="addrTxt"></span></div>
     <div id="map" role="application" aria-label="מפת לוויין"></div>
     <p class="sub small" style="margin:6px 0 0"><span id="mapSrc"></span> <button type="button" id="mapSwitch" class="linkbtn hidden"></button></p>
     <div class="btns" id="drawBtns">
@@ -514,7 +515,7 @@ const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('he-IL'), fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('he-IL');
 const MONTHS = ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
 const S = { pts: [], roofType: 'pitched', facing: null, shade: 1, cust: 'home', markers: [], poly: null, panelPolys: [], panelPaths: [], arrow: null, arrowSeg: null, kw: 0, kwh: 0, edited: {} };
-let map, geocoder, line;
+let map, geocoder, line, housePin;
 
 function step(n) {
   for (let i = 1; i <= 5; i++) $('p' + i).className = i < n ? 'done' : i === n ? 'cur' : '';
@@ -530,14 +531,24 @@ function step(n) {
 }
 
 window.initMap = function () {
-  map = new google.maps.Map($('map'), { center: { lat: 31.78, lng: 35.21 }, zoom: 8, mapTypeId: 'satellite', tilt: 0,
+  map = new google.maps.Map($('map'), { center: { lat: 31.78, lng: 35.21 }, zoom: 8, mapTypeId: 'hybrid', tilt: 0,
     streetViewControl: false, fullscreenControl: true, mapTypeControl: false, rotateControl: false, gestureHandling: 'greedy' });
   geocoder = new google.maps.Geocoder();
   line = new google.maps.Polyline({ map, strokeColor: '#E6C992', strokeWeight: 3 });
   map.addListener('click', e => { if ($('drawBtns').classList.contains('hidden')) return; addPoint(e.latLng); });
 };
 
-function showHouse(loc) { map.setCenter(loc); map.setZoom(19); step(2);
+function setAddr(t) { $('addrTxt').textContent = t || ''; $('addrBar').classList.toggle('hidden', !t); }
+function heAddr(r) { return (r.formatted_address || '').replace(/,?\s*ישראל$/, ''); }
+function markHouse(ll) {
+  if (housePin) housePin.setMap(null);
+  housePin = new google.maps.Marker({ map, position: ll, clickable: false, zIndex: 5,
+    icon: { path: 'M12 0C7 0 3 4 3 9c0 6.5 9 15 9 15s9-8.5 9-15c0-5-4-9-9-9z', fillColor: '#E6C992', fillOpacity: 1, strokeColor: '#060709', strokeWeight: 1.5, scale: 1.4, anchor: new google.maps.Point(12, 24) } });
+}
+function showHouse(loc, addrText) { map.setCenter(loc); map.setZoom(20); step(2);
+  markHouse(loc);
+  if (addrText) setAddr(addrText);
+  else { setAddr('מאתרים כתובת…'); geocoder.geocode({ location: loc, language: 'he' }, (res, st) => setAddr(st === 'OK' && res[0] ? heAddr(res[0]) : '')); }
   const ll = typeof loc.lat === 'function' ? { lat: loc.lat(), lng: loc.lng() } : loc; gmOpen(ll); setTimeout(() => window.scrollTo({ top: $('mapCard').offsetTop - 8, behavior: 'smooth' }), 50); }
 
 $('findBtn').onclick = () => {
@@ -545,7 +556,7 @@ $('findBtn').onclick = () => {
   if (!a) { err.textContent = 'נא לכתוב כתובת.'; err.classList.remove('hidden'); return; }
   if (!geocoder) { err.textContent = 'המפה עדיין נטענת – נסו שוב בעוד רגע.'; err.classList.remove('hidden'); return; }
   geocoder.geocode({ address: a, region: 'IL', language: 'he' }, (res, status) => {
-    if (status === 'OK' && res[0]) { err.classList.add('hidden'); showHouse(res[0].geometry.location); }
+    if (status === 'OK' && res[0]) { err.classList.add('hidden'); showHouse(res[0].geometry.location, heAddr(res[0])); }
     else { err.textContent = 'לא מצאנו את הכתובת. נסו לכתוב רחוב, מספר ועיר.'; err.classList.remove('hidden'); }
   });
 };

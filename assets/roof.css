@@ -56,3 +56,6 @@
 .rt #gmap{overflow:hidden;padding:0}
 .rt .linkbtn{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
 @media (max-width:560px){.rt{padding:32px 16px 0}.rt .card{padding:22px 18px}.rt .assume{grid-template-columns:1fr}.rt #map{height:52vh}.rt .progress li{font-size:11px}}
+.rt .addrbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:10px 14px;border:1px solid #2A2C32;border-radius:10px;background:var(--alt);font-size:16px;color:#F2F2F0}
+.rt .addrbar .pin{color:#E6C992;font-size:18px}
+.rt .addrbar.hidden{display:none}
