@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shabbat Power Calculator | Tzur Systems</title>
+<meta name="description" content="Choose the appliances you run on Shabbat and get an estimate of the system size: batteries and inverter.">
+<meta property="og:title" content="Shabbat Power Calculator | Tzur Systems">
+<meta property="og:description" content="Choose the appliances you run on Shabbat and get an estimate of the system size: batteries and inverter.">
+<meta property="og:image" content="https://zur-tec.com/assets/icon-512.png">
+<meta name="theme-color" content="#060709">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;500&family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/zur.css?v=1">
+<link rel="stylesheet" href="/assets/extra.css?v=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KL8H0EVW8V');</script>
+<link rel="stylesheet" href="/assets/en.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/symbol.svg" alt=""><span>Tzur</span></a>
+<nav class="nav" aria-label="Main navigation"><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/" aria-current="page">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></nav>
+<a class="lang" href="/מחשבון/" hreflang="he">עברית</a>
+<a class="phone" href="tel:026447181">02.644.71.81</a>
+<details class="menu"><summary>Menu</summary><div class="menu-list"><a href="/en/">Home</a><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="tel:026447181" style="color:#E6C992">02.644.71.81</a></div></details>
+</div></header>
+<main>
+
+<section class="page-head wrap"><p class="label">Simple math</p><h1 class="hero-title" style="font-size:clamp(44px,6.5vw,88px);margin-top:14px">How much power<br>do you need for Shabbat?</h1>
+<p class="lead">Choose the appliances you run on Shabbat. The fridge, freezer and lights are already listed, and you can remove or add more.</p></section>
+<section class="wrap calc" style="padding-top:56px">
+<div class="box" style="padding:32px"><div class="tablewrap"><table>
+<thead><tr><th style="min-width:200px">Appliance</th><th>Qty</th><th>Power (W)</th><th>Hours on Shabbat</th><th>Duty cycle %</th><th>kWh</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="btns" style="margin-top:20px"><button class="btn" type="button" id="add">+ Add appliance</button><button class="btn" type="button" id="reset">Start over</button></div></div>
+<div class="result" aria-live="polite">
+<div class="card"><p class="label">Shabbat consumption</p><div class="big" id="kwh">0 <small>kWh</small></div><p class="muted" style="font-size:14px">Includes a 20% margin for safe battery discharge</p></div>
+<div class="card"><p class="label">Peak power</p><div class="big" id="peak">0 <small>W</small></div><p class="muted" style="font-size:14px">Includes a 40% inverter margin</p></div>
+<div class="card pick"><p class="label">Recommended system</p><p id="rec" style="font-size:22px;font-weight:300;margin:20px 0 0">Choose appliances</p><p class="muted" style="font-size:14px">Estimate only, based on the data you entered. Not binding.</p></div>
+</div>
+<div class="btns" style="justify-content:center"><a class="btn btn-p" id="send" href="/en/contact/">Send me a tailored quote</a><a class="btn" href="tel:026447181">Talk to a representative</a></div>
+</section>
+<script>
+var DEV={"Air conditioner 1 HP": [745, 65, 10], "Air conditioner 1.25 HP": [930, 65, 10], "Air conditioner 1.5 HP": [1200, 65, 10], "Air conditioner 2 HP": [1500, 65, 10], "Air conditioner 2.5 HP": [1900, 65, 10], "Air conditioner 3 HP": [2300, 65, 10], "Air conditioner 3.5 HP": [2600, 65, 10], "Air conditioner 4 HP": [3000, 65, 10], "Air conditioner 4.5 HP": [3400, 65, 10], "Mini-central air conditioner": [4500, 65, 10], "Average fridge": [180, 60, 26], "Large freezer": [200, 60, 26], "LED fluorescent lighting": [24, 100, 26], "LED bulb lighting": [18, 100, 26], "Large decorative LED lighting": [100, 100, 26], "Hot plate, 4 pots": [400, 65, 20], "Hot plate, 6 pots": [600, 65, 20], "Fan": [130, 100, 26], "Hot water urn": [140, 45, 26]};
+var rows=document.getElementById('rows');
+function opt(sel){var o='<option value="">Other appliance</option>';for(var k in DEV)o+='<option'+(k===sel?' selected':'')+'>'+k+'</option>';return o;}
+function add(name){var d=DEV[name]||[0,100,10];var tr=document.createElement('tr');
+tr.innerHTML='<td><select aria-label="Appliance">'+opt(name)+'</select></td><td><input type="number" min="0" value="1" aria-label="Qty"></td><td><input type="number" min="0" value="'+d[0]+'" aria-label="Power in watts"></td><td><input type="number" min="0" max="72" value="'+d[2]+'" aria-label="Hours"></td><td><input type="number" min="0" max="100" value="'+d[1]+'" aria-label="Duty cycle %"></td><td class="k">0</td><td><button class="x" type="button" aria-label="Remove">×</button></td>';
+rows.appendChild(tr);var s=tr.querySelector('select');s.onchange=function(){var v=DEV[s.value];if(v){var i=tr.querySelectorAll('input');i[1].value=v[0];i[2].value=v[2];i[3].value=v[1];}calc();};
+tr.querySelector('.x').onclick=function(){tr.remove();calc();};tr.querySelectorAll('input').forEach(function(i){i.oninput=calc;});calc();}
+function calc(){var e=0,p=0,list=[];rows.querySelectorAll('tr').forEach(function(tr){var v=[].map.call(tr.querySelectorAll('input'),function(x){return +x.value||0;});var k=v[0]*v[1]*v[2]*v[3]/100/1000;tr.querySelector('.k').textContent=k.toFixed(2);e+=k;p+=v[0]*v[1];var n=tr.querySelector('select').value||'Other appliance';if(v[0])list.push(v[0]+' × '+n);});
+var need=e*1.2,peak=p*1.4;document.getElementById('kwh').innerHTML=need.toFixed(1)+' <small>kWh</small>';document.getElementById('peak').innerHTML=Math.round(peak).toLocaleString('en-US')+' <small>W</small>';
+var b=Math.max(1,Math.ceil(need/15.3)),inv=[6,8,10,15,20].find(function(x){return x*1000>=peak;});
+var rec=e?(b+' lithium '+(b>1?'batteries':'battery')+' (15.3 kWh)<br>'+(inv?inv+' kW inverter':'Inverter above 20 kW – we will design a custom solution')):'Choose appliances';
+document.getElementById('rec').innerHTML=rec;
+var m='I used the calculator on your site: Shabbat consumption about '+need.toFixed(1)+' kWh, peak power about '+Math.round(peak)+' W. Appliances: '+list.join(', ')+'. I would like a tailored quote.';
+document.getElementById('send').href='/en/contact/?m='+encodeURIComponent(m);}
+function start(){rows.innerHTML='';add('Average fridge');add('Large freezer');add('LED bulb lighting');}
+document.getElementById('add').onclick=function(){add('');};document.getElementById('reset').onclick=start;start();
+</script>
+</main>
+<footer class="foot"><div class="wrap">
+<a href="/en/"><img src="/assets/logo.svg" alt="Tzur Advanced Electrical Systems"></a>
+<div class="info">Tzur Advanced Electrical Systems Ltd.<br>67 Midbar Sinai St., Jerusalem<br>Tzur customer with an issue? Call 02.644.71.81, press 9</div>
+<div class="info" style="direction:ltr;text-align:left"><a class="tel" href="tel:026447181">02.644.71.81</a><br><a href="mailto:office@zur-tec.com">office@zur-tec.com</a></div>
+</div></footer>
+<script src="/assets/motion.js?v=1"></script>
+</body>
+</html>

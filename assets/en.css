@@ -1,0 +1,9 @@
+body{font-family:"Noto Sans","Noto Sans Hebrew",system-ui,sans-serif}
+.hero-img .wrap{justify-content:flex-start}
+.copper>img{transform:none}
+.copper::after{background:linear-gradient(to left,rgba(6,7,9,.15),rgba(6,7,9,.9) 65%)}
+.calc th,.spec th,.spec td{text-align:left}
+.tile .go{right:auto;left:28px}
+.hero-title{letter-spacing:-.01em}
+.lang{font-size:14px;color:var(--soft,#BDBDB8);border:1px solid rgba(242,242,240,.25);border-radius:999px;padding:6px 14px;white-space:nowrap;margin-inline-end:10px}
+.lang:hover{color:#E6C992;border-color:#E6C992}

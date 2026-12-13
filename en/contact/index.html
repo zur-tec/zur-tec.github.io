@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Tzur Systems</title>
+<meta name="description" content="Leave your details and we'll get back to you, or call +972-2-644-7181. office@zur-tec.com">
+<meta property="og:title" content="Contact | Tzur Systems">
+<meta property="og:description" content="Leave your details and we'll get back to you, or call +972-2-644-7181. office@zur-tec.com">
+<meta property="og:image" content="https://zur-tec.com/assets/icon-512.png">
+<meta name="theme-color" content="#060709">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;500&family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/zur.css?v=1">
+<link rel="stylesheet" href="/assets/extra.css?v=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KL8H0EVW8V');</script>
+<link rel="stylesheet" href="/assets/en.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/en/"><img src="/assets/symbol.svg" alt=""><span>Tzur</span></a>
+<nav class="nav" aria-label="Main navigation"><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/about/">About</a><a href="/en/contact/" aria-current="page">Contact</a></nav>
+<a class="lang" href="/צור-קשר/" hreflang="he">עברית</a>
+<a class="phone" href="tel:026447181">02.644.71.81</a>
+<details class="menu"><summary>Menu</summary><div class="menu-list"><a href="/en/">Home</a><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="tel:026447181" style="color:#E6C992">02.644.71.81</a></div></details>
+</div></header>
+<main>
+
+<section class="page-head wrap split" style="align-items:flex-start">
+<div><p class="label">Contact</p><h1 class="hero-title" style="font-size:clamp(48px,7vw,96px);margin-top:14px">I want to bring<br>blessing home too!</h1>
+<p class="lead">A few details, and we'll get back to you.</p>
+<p style="margin-top:36px;font-size:15px" class="muted">Phone<br><a href="tel:026447181" style="font-size:30px;font-weight:200;color:#E6C992;direction:ltr;display:inline-block">02.644.71.81</a></p>
+<p class="muted" style="font-size:15px">Email<br><a href="mailto:office@zur-tec.com" style="font-size:20px;color:#F2F2F0">office@zur-tec.com</a></p>
+<p class="muted" style="font-size:15px">Tzur customer with an issue? Call 02.644.71.81, press 9</p></div>
+<form class="form box" id="lead" method="post" action="#">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Phone<input name="phone" type="tel" required autocomplete="tel" dir="ltr"></label>
+<label>Email<input name="email" type="email" autocomplete="email" dir="ltr"></label>
+<label>Message<textarea name="message" id="msg"></textarea></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="btn btn-p" type="submit" id="sendbtn">Send</button>
+<p id="formerr" class="muted" style="display:none;font-size:14px">Something went wrong. You can call us: +972-2-644-7181</p>
+</form>
+</section>
+<script>var FORM_URL='https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
+var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='Sending...';
+fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){location.href='/en/thanks/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='Send';});});})();</script>
+</main>
+<footer class="foot"><div class="wrap">
+<a href="/en/"><img src="/assets/logo.svg" alt="Tzur Advanced Electrical Systems"></a>
+<div class="info">Tzur Advanced Electrical Systems Ltd.<br>67 Midbar Sinai St., Jerusalem<br>Tzur customer with an issue? Call 02.644.71.81, press 9</div>
+<div class="info" style="direction:ltr;text-align:left"><a class="tel" href="tel:026447181">02.644.71.81</a><br><a href="mailto:office@zur-tec.com">office@zur-tec.com</a></div>
+</div></footer>
+<script src="/assets/motion.js?v=1"></script>
+</body>
+</html>
