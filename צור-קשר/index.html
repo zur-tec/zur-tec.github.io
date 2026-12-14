@@ -38,6 +38,7 @@
 <label>שם<input name="name" required autocomplete="name"></label>
 <label>טלפון<input name="phone" type="tel" required autocomplete="tel" dir="ltr" style="text-align:right"></label>
 <label>אימייל<input name="email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></label>
+<label>איך שמעתם עלינו?<select name="source"><option value="">בחרו (לא חובה)</option><option>חיפוש בגוגל</option><option>ChatGPT או צ'אט אחר</option><option>מודעה בעיתון</option><option>המלצה של חבר או משפחה</option><option>לקוח קיים של צור</option><option>אחר</option></select></label>
 <label>הודעה<textarea name="message" id="msg"></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <button class="btn btn-p" type="submit" id="sendbtn">שלחו</button>
@@ -46,7 +47,7 @@
 </section>
 <script>var FORM_URL='https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
 var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='שולח...';
-fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){location.href='/תודה/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='שלחו';});});})();</script>
+fetch(FORM_URL,{method:'POST',mode:'no-cors',body:(function(){var d=new FormData(f);if(d.get('source'))d.set('message',(d.get('message')||'')+'\n\nאיך שמעו עלינו: '+d.get('source'));return new URLSearchParams(d);})()}).then(function(){location.href='/תודה/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='שלחו';});});})();</script>
 </main>
 <footer class="foot"><div class="wrap">
 <a href="/"><img src="/assets/logo.svg" alt="צור מערכות חשמל מתקדמות"></a>
