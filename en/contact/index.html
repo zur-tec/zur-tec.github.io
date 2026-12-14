@@ -19,7 +19,7 @@
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KL8H0EVW8V');</script>
-<link rel="stylesheet" href="/assets/en.css?v=2">
+<link rel="stylesheet" href="/assets/en.css?v=1">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -41,6 +41,7 @@
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Phone<input name="phone" type="tel" required autocomplete="tel" dir="ltr"></label>
 <label>Email<input name="email" type="email" autocomplete="email" dir="ltr"></label>
+<label>How did you hear about us?<select name="source"><option value="">Select (optional)</option><option value="חיפוש בגוגל">Google search</option><option value="ChatGPT או צ'אט אחר">ChatGPT or another AI chat</option><option value="מודעה בעיתון">Newspaper ad</option><option value="המלצה של חבר או משפחה">Recommendation from friends or family</option><option value="לקוח קיים של צור">Existing Tzur customer</option><option value="אחר">Other</option></select></label>
 <label>Message<textarea name="message" id="msg"></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <button class="btn btn-p" type="submit" id="sendbtn">Send</button>
@@ -49,7 +50,7 @@
 </section>
 <script>var FORM_URL='https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
 var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='Sending...';
-fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){location.href='/en/thanks/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='Send';});});})();</script>
+fetch(FORM_URL,{method:'POST',mode:'no-cors',body:(function(){var d=new FormData(f);if(d.get('source'))d.set('message',(d.get('message')||'')+'\n\nאיך שמעו עלינו: '+d.get('source'));d.set('message',(d.get('message')||'')+'\n\nשפת האתר: אנגלית');return new URLSearchParams(d);})()}).then(function(){location.href='/en/thanks/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='Send';});});})();</script>
 </main>
 <footer class="foot"><div class="wrap">
 <a href="/en/"><img src="/assets/logo.svg" alt="Tzur Advanced Electrical Systems"></a>
