@@ -58,3 +58,6 @@
 .week.in span:nth-child(2){transition-delay:.08s}.week.in span:nth-child(3){transition-delay:.16s}.week.in span:nth-child(4){transition-delay:.24s}.week.in span:nth-child(5){transition-delay:.32s}.week.in span:nth-child(6){transition-delay:.4s}.week.in span:nth-child(7){transition-delay:.55s}
 @media (prefers-reduced-motion:reduce){.rv,.week span{opacity:1;transform:none;transition:none}}
 .cnt{font-variant-numeric:tabular-nums}
+.top .lang{margin-right:auto;margin-left:-6px;font-size:14px;color:#BDBDB8;border:1px solid rgba(242,242,240,.25);border-radius:999px;padding:6px 14px;white-space:nowrap;font-family:"Noto Sans","Noto Sans Hebrew",sans-serif}
+.top .lang:hover{color:#E6C992;border-color:#E6C992}
+@media (max-width:900px){.top .lang{padding:5px 10px}}
