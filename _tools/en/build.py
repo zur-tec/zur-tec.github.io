@@ -27,7 +27,7 @@ def translate(h):
     h = h.replace('איך שמעתם עלינו?', 'How did you hear about us?')
     h = h.replace("d.get('source'));return", "d.get('source'));d.set('message',(d.get('message')||'')+'\\n\\nשפת האתר: אנגלית');return")
     PROTECT = ["איך שמעו עלינו: ", "שפת האתר: אנגלית"] + [x for x,_ in OPT[1:]]
-    h = re.sub(r'מזגן (\d(?:\.\d+)?) כח סוס', r'Air conditioner \1 HP', h)
+    h = re.sub(r'מזגן (\d(?:\.\d+)?) (?:כח סוס|כ״ס)', r'Air conditioner \1 HP', h)
     for k in LONG: h = h.replace(k, T[k])
     for k, v in SHORT.items():
         h = h.replace('>' + k + '<', '>' + v + '<').replace('"' + k + '"', '"' + v + '"')
