@@ -13,7 +13,7 @@ T = {
 "לקוח של צור ונתקלת בבעיה? 02.644.71.81, הקש 9": "Already a Tzur customer? For technical support, call 02.644.71.81 and press 9.",
 "מערכת מצבר וממיר מותקנת על קיר": "Wall-mounted battery and inverter system",
 "עוצמה שקטה.": "Quiet power.",
-"חשמל כשר לשבת ומערכות אגירה לבית ולמוסד. מתוכנן לפי הצרכים שלכם. שקט כמו שבת.": "Kosher Shabbat power and energy storage for homes and institutions. Designed around your needs. As peaceful as Shabbat.",
+"מערכות אגירה לבית ולמוסד, חשמל כשר לשבת. מתוכנן לפי הצרכים שלכם. שקט כמו שבת.": "Kosher Shabbat power and energy storage for homes and institutions. Designed around your needs. As peaceful as Shabbat.",
 "לתכנון המערכת שלכם": "Plan your system",
 "השוואת מצברים": "Compare batteries",
 "משפחות עם חשמל כשר לשבת": "Families enjoying kosher Shabbat power",
