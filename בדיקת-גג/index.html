@@ -51,6 +51,7 @@
     <div class="addrbar hidden" id="addrBar"><span class="pin">⌖</span> <span id="addrTxt"></span></div>
     <div id="map" role="application" aria-label="מפת לוויין"></div>
     <p class="sub small" style="margin:6px 0 0"><span id="mapSrc"></span> <button type="button" id="mapSwitch" class="linkbtn hidden"></button></p>
+    <p class="sub" id="sharedNote" style="margin:10px 0 0">גרים בבית דו-משפחתי? סמנו רק את החלק שלכם.</p>
     <div class="btns" id="drawBtns">
       <button class="btn ghost small" id="undoBtn">↶ ביטול נקודה אחרונה</button>
       <button class="btn ghost small" id="clearBtn">ניקוי</button>
@@ -535,7 +536,7 @@ function step(n) {
   $('s1').classList.toggle('hidden', n !== 1);
   $('mapCard').classList.remove('prewarm'); $('mapCard').inert = false;
   $('mapCard').classList.toggle('hidden', n === 1);
-  $('drawBtns').classList.toggle('hidden', n !== 2);
+  $('drawBtns').classList.toggle('hidden', n !== 2); $('sharedNote').classList.toggle('hidden', n !== 2);
   $('s3').classList.toggle('hidden', n !== 3);
   $('s4').classList.toggle('hidden', n !== 4);
   $('result').classList.toggle('hidden', n !== 5);
