@@ -99,6 +99,7 @@
       <div id="northMsg" class="msg warn hidden">השיפוע פונה לצפון – הגג מקבל פחות שמש. מומלץ בדיקה של איש מקצוע לפני החלטה.</div>
       <div class="stats" id="stats"></div>
       <p class="sub">הפאנלים מסומנים על המפה למעלה. כל מלבן = פאנל של 650 וואט.</p>
+      <p class="sub small" id="whyPanels"></p>
     </div>
     <div class="card" id="gridCard">
       <h2>אפשר לחבר את המערכת לרשת החשמל באזור שלכם?</h2>
@@ -645,10 +646,11 @@ loadSettings().then(n => { if (!n) return;
 // מפת הסבירות לחיבור לרשת – חברת החשמל (שכבה ציבורית)
 const GRID_URL = 'https://services3.arcgis.com/IwBfWsA3Hiwd5dEw/arcgis/rest/services/LV_DAY/FeatureServer/3/query';
 const GRID_LVL = { 'גבוהה מאוד': 5, 'גבוהה': 4, 'בינונית': 3, 'נמוכה': 2, 'נמוכה מאוד': 1 };
+const GRID_NODATA = 'חברת החשמל לא פרסמה כרגע נתון לאזור שלכם. זה לא אומר שאי אפשר להתחבר, ונשמח לבדוק עבורכם.';
 let gridKey = '';
 function gridRow(title, sub, v) {
   const n = GRID_LVL[v] || 0;
-  return `<div class="grid-row"><div><b>${title}</b><br><span class="sub small">${sub}</span></div><span class="lvl lvl${n}">${v ? 'סבירות ' + v : 'אין מידע'}</span></div>`;
+  return `<div class="grid-row"><div><b>${title}</b><br><span class="sub small">${sub}</span></div><span class="lvl lvl${n}">${v ? 'סבירות ' + v : 'לא פורסם נתון'}</span></div>`;
 }
 async function checkGrid(lat, lng) {
   const key = lat.toFixed(4) + ',' + lng.toFixed(4) + S.cust; if (key === gridKey) return; gridKey = key;
@@ -658,7 +660,7 @@ async function checkGrid(lat, lng) {
     const r = await fetch(q).then(x => x.json());
     if (key !== gridKey) return;
     const a = r.features && r.features[0] && r.features[0].attributes;
-    if (!a) { box.innerHTML = '<p class="sub">לכתובת הזו אין מידע במפה של חברת החשמל. כדאי לפנות לחברת החשמל או אלינו לבדיקה.</p>'; return; }
+    if (!a) { box.innerHTML = `<p>${GRID_NODATA}</p>`; return; }
     const inst = S.cust === 'inst';
     const day = inst ? a.POTENTIALITY_TO_CONNECT_D_MV || a.POTENTIALITY_TO_CONNECT_D_LV : a.POTENTIALITY_TO_CONNECT_D_LV;
     const night = inst ? a.POTENTIALITY_TO_CONNECT_N_MV || a.POTENTIALITY_TO_CONNECT_N_LV : a.POTENTIALITY_TO_CONNECT_N_LV;
@@ -666,7 +668,7 @@ async function checkGrid(lat, lng) {
     const msg = lv >= 4 ? 'הרשת באזור שלכם פנויה יחסית – סביר שיהיה אפשר לחבר מערכת סולארית.'
       : lv === 3 ? 'הרשת באזור עמוסה חלקית. ייתכן שיהיה צורך בהמתנה או בהגבלת גודל המערכת.'
       : lv > 0 ? 'הרשת באזור עמוסה. ייתכן שחברת החשמל לא תאשר חיבור כרגע, או תאשר רק מערכת קטנה. במקרה כזה אגירה יכולה לעזור.'
-      : 'אין מידע לאזור הזה. כדאי לבדוק מול חברת החשמל.';
+      : GRID_NODATA;
     box.innerHTML = `<p>${msg}</p>` +
       gridRow('ייצור ביום', 'מערכת סולארית · 09:00 עד 16:30', day) +
       gridRow('בערב ובלילה', 'מערכת עם סוללה · 16:30 עד 09:00', night) +
@@ -706,6 +708,9 @@ function render() {
   const pL = inc > 0 ? half(costL / inc) : 0, pH = inc > 0 ? half(costH / inc) : 0;
   let t25 = 0; for (let y = 0; y < 25; y++) t25 += inc * Math.pow(1 - A.deg / 100, y);
   const bill = parseFloat($('bill').value);
+  $('whyPanels').textContent = lay.capped || !lay.count ? '' : 'למה לא כל הגג מתמלא? ' + (flat
+    ? 'משאירים שוליים של חצי מטר מקצה הגג, ורווח בין השורות כדי שהפאנלים לא יצלו זה על זה בחורף.'
+    : 'משאירים שוליים של 30 ס"מ מקצה הגג, ומסמנים רק פאנלים שנכנסים בשלמותם.');
   if (lay.count === 0) {
     $('headline').innerHTML = 'לפי הסימון, אין על הגג מספיק מקום לפאנל אחד אחרי שוליי הבטיחות.';
     $('subline').textContent = 'נסו לסמן שוב את פינות הגג, או פנו אלינו לבדיקה.'; $('stats').innerHTML = ''; $('chartSvg').innerHTML = ''; $('costText').textContent = ''; renderSavings(); return;
