@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="/assets/zur.css?v=1">
-<link rel="stylesheet" href="/assets/roof.css?v=3">
+<link rel="stylesheet" href="/assets/roof.css?v=4">
 <link rel="stylesheet" href="/assets/extra.css?v=2">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
@@ -46,6 +46,7 @@
 
   <section class="card hidden" id="mapCard">
     <div class="maphint" id="hint"></div>
+    <div class="addrbar hidden" id="gmLoad" role="status">טוענים תצלום אוויר ממשלתי, עוד כמה שניות…</div>
     <div id="gmap" class="hidden" role="application" aria-label="תצלום אוויר ממשלתי"></div>
     <div class="addrbar hidden" id="addrBar"><span class="pin">⌖</span> <span id="addrTxt"></span></div>
     <div id="map" role="application" aria-label="מפת לוויין"></div>
@@ -464,22 +465,31 @@ function gmShow(on) {
   GM.active = on; $('gmap').classList.toggle('hidden', !on); $('map').classList.toggle('hidden', on);
   $('mapSwitch').textContent = on ? 'התצלום לא ברור? עברו לתצלום של גוגל' : 'חזרה לתצלום האוויר הממשלתי (חד יותר)';
   $('mapSwitch').classList.toggle('hidden', GM.state !== 'ready');
+  $('gmLoad').classList.toggle('hidden', !(on && GM.state === 'loading'));
   $('mapSrc').textContent = on ? 'תצלום אוויר: המרכז למיפוי ישראל (GovMap)' : '';
   if (!on && window.google && map) { google.maps.event.trigger(map, 'resize'); if (GM.center) map.setCenter(GM.center); }
 }
 function gmFail() { if (GM.state === 'ready') return; GM.state = 'failed'; gmShow(false); }
-// פותח את המפה הממשלתית במיקום הבית; אם היא לא עולה תוך 12 שניות – נשארים עם גוגל
+function gmWait() { clearTimeout(GM.wait); GM.wait = setTimeout(gmFail, 25000); }
+// טעינה מוקדמת: ברגע שמתחילים להקליד כתובת המפה נטענת מחוץ למסך, כדי שתהיה מוכנה כשמגיעים לסימון הגג
+function gmPrewarm() {
+  if (GM.state !== 'off') return;
+  const card = $('mapCard'); if (!card.classList.contains('hidden')) return;
+  card.classList.remove('hidden'); card.classList.add('prewarm'); card.inert = true;
+  gmOpen({ lat: 31.778, lng: 35.235 }); GM.center = null;
+}
+// פותח את המפה הממשלתית במיקום הבית; אם היא לא עולה תוך 25 שניות – עוברים לגוגל, ואם היא מסיימת להיטען אחר כך מופיע קישור לחזור אליה
 function gmOpen(loc) {
   GM.center = loc; const c = ITM.fromLatLng(loc.lat, loc.lng);
-  if (GM.state === 'failed' || !/^[0-9a-f-]{36}$/.test(GM.token)) return;
+  if (GM.state === 'failed') { GM.pending = c; return; }
+  if (!/^[0-9a-f-]{36}$/.test(GM.token)) return;
   if (GM.state === 'ready') { govmap.zoomToXY({ x: c.x, y: c.y, level: 13, marker: false }); gmShow(true); gmSync(); return; }
-  if (GM.state === 'loading') { GM.pending = c; return; }
-  GM.state = 'loading'; gmShow(true);
-  const to = setTimeout(gmFail, 12000);
+  if (GM.state === 'loading') { GM.pending = c; gmWait(); return; }
+  GM.state = 'loading'; gmShow(true); gmWait();
   gmLoadScript().then(() => {
     govmap.createMap('gmap', { token: GM.token, background: '2', center: { x: c.x, y: c.y }, level: 13, identifyOnClick: false, layersMode: 4, bgButton: false, zoomButtons: true, showXY: false, setMapMarker: false,
       onError: () => gmFail(),
-      onLoad: () => { clearTimeout(to); if (GM.state === 'failed') return; GM.state = 'ready'; gmShow(GM.active);
+      onLoad: () => { clearTimeout(GM.wait); GM.state = 'ready'; gmShow(GM.active);
         govmap.onEvent(govmap.events.CLICK).progress(e => { if (!GM.active || $('drawBtns').classList.contains('hidden') || !e || !e.mapPoint) return; addPoint(ITM.toLatLng(e.mapPoint.x, e.mapPoint.y)); });
         if (GM.pending) { govmap.zoomToXY({ x: GM.pending.x, y: GM.pending.y, level: 13, marker: false }); GM.pending = null; }
         gmSync(); } });
@@ -523,6 +533,7 @@ let map, geocoder, line, housePin;
 function step(n) {
   for (let i = 1; i <= 5; i++) $('p' + i).className = i < n ? 'done' : i === n ? 'cur' : '';
   $('s1').classList.toggle('hidden', n !== 1);
+  $('mapCard').classList.remove('prewarm'); $('mapCard').inert = false;
   $('mapCard').classList.toggle('hidden', n === 1);
   $('drawBtns').classList.toggle('hidden', n !== 2);
   $('s3').classList.toggle('hidden', n !== 3);
@@ -554,6 +565,7 @@ function showHouse(loc, addrText) { map.setCenter(loc); map.setZoom(20); step(2)
   else { setAddr('מאתרים כתובת…'); geocoder.geocode({ location: loc, language: 'he' }, (res, st) => setAddr(st === 'OK' && res[0] ? heAddr(res[0]) : '')); }
   const ll = typeof loc.lat === 'function' ? { lat: loc.lat(), lng: loc.lng() } : loc; gmOpen(ll); setTimeout(() => window.scrollTo({ top: $('mapCard').offsetTop - 8, behavior: 'smooth' }), 50); }
 
+$('addr').addEventListener('focus', gmPrewarm); $('addr').addEventListener('input', gmPrewarm); $('locBtn').addEventListener('pointerdown', gmPrewarm);
 $('findBtn').onclick = () => {
   const a = $('addr').value.trim(), err = $('addrErr');
   if (!a) { err.textContent = 'נא לכתוב כתובת.'; err.classList.remove('hidden'); return; }
