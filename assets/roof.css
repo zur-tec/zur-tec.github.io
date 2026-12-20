@@ -60,4 +60,4 @@
 .rt .addrbar .pin{color:#E6C992;font-size:18px}
 .rt .addrbar.hidden{display:none}
 
-.rt #mapCard.prewarm{position:fixed;top:0;left:-10000px;width:min(1000px,100vw);visibility:visible;pointer-events:none}
+.rt #mapCard.prewarm{position:fixed;top:0;left:0;width:min(1000px,100vw);margin:0;opacity:.01;z-index:-1;pointer-events:none}

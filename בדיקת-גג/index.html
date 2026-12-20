@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="/assets/zur.css?v=1">
-<link rel="stylesheet" href="/assets/roof.css?v=4">
+<link rel="stylesheet" href="/assets/roof.css?v=5">
 <link rel="stylesheet" href="/assets/extra.css?v=2">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
@@ -471,7 +471,7 @@ function gmShow(on) {
 }
 function gmFail() { if (GM.state === 'ready') return; GM.state = 'failed'; gmShow(false); }
 function gmWait() { clearTimeout(GM.wait); GM.wait = setTimeout(gmFail, 25000); }
-// טעינה מוקדמת: ברגע שמתחילים להקליד כתובת המפה נטענת מחוץ למסך, כדי שתהיה מוכנה כשמגיעים לסימון הגג
+// טעינה מוקדמת: ברגע שמתחילים להקליד כתובת המפה נטענת שקופה ברקע (דפדפנים עוצרים מפה שמחוץ למסך), כדי שתהיה מוכנה כשמגיעים לסימון הגג
 function gmPrewarm() {
   if (GM.state !== 'off') return;
   const card = $('mapCard'); if (!card.classList.contains('hidden')) return;
