@@ -59,5 +59,3 @@
 .rt .addrbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:10px 14px;border:1px solid #2A2C32;border-radius:10px;background:var(--alt);font-size:16px;color:#F2F2F0}
 .rt .addrbar .pin{color:#E6C992;font-size:18px}
 .rt .addrbar.hidden{display:none}
-
-.rt #mapCard.prewarm{position:fixed;top:0;left:0;width:min(1000px,100vw);margin:0;opacity:.01;z-index:-1;pointer-events:none}

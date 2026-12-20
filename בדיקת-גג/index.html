@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="/assets/zur.css?v=1">
-<link rel="stylesheet" href="/assets/roof.css?v=5">
+<link rel="stylesheet" href="/assets/roof.css?v=6">
 <link rel="stylesheet" href="/assets/extra.css?v=2">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
@@ -472,13 +472,6 @@ function gmShow(on) {
 }
 function gmFail() { if (GM.state === 'ready') return; GM.state = 'failed'; gmShow(false); }
 function gmWait() { clearTimeout(GM.wait); GM.wait = setTimeout(gmFail, 25000); }
-// טעינה מוקדמת: ברגע שמתחילים להקליד כתובת המפה נטענת שקופה ברקע (דפדפנים עוצרים מפה שמחוץ למסך), כדי שתהיה מוכנה כשמגיעים לסימון הגג
-function gmPrewarm() {
-  if (GM.state !== 'off') return;
-  const card = $('mapCard'); if (!card.classList.contains('hidden')) return;
-  card.classList.remove('hidden'); card.classList.add('prewarm'); card.inert = true;
-  gmOpen({ lat: 31.778, lng: 35.235 }); GM.center = null;
-}
 // פותח את המפה הממשלתית במיקום הבית; אם היא לא עולה תוך 25 שניות – עוברים לגוגל, ואם היא מסיימת להיטען אחר כך מופיע קישור לחזור אליה
 function gmOpen(loc) {
   GM.center = loc; const c = ITM.fromLatLng(loc.lat, loc.lng);
@@ -534,7 +527,6 @@ let map, geocoder, line, housePin;
 function step(n) {
   for (let i = 1; i <= 5; i++) $('p' + i).className = i < n ? 'done' : i === n ? 'cur' : '';
   $('s1').classList.toggle('hidden', n !== 1);
-  $('mapCard').classList.remove('prewarm'); $('mapCard').inert = false;
   $('mapCard').classList.toggle('hidden', n === 1);
   $('drawBtns').classList.toggle('hidden', n !== 2); $('sharedNote').classList.toggle('hidden', n !== 2);
   $('s3').classList.toggle('hidden', n !== 3);
@@ -566,7 +558,6 @@ function showHouse(loc, addrText) { map.setCenter(loc); map.setZoom(20); step(2)
   else { setAddr('מאתרים כתובת…'); geocoder.geocode({ location: loc, language: 'he' }, (res, st) => setAddr(st === 'OK' && res[0] ? heAddr(res[0]) : '')); }
   const ll = typeof loc.lat === 'function' ? { lat: loc.lat(), lng: loc.lng() } : loc; gmOpen(ll); setTimeout(() => window.scrollTo({ top: $('mapCard').offsetTop - 8, behavior: 'smooth' }), 50); }
 
-$('addr').addEventListener('focus', gmPrewarm); $('addr').addEventListener('input', gmPrewarm); $('locBtn').addEventListener('pointerdown', gmPrewarm);
 $('findBtn').onclick = () => {
   const a = $('addr').value.trim(), err = $('addrErr');
   if (!a) { err.textContent = 'נא לכתוב כתובת.'; err.classList.remove('hidden'); return; }
