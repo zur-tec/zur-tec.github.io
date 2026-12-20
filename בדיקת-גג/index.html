@@ -453,7 +453,7 @@ const ITM = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = { ITM };
 
-const GM = { token: '', state: 'off', active: false, timer: null, pending: null, center: null };
+const GM = { token: 'a477346f-60cb-4d1d-a62c-1fce6cdaa481', state: 'off', active: false, timer: null, pending: null, center: null };
 // state: off (לא נטען) | loading | ready | failed
 function gmLoadScript() {
   return new Promise((res, rej) => { if (window.govmap) return res();
