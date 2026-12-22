@@ -9,8 +9,8 @@ const CFG = {
   flat: 54.78, touFixed: 20.56, meter: 249.29, must: { kwh: 40000, amps: 200 }, // אחיד מ-1.1.2027; תוספת קבועה לחודש בתעו"ז; התקנת מונה חכם; ספי החובה
   feedIn: [[15, 48], [100, 37.3], [300, 24.5], [630, 18.9]], feedCut: 8,
   mod: { kwh: 15.3, price: 6900, install: 650, installMin: 6000, maxBatt: 40, inv: [[10, 6950], [15, 9900], [20, 11600]] },
-  // קבינטים, כולל מע"מ, בלי הובלה, הנפה והתקנה. fixed: ממיר מובנה, [קוט"ש, קילוואט]. flex: ממיר לבחירה, [קוט"ש, קילוואט מרבי שהסוללה נותנת]
-  cab: { perKwh: 1100, bat: 890, inv: [[50, 27260], [80, 34690], [110, 42000]], fixed: [[100, 50], [261, 125]], flex: [[128, 86], [161, 107]] },
+  // קבינטים, כולל מע"מ, בלי הובלה, הנפה והתקנה. kwh: הסוללה בלבד, בלי ממיר. fixed: ממיר מובנה, [קוט"ש, קילוואט, מחיר הממיר]. flex: ממיר לבחירה, [קוט"ש, קילוואט מרבי מהסוללה, כמה קבינטים לכל ממיר]
+  cab: { kwh: 1100, inv: [[50, 27260], [80, 34690], [110, 42000]], fixed: [[100, 50, 27260], [261, 125, 46000]], flex: [[128, 86, 2], [161, 107, 2]] },
   solar: { perKwp: 3000, m2PerKwp: 7, maxKwp: 630, month: [93, 99, 136, 155, 173, 178, 181, 172, 151, 127, 100, 91] },
   reserve: 15, usable: 90, eff: 90, peakMargin: 20,
   fade: 2, om: 1, esc: 1.5, disc: 6, years: 15,
@@ -157,11 +157,11 @@ function modular(kwh, kw) {
 function cabinet(kwh, kw, ci) { // ci: 'auto' או כמות x הספק, למשל '2x80'
   const C = CFG.cab, own = /^(\d)x(\d+)$/.exec(ci || ''), name = (n, e) => `${n > 1 ? n + ' קבינטים' : 'קבינט'} ${e} קוט"ש`, ship = ['הובלה, הנפה והתקנה: לא כלולות במחיר', null]; let b = null;
   const add = x => { x.w = x.cost * (1 + .02 * x.n); if (!b || x.w < b.w) b = x; }; // מעט יחידות עדיף
-  if (!own) for (const [e, p] of C.fixed) { const n = Math.max(1, Math.ceil(kwh / e - .02), Math.ceil(kw / p - .02)), cost = n * e * C.perKwh; add({ n, e, p, k: n, fix: true, kwh: n * e, kw: n * p, pw: n * p, cost, lines: [[`${name(n, e)}, ממיר מובנה ${p} קילוואט`, cost], ship] }); }
-  for (const [e, lim] of C.flex) { const n0 = Math.max(1, Math.ceil(kwh / e - .02), own ? 1 : Math.ceil(kw / lim - .02));
-    for (const [p, pr] of C.inv) for (let n = n0; n < n0 + 3; n++) for (let k = Math.ceil(n / 2); k <= Math.max(2, n); k++) { // לכל ממיר עד שני קבינטים
+  if (!own) for (const [e, p, pr] of C.fixed) { const n = Math.max(1, Math.ceil(kwh / e - .02), Math.ceil(kw / p - .02)), a = n * e * C.kwh, c = n * pr; add({ n, e, p, k: n, fix: true, kwh: n * e, kw: n * p, pw: n * p, cost: a + c, lines: [[name(n, e), a], [`${n > 1 ? n + ' ממירים מובנים' : 'ממיר מובנה'} ${p} קילוואט`, c], ship] }); }
+  for (const [e, lim, per] of C.flex) { const n0 = Math.max(1, Math.ceil(kwh / e - .02), own ? 1 : Math.ceil(kw / lim - .02));
+    for (const [p, pr] of C.inv) for (let n = n0; n < n0 + 3; n++) for (let k = Math.ceil(n / Math.max(1, per)); k <= Math.max(2, n); k++) {
       const pw = Math.min(k * p, n * lim); if (own ? k !== +own[1] || p !== +own[2] : pw < kw * .98) continue;
-      const a = n * e * C.bat, c = k * pr; add({ n, e, p, k, kwh: n * e, kw: k * p, pw, low: pw < kw * .98, cost: a + c, lines: [[name(n, e), a], [k > 1 ? `${k} ממירים היברידיים ${p} קילוואט` : `ממיר היברידי ${p} קילוואט`, c], ship] }); } }
+      const a = n * e * C.kwh, c = k * pr; add({ n, e, p, k, kwh: n * e, kw: k * p, pw, low: pw < kw * .98, cost: a + c, lines: [[name(n, e), a], [k > 1 ? `${k} ממירים היברידיים ${p} קילוואט` : `ממיר היברידי ${p} קילוואט`, c], ship] }); } }
   if (!b && own) return { ...cabinet(kwh, kw, 'auto'), noFit: true }; // הממיר שנבחר לא מספיק למספר הקבינטים הדרוש
   return { type: 'cab', ...b };
 }
