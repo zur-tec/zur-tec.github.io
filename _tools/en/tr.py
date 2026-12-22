@@ -1,4 +1,5 @@
 T = {
+"מוסד, בניין או עסק? יש מחשבון לפי חשבון החשמל וגודל החיבור": "Institution, building or business? Sizing calculator by electricity bill and grid connection (Hebrew)",
 "צור מערכות חשמל מתקדמות | חשמל כשר לשבת ומערכות אגירה": "Tzur Advanced Electrical Systems | Kosher Shabbat Power & Energy Storage",
 "מערכות מצברי ליתיום וחשמל כשר לשבת לבית ולמוסדות. ייעוץ אישי, מחיר גלוי, מתקינים מוסמכים בכל הארץ. 02.644.71.81": "Lithium battery systems and kosher Shabbat power for homes and institutions. Personal consultation, transparent pricing and certified installers across Israel. 02.644.71.81",
 "ניווט ראשי": "Main navigation",

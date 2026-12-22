@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico"><title>מחשבון אגירה וסולארי למוסדות ולעסקים | צור מערכות</title>
+<meta name="description" content="כמה אגירה וסולארי צריך מוסד, בניין או עסק? מזינים גודל חיבור וחשבון חשמל, ומקבלים גודל מערכת, טווח עלות, חיסכון והחזר השקעה."><meta property="og:title" content="מחשבון אגירה וסולארי למוסדות ולעסקים | צור מערכות"><meta property="og:description" content="כמה אגירה וסולארי צריך מוסד, בניין או עסק? מזינים גודל חיבור וחשבון חשמל, ומקבלים גודל מערכת, טווח עלות, חיסכון והחזר השקעה."><meta property="og:image" content="https://zur-tec.com/assets/icon-512.png"><meta name="theme-color" content="#060709">
+<link rel="canonical" href="https://zur-tec.com/מחשבון-מוסדות/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KL8H0EVW8V');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060709;--raised:#111317;--alt:#1A1C21;--ink:#F2F2F0;--soft:#C9CACD;--muted:#9A9CA1;--gold:#E6C992;--line:#1D1F23;--strong:#727375;--save:#7FC4A0;--alert:#F08C7E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 'Noto Sans Hebrew',Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:200;margin:0;line-height:1.1}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;font-weight:300}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.muted{color:var(--muted)}.small{font-size:14px}.save{color:var(--save)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input[type=number],select{width:100%;height:48px;background:var(--raised);border:1px solid var(--strong);border-radius:12px;padding:0 14px;font-size:17px}
+.btn{height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--strong);background:none;font-weight:400;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+:focus-visible,label:focus-within{outline:2px solid var(--gold);outline-offset:3px}label:has(input[type=number]):focus-within{outline:0}
+[hidden]{display:none!important}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+section{padding-top:88px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:12px;min-height:68px}
+header img{width:34px;height:34px}header b{font-weight:200;font-size:24px}
+.view{margin-inline-start:auto;display:flex;border:1px solid var(--strong);border-radius:999px;padding:3px}
+.view button{border:0;background:none;border-radius:999px;height:38px;padding:0 16px;font-size:14px}.view [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;padding-top:36px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr);gap:40px}}
+form{display:grid;gap:20px}form h1{font-size:clamp(34px,4.4vw,46px)}
+.f>span,.f>label>span{display:block;margin-bottom:6px;color:var(--soft)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.goals button,.seg button{min-height:46px;border:1px solid var(--strong);border-radius:12px;background:none;padding:4px 6px;font-size:15px;line-height:1.25}
+.goals [aria-pressed=true],.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.file{border:1px dashed var(--strong);border-radius:12px;padding:14px;display:block;text-align:center;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.bl{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}.bl label span{font-size:13px;color:var(--muted)}.bl input{width:100%;height:44px;background:var(--raised);border:1px solid var(--strong);border-radius:10px;padding:0 8px;font-size:16px}.bl button{grid-row:1/3;grid-column:3;border:1px solid var(--strong);border-radius:10px;background:none;font-size:20px}
+.err{color:var(--alert)}details summary{cursor:pointer;padding:8px 0;color:var(--soft)}details .in{display:grid;gap:16px;padding-top:8px}
+</style>
+<header><div class="wrap"><a href="/" style="display:flex;align-items:center;gap:inherit;color:inherit;text-decoration:none"><img src="symbol.svg" alt=""><b>צור</b></a><span class="muted small">מחשבון למוסדות</span>
+<a class="btn small" style="margin-inline-start:auto;text-decoration:none;color:inherit" dir="ltr" href="tel:026447181">02.644.71.81</a></div></header>
+<main class="wrap">
+<div class="top">
+<form id="form">
+  <h1>המערכת שלכם.</h1>
+  <style>.who input{width:100%;height:48px;background:var(--raised);border:1px solid var(--strong);border-radius:12px;padding:0 14px;font-size:16px}.who label:focus-within{outline:0}.who{column-gap:14px}</style>
+  <div class="two who" role="group" aria-label="פרטים"><div class="f"><label><span>שם</span><input id="cName" maxlength="60" placeholder="משפחת, ישיבת…" autocomplete="off"></label></div><div class="f"><label><span>טלפון</span><input id="cPhone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></label></div><div class="f"><label><span>מייל</span><input id="cMail" type="email" dir="ltr" maxlength="90" autocomplete="off"></label></div><div class="f"><label><span>כתובת</span><input id="cAddr" maxlength="80" autocomplete="off"></label></div></div>
+  <div class="f"><span>מה המטרה?</span><div class="goals" id="goals"></div><p class="small muted" id="goalTxt" style="margin:8px 0 0"></p></div>
+  <div class="two">
+    <div class="f"><label><span>גג פנוי, במ"ר</span><input type="number" id="roof" min="0" step="10" value="0" inputmode="numeric"></label></div>
+    <div class="f"><label><span>גודל חיבור, 3 × אמפר</span><input type="number" id="amps" min="25" step="1" value="160" inputmode="numeric" list="ampl"></label><datalist id="ampl"><option>63<option>80<option>100<option>125<option>160<option>200<option>250<option>400<option>630</datalist></div>
+  </div>
+  <div class="f"><span>דוח רבע שעתי מחברת החשמל</span>
+    <label class="file"><input type="file" id="file" accept=".xlsx,.csv"><span id="fileTxt">בחירת קובץ, אקסל או CSV</span></label>
+    <p class="small muted" id="dataTxt" style="margin:8px 0 0"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><label class="btn small" style="cursor:pointer">חשבונות חשמל<input type="file" id="billFile" accept=".pdf" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label><button type="button" class="btn small" id="noFile">אין לי כלום</button></div>
+  </div>
+  <div class="f" id="billBox" hidden><span>החשבונות, בקוט"ש</span><p class="small" id="billMsg" style="margin:0 0 8px" aria-live="polite"></p><div id="bills"></div><button type="button" class="btn small" id="addBill">הוספת תקופה ידנית</button></div>
+  <div class="two" id="est" hidden>
+    <div class="f"><label><span>צריכה בשנה, קוט"ש</span><input type="number" id="annual" min="1000" step="1000" value="120000" inputmode="numeric"></label></div>
+  </div>
+  <div class="f"><span>איך משלמים על החשמל היום?</span><div class="seg" id="tar"></div><p class="small muted" id="tarTxt" style="margin:8px 0 0"></p></div>
+  <details><summary>דיוק נוסף</summary><div class="in">
+    <div class="f"><label><span>סוג המקום</span><select id="prof"></select></label></div>
+    <div class="f"><span>כמה שבתות לכסות עד הסוף?</span><div class="seg" id="cover"></div></div>
+    <div class="f"><span>החשמל בשבת היום</span><div class="seg" id="gen"></div></div>
+    <div class="f" id="shabBox" hidden><label><span>צריכה בשבת אחת, קוט"ש</span><input type="number" id="shabKwh" min="0" step="10" value="300" inputmode="numeric"></label></div>
+    <div class="f"><span>סוג הציוד</span><div class="seg" id="equip"></div></div>
+    <div class="f" id="ciBox"><span>ממיר בקבינט, קילוואט</span><div class="seg" id="ci" style="grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))"></div></div>
+  </div></details>
+</form>
+<style>
+.res{display:grid;justify-items:center;gap:26px;position:sticky;top:20px}@media(max-width:900px){.res{position:static}}
+.halo{width:min(330px,82vw);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 60px rgba(230,201,146,.35),inset 0 0 60px rgba(230,201,146,.18);display:grid;place-content:center;text-align:center;gap:4px}
+.halo b{font-weight:200;font-size:clamp(66px,9vw,92px);line-height:1}.halo span{color:var(--soft)}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-block:1px solid var(--line)}
+.kpi div{padding:18px 10px;text-align:center}.kpi b{display:block;font-weight:200;font-size:clamp(21px,2.9vw,34px);line-height:1.25}
+@media(max-width:480px){.kpi{grid-template-columns:1fr}.kpi div{padding:10px;border-top:1px solid var(--line)}}
+.say{margin:0;font-size:18px;color:var(--soft);max-width:620px;text-align:center}
+.parts{width:100%;max-width:620px;margin:0;padding:0;list-style:none}.parts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+</style>
+<div class="res" id="res" aria-live="polite">
+  <div class="halo"><span id="hTop"></span><b id="hNum" class="num"></b><span id="hUnit"></span><span id="hSub"></span></div>
+  <div class="kpi"><div><span class="muted small" id="kLbl"></span><b id="kCost" class="num"></b></div><div><span class="muted small">חיסכון בשנה</span><b id="kSave" class="num save"></b></div><div><span class="muted small">החזר השקעה</span><b id="kPay"></b></div></div>
+  <p class="say" id="say"></p>
+  <ul class="parts" id="parts"></ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn p" id="mail"></button><button class="btn" id="copy">העתקת סיכום</button></div>
+</div>
+</div>
+
+<style>
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:26px}th{font-weight:300;color:var(--muted);font-size:14px}th,td{padding:14px 10px;text-align:start;border-bottom:1px solid var(--line)}
+td button{background:none;border:0;padding:8px 0;font-size:18px;font-weight:300;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--strong);text-align:start}
+tr.on{background:var(--raised)}tr.on td button{font-weight:500;text-decoration-color:var(--gold)}
+@media(max-width:700px){thead{display:none}tbody tr{display:grid;grid-template-columns:1fr 1fr;padding:12px;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0}td:first-child,td.none{grid-column:1/-1}td[data-l]::before{content:attr(data-l) ' ';color:var(--muted);font-size:14px;display:block}}
+</style>
+<section><h2>כל האפשרויות.</h2><p class="muted">אותם נתונים, שש מטרות. לחיצה על שורה מציגה אותה למעלה.</p>
+<table><thead><tr><th>מטרה<th>אגירה<th>ממיר<th>סולארי<th>עלות<th>חיסכון בשנה<th>החזר</tr></thead><tbody id="cmp"></tbody></table><p class="small muted" id="cmpN" style="margin:12px 0 0"></p></section>
+
+<style>
+.tou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;margin-top:26px}@media(max-width:900px){.tou{grid-template-columns:minmax(0,1fr);gap:32px}}
+.tou .big{font-weight:200;font-size:clamp(44px,6vw,68px);line-height:1.1;display:block}
+.bar{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}.bar>div{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:15px}.bar i{display:block;height:12px;border-radius:3px;background:var(--strong)}.bar i.t{background:var(--ink)}
+</style>
+<section id="touSec"><h2>מעבר לתעו"ז.</h2><p class="muted" id="touIntro"></p>
+<div class="tou"><div><span class="muted" id="touLbl"></span><b class="big num" id="touNum"></b><p class="say" style="text-align:start" id="touSay"></p>
+<div class="f"><span>כמה מצריכת הערב אפשר להזיז לשעות אחרות?</span><div class="seg" id="shift"></div></div></div>
+<div id="touBars"></div></div></section>
+
+<style>
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:280px;margin-top:18px;overflow:visible}svg text{fill:var(--muted);font:300 13px 'Noto Sans Hebrew',Arial}
+</style>
+<section class="charts"><div><h2>השבתות.</h2><p class="muted" id="shabTxt"></p><svg id="cS" role="img" aria-label="צריכת החשמל בכל שבת וחג מול יכולת הסוללה"></svg></div>
+<div><h2>היממה.</h2><p class="muted" id="dayTxt"></p><svg id="cD" role="img" aria-label="הספק ממוצע לפי שעה ביום חול ובשבת"></svg></div></section>
+
+<style>.chk{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}.chk li{padding:14px 0;border-top:1px solid var(--line)}.chk b{font-weight:400;display:block}</style>
+<section><h2>לפני שסוגרים.</h2><ul class="chk" id="chk"></ul></section>
+
+<style>.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;margin:22px 0}.set span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}</style>
+
+<footer style="padding:88px 0 40px" class="small muted"><p>הערכה ראשונית בלבד, לא הצעת מחיר ולא התחייבות. המפרט והמחיר הסופיים נקבעים אחרי ביקור ותכנון. קובץ אקסל, CSV או PDF נקרא במכשיר שלכם ולא נשלח לשום מקום. רק אם תבקשו את הדוח במייל, הפרטים והדוח יישלחו לצור מערכות.</p><p id="src"></p><p>לתכנון מדויק: <span dir="ltr">02.644.71.81</span> · office@zur-tec.com</p></footer>
+</main>
+<style>
+dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--raised);color:var(--ink);border:1px solid var(--strong);border-radius:18px;padding:24px;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog h2{font-size:28px;margin-bottom:16px}dialog input{width:100%;height:48px;background:var(--bg);border:1px solid var(--strong);border-radius:10px;padding:0 14px;font-size:16px}dialog label:focus-within{outline:0!important}dialog label{display:block;margin-bottom:14px}dialog label span{display:block;margin-bottom:6px;color:var(--soft)}
+#pv{display:flex;gap:12px;overflow-x:auto;margin:4px 0 18px;padding-bottom:8px}#pv img{width:200px;flex:none;border-radius:4px;background:#fff}.acts{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<dialog id="dlg" aria-labelledby="dT"><h2 id="dT"></h2>
+<form id="d1" novalidate><label><span id="nL"></span><input id="mName" autocomplete="off" maxlength="60"></label><label><span id="eL"></span><input id="mTo" type="email" dir="ltr" autocomplete="off" inputmode="email"></label><label><span>טלפון</span><input id="mPhone" type="tel" dir="ltr" maxlength="20" autocomplete="tel"></label><div id="pv" aria-label="תצוגה מקדימה של הדוח"></div><p id="mMsg" class="small" aria-live="polite"></p><input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px"><div class="acts"><button class="btn p" id="mSend"></button><button type="button" class="btn" id="mPdf">שמירה כ-PDF</button><button type="button" class="btn" id="mX">סגירה</button></div></form>
+<div id="d2" hidden><p id="cTxt"></p><p class="small muted">האישור הוא תנאי לקבלת הדוח במייל. אפשר לבטל את הדיוור בכל רגע, במענה "הסר" לכל מייל שלנו.</p><div class="acts"><button class="btn p" id="cYes">מאשר דיוור, שלחו לי</button><button class="btn" id="cNo">ביטול</button></div></div></dialog>
+<script src="engine.js"></script><script src="reader.js"></script><script src="bills.js"></script><script src="report.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), fmt = (n, d = 0) => Number(n).toLocaleString('he-IL', { maximumFractionDigits: d }), nis = n => '₪' + fmt(n), esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const DEF = JSON.stringify(CFG), S = { goal: 'shabbat', cover: 'most', gen: '0', equip: 'auto', ci: 'auto', tar: 'auto', shift: '0', view: 'c', src: 'est', name: '', days: null, meta: {}, bills: [], bill: {} };
+const guess = () => S.src === 'est' || S.src === 'bills';
+const FIELDS = ['roof', 'amps', 'annual', 'prof', 'shabKwh'], TXT = {
+  shabbat: 'הסוללה מחזיקה את כל המקום מכניסת השבת ועד צאתה. בימי חול היא חוסכת בשעות היקרות.',
+  save: 'השילוב שמשאיר הכי הרבה כסף לאורך 15 שנה.', arb: 'טעינה מהרשת בשעות הזולות, ושימוש בערב כשהחשמל יקר.',
+  solar: 'פאנלים בלבד, לפי שטח הגג וגודל החיבור.', store: 'סוללה לשעות הערב ולגיבוי בהפסקת חשמל, בלי סולארי.',
+  combo: 'סולארי על כל הגג, וסוללה לשבת שקטנה יותר כי השמש עוזרת ביום.' };
+let L, inp, R = {};
+const seg = (id, o) => { $(id).innerHTML = Object.entries(o).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join(''); $(id).onclick = e => { const k = e.target.dataset.k; if (k) { S[id] = k; run(id === 'gen'); } }; };
+$('goals').innerHTML = Object.entries(GOALS).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
+$('goals').onclick = e => { if (e.target.dataset.k) { S.goal = e.target.dataset.k; draw(); } };
+seg('tar', { auto: 'לא בטוח', tou: 'תעו"ז', flat: 'אחיד' }); seg('shift', { 0: 'כלום', 10: '10%', 20: '20%', 30: '30%' });
+seg('cover', { avg: 'ממוצעת', most: '9 מתוך 10', all: 'את כולן' }); seg('gen', { 0: 'מהרשת', 1: 'מגנרטור' }); seg('equip', { auto: 'אוטומטי', mod: 'מצברים', cab: 'קבינט' }); seg('ci', { auto: 'אוטומטי', '1x50': '50', '1x80': '80', '1x110': '110', '2x50': '50+50', '2x80': '80+80', '2x110': '110+110' });
+$('prof').innerHTML = Object.entries(PROFILES).map(([k, p]) => `<option value="${k}">${p.name}</option>`).join('');
+
+
+function run(reload) {
+  const v = i => Math.max(0, +$(i).value || 0);
+  inp = { roof: v('roof'), amps: Math.max(10, v('amps')), cover: S.cover, equip: S.equip, ci: S.ci, gen: S.gen === '1' };
+  if (reload || !L) { let d = S.src === 'bills' ? billsToDays(S.bills, $('prof').value, inp.gen) : S.src === 'est' ? estimateDays(Math.max(1000, v('annual')), $('prof').value) : S.days; if (inp.gen) d = fillShabbat(d, v('shabKwh'), $('prof').value); L = profileLoad(d, $('prof').value); L.kwScale = !guess() ? 1 : S.src === 'bills' && S.bill.demand ? Math.max(1, S.bill.demand / L.peak.kw) : 1.3; }
+  inp.must = mustTou(L, inp.amps); inp.flat = S.tar === 'flat' || (S.tar === 'auto' && !inp.must);
+  R = {}; for (const g in GOALS) R[g] = recommend(L, inp, g); draw();
+}
+const range = c => { const r = x => Math.round(x / 1000); return `${fmt(r(c * (1 - CFG.rangeLow / 100)))}–${fmt(r(c * (1 + CFG.rangeHigh / 100)))} אלף ₪`; };
+const payT = r => r.pay == null || r.pay > 20 ? 'מעל 20 שנה' : r.pay < 1.05 ? 'כשנה' : fmt(r.pay, 1) + ' שנים';
+const invT = e => e.type === 'cab' && !e.fix && e.k > 1 ? (e.k < 4 ? Array(e.k).fill(e.p).join('+') : `${e.k}×${e.p}`) : fmt(e.kw);
+const cap = r => r.eq ? r.eq.kwh / (1 + CFG.reserve / 100) : 0, need = (b, r) => r.kwp ? deficit(b, r.kwp) : b.kwh;
+const why = g => inp.roof < CFG.solar.m2PerKwp * 3 && (g === 'solar' || g === 'combo') ? 'צריך גג פנוי. הזינו שטח גג.' : 'אין מספיק נתונים לחישוב הזה.';
+
+function draw() {
+  document.querySelectorAll('.goals button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S.goal));
+  $('ciBox').hidden = S.equip !== 'cab' && R[S.goal]?.eq?.type !== 'cab';
+  for (const i of ['cover', 'gen', 'equip', 'ci', 'tar', 'shift']) $(i).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S[i]));
+  $('goalTxt').textContent = TXT[S.goal]; $('est').hidden = S.src !== 'est'; $('billBox').hidden = S.src !== 'bills'; $('shabBox').hidden = S.gen !== '1';
+  const r = R[S.goal], B = L.single, da = d => d.split('-').reverse().join('.');
+  $('dataTxt').textContent = S.src === 'est' ? 'בלי דוח החישוב הוא הערכה גסה לפי סוג המקום.' : S.src === 'bills' ? `לפי החשבונות, ${L.days.length} ימים · כ-${fmt(L.annual / 1000)} אלף קוט"ש בשנה. את סוג המקום בוחרים ב"דיוק נוסף".` : `${S.name && S.view === 'm' ? S.name + ' · ' : ''}${L.days.length} ימים מלאים, ${da(L.days[0].d)} עד ${da(L.days.at(-1).d)} · כ-${fmt(L.annual / 1000)} אלף קוט"ש בשנה`;
+  // תוצאה
+  const ok = !!r; $('copy').hidden = $('mail').hidden = !ok; $('mail').textContent = S.view === 'm' ? 'שליחת דוח ללקוח' : 'שלחו לי את הדוח'; document.querySelector('.kpi').hidden = !ok;
+  if (!ok) { $('hTop').textContent = GOALS[S.goal]; $('hNum').textContent = '–'; $('hUnit').textContent = $('hSub').textContent = ''; $('say').textContent = why(S.goal); $('parts').innerHTML = ''; }
+  else {
+    const e = r.eq; $('hTop').textContent = e ? 'סוללה' : 'סולארי'; $('hNum').textContent = fmt(e ? e.kwh : r.kwp); $('hUnit').textContent = e ? 'קוט"ש' : 'קילוואט';
+    $('hSub').textContent = e ? `ממיר ${invT(e)} קילוואט${r.kwp ? ` + סולארי ${r.kwp}` : ''}` : `כ-${fmt(r.kwp * CFG.solar.m2PerKwp)} מ"ר גג`;
+    $('kCost').textContent = range(r.cost); $('kLbl').textContent = 'עלות משוערת, כולל מע"מ' + (e?.type === 'cab' ? ', בלי הובלה, הנפה והתקנה' : ''); $('kSave').textContent = r.save > 0 ? nis(Math.round(r.save / 100) * 100) : 'אין'; $('kPay').textContent = payT(r);
+    let t = ''; const lim = cap(r), full = B.filter(b => need(b, r) <= lim).length;
+    if (r.shab) t = `הסוללה מחזיקה עד הסוף ב-${full} מתוך ${B.length} השבתות והחגים ${guess() ? 'המשוערות' : 'שבדוח'}. ` + (inp.gen ? 'רוב החיסכון הוא הדלק של הגנרטור.' : r.pay == null || r.pay > 12 ? 'הקנייה כאן היא בשביל השבת. החיסכון בחשבון הוא תוספת, הוא לא מחזיר את ההשקעה.' : 'גם ההשקעה חוזרת מהחיסכון.');
+    else if (S.goal === 'store') t = `הסוללה מכסה את שעות הערב ב-9 מתוך 10 ימים. בהפסקת חשמל היא מחזיקה כ-${fmt(lim / (L.annual / 8760))} שעות בצריכה ממוצעת.`;
+    else if (S.goal === 'solar') t = `הפאנלים מייצרים כ-${fmt(r.kwp * CFG.solar.month.reduce((a, b) => a + b) / 1000)} אלף קוט"ש בשנה. מה שלא נצרך במקום נמכר לחברת החשמל.`;
+    else t = r.npv > 0 ? `זה הגודל שמשאיר הכי הרבה כסף ב-${CFG.years} שנה: כ-${nis(Math.round(r.npv / 1000) * 1000)} רווח בערכים של היום.` : 'במחירים האלה זה לא משתלם כלכלית. מוצג הגודל הכי קרוב לאיזון.';
+    if (inp.flat) t += r.tar === 'tou' ? ' החישוב כולל מעבר לתעו"ז.' : ' כאן עדיף להישאר בתעריף האחיד.';
+    $('say').textContent = t;
+    const ln = [...(e ? e.lines : []), ...(r.kwp ? [[`${Math.ceil(r.kwp / .65)} פאנלים, ${r.kwp} קילוואט, מותקן`, r.capS]] : [])];
+    let h = ln.map(([a, b]) => `<li><span>${a}${a.startsWith('הובלה') ? '' : ', או דומה'}</span>${S.view === 'm' && b != null ? `<span class="num">${nis(b)}</span>` : ''}</li>`).join('');
+    if (e) { const o = recommend(L, { ...inp, equip: e.type === 'mod' ? 'cab' : 'mod' }, S.goal), x = o?.eq; if (x && x.type !== e.type) h += `<li class="muted"><span>חלופה: ${x.type === 'cab' ? `${x.n > 1 ? x.n + ' קבינטים' : 'קבינט'} ${x.e} קוט"ש, ממיר ${invT(x)}, בלי הובלה והתקנה` : `${x.n} מצברים, ${fmt(x.kwh)} קוט"ש`}${x.over ? ', מעל הכמות המומלצת' : ''}</span><span class="num">${range(o.cost)}</span></li>`; }
+    $('parts').innerHTML = h;
+  }
+  $('cmpN').textContent = Object.values(R).some(x => x?.eq?.type === 'cab') ? 'כשהציוד הוא קבינט, העלות לא כוללת הובלה, הנפה והתקנה. במצברים היא כוללת.' : '';
+  $('cmp').innerHTML = Object.keys(GOALS).map(g => { const x = R[g], a = `<tr class="${g === S.goal ? 'on' : ''}"><td><button type="button" data-g="${g}">${GOALS[g]}</button></td>`;
+    return a + (x ? `<td data-l="אגירה" class="num">${x.eq ? fmt(x.eq.kwh) + ' קוט"ש' : '–'}</td><td data-l="ממיר" class="num">${x.eq ? x.eq.kw + ' קילוואט' : '–'}</td><td data-l="סולארי" class="num">${x.kwp ? x.kwp + ' קילוואט' : '–'}</td><td data-l="עלות" class="num">${range(x.cost)}</td><td data-l="חיסכון בשנה" class="num save">${x.save > 0 ? nis(Math.round(x.save / 100) * 100) : 'אין'}</td><td data-l="החזר" class="num">${payT(x)}</td></tr>` : `<td colspan="6" class="muted none">${why(g)}</td></tr>`); }).join('');
+  tou(r); checks(r); charts(r);
+  $('src').textContent = `תעריף אחיד ותעו"ז במתח נמוך של רשות החשמל, בתוקף מ-1.1.2027. ייצור סולארי: PVGIS, ירושלים, גג שטוח. תעריף מכירה לפי מדרגות 2026 בהפחתה של ${CFG.feedCut}%, בלי פרמיה אורבנית. מע"מ ${CFG.vat}%.`;
+}
+$('cmp').onclick = e => { const g = e.target.dataset.g; if (g) { S.goal = g; draw(); scrollTo({ top: 0, behavior: 'smooth' }); } };
+
+function tou(r) {
+  const c = compareTariffs(L, +S.shift / 100, inp.gen), n = x => nis(Math.round(x / 10) * 10), pc = c.save / c.flat * 100, N = { summer: 'קיץ', winter: 'חורף', transition: 'אביב וסתיו' }, win = c.save > 0, near = Math.abs(pc) < 2;
+  $('tarTxt').textContent = S.tar === 'auto' ? `לפי הצריכה והחיבור, הנחנו ${inp.flat ? 'תעריף אחיד' : 'תעו"ז'}. בחשבון החשמל זה כתוב.` : S.tar === 'flat' && inp.must ? 'בצריכה או בחיבור כאלה תעו"ז הוא חובה. כדאי לבדוק בחשבון.' : '';
+  $('touIntro').textContent = inp.must ? 'בצריכה מעל 40,000 קוט"ש בשנה, או בחיבור 3×200 אמפר ומעלה, תעו"ז הוא חובה ולא בחירה. ההשוואה מראה מה הוא עושה לחשבון.' : 'אותה צריכה בדיוק, בשני התעריפים. כאן המעבר הוא בחירה שלכם.';
+  $('touLbl').textContent = win ? 'תעו"ז זול יותר בשנה ב' : 'תעו"ז יקר יותר בשנה ב'; $('touNum').textContent = n(Math.abs(c.save)); $('touNum').className = 'big num' + (win ? ' save' : '');
+  const alone = R.arb?.eq ? Math.max(0, simulate(L, { gen: inp.gen }).cost - simulate(L, { gen: inp.gen, kwh: R.arb.eq.kwh, kw: R.arb.eq.kw }).cost) : 0;
+  $('touSay').textContent = `${fmt(Math.abs(pc), 1)}% מהחשבון. ` + (near ? 'ההפרש קטן, ושינוי קל בצריכת הערב יכול להפוך אותו. ' : win ? 'המעבר משתלם גם בלי להתקין כלום. ' : 'בלי להזיז צריכה או להוסיף סוללה, עדיף אחיד. ') + `${fmt(c.peak / c.kwh * 100)}% מהצריכה היא בשעות היקרות.` + (alone > 0 ? ` סוללה של ${fmt(R.arb.eq.kwh)} קוט"ש מוסיפה בתעו"ז חיסכון של כ-${n(alone)} בשנה.` : '');
+  const mx = Math.max(...Object.values(c.seasons).flatMap(x => [x.flat, x.tou]), 1), row = (t, v, k) => `<div><span class="muted">${t}</span><i class="${k}" style="width:${v / mx * 100}%"></i><span class="num">${n(v)}</span></div>`;
+  $('touBars').innerHTML = Object.keys(N).map(k => { const x = c.seasons[k], d = x.flat - x.tou; return `<div class="bar"><b style="font-weight:400">${N[k]}: ${d >= 0 ? 'תעו"ז זול ב' : 'תעו"ז יקר ב'}-${n(Math.abs(d))}</b>${row('אחיד', x.flat, '')}${row('תעו"ז', x.tou, 't')}</div>`; }).join('') + `<p class="small muted" style="margin:10px 0 0">כולל מע"מ. בסיכום נכללה תוספת קבועה של כ-${n(c.fixed)} בשנה בתעו"ז. ${inp.must ? '' : `אם אין מונה חכם, התקנתו עולה כ-${nis(CFG.meter * (1 + CFG.vat / 100))} חד פעמי.`}${L.missing && S.src !== 'est' ? ` ${L.missing} חודשים חסרים הושלמו בהערכה.` : ''}</p>`;
+}
+function checks(r) {
+  const c = [], conn = Math.sqrt(3) * .4 * inp.amps, kw = fmt(conn);
+  c.push(L.peak.kw * L.kwScale > conn ? ['החיבור קטן מהשיא שנמדד', `השיא הוא ${fmt(L.peak.kw * L.kwScale)} קילוואט והחיבור מאפשר ${kw}. כדאי לבדוק את גודל החיבור שהוזן.`] : ['החיבור', `מאפשר כ-${kw} קילוואט. השיא ${S.src === 'bills' && S.bill.demand ? 'שבחשבון' : guess() ? 'המשוער' : 'שנמדד'} הוא כ-${fmt(L.peak.kw * L.kwScale)} קילוואט, אז נשאר מקום לטעינת הסוללה.`]);
+  if (r?.shab && L.long.length) { const m = L.long.reduce((a, b) => need(b, r) > need(a, r) ? b : a), g = need(m, r); c.push([g > cap(r) ? `${m.name || 'חג'} צמוד לשבת לא מכוסה` : 'גם חג צמוד לשבת מכוסה', `ברצף של ${m.days} ימים נדרשו ${fmt(g)} קוט"ש, והסוללה נותנת כ-${fmt(cap(r))}. ${g > cap(r) ? 'אי אפשר לטעון באמצע, ולכן צריך להפחית צריכה או להשאיר גיבוי.' : ''}`]); }
+  if (r?.shab && r.kwp) c.push(['שבת מעוננת', 'הסוללה חושבה לפי שמש ממוצעת לחודש. בשבת סגרירית היא תספיק לפחות זמן. אם רוצים ביטחון מלא בחורף, בוחרים "חשמל לשבת".']);
+  if (S.src !== 'est' && L.missing) c.push([`חסרים ${L.missing} חודשים ${S.src === 'bills' ? 'בחשבונות' : 'בדוח'}`, 'השלמנו אותם לפי עונתיות של מקומות דומים. החיסכון השנתי מושפע מזה, והשבתות של החודשים האלה לא נבדקו. דוח של שנה מלאה יסגור את הפער.']);
+  if (S.meta.dup) c.push(['שני מונים בדוח', 'שניהם מודדים את אותה צריכה, ולכן חושב רק אחד מהם.']);
+  if (r?.eq) c.push([`ממיר ${invT(r.eq)} קילוואט`, (r.shab ? `לפי השיא בשבתות ובחגים, בתוספת ${CFG.peakMargin}%: צריך ${fmt(r.needKw)} קילוואט לפחות.` : S.goal === 'store' ? `לפי השיא הגבוה של המקום, בתוספת 10%: צריך ${fmt(r.needKw)} קילוואט לפחות.` : `לפי הקצב שמרוקן את הסוללה בכ-4 שעות, בתוך שעות הפסגה: צריך ${fmt(r.needKw)} קילוואט לפחות.`) + (r.eq.type === 'mod' ? ' נבחר השילוב הזול ביותר של ממירי 10, 15 או 20 קילוואט שמכסה את זה.' : r.eq.noFit ? ' לכל ממיר אפשר לחבר עד שני קבינטים. הבחירה שלכם לא מספיקה לכמות שצריך כאן, ולכן נבחר שילוב אוטומטי.' : r.eq.low ? ` המערכת שבחרתם נותנת רק ${fmt(r.eq.pw)}. צריך ממיר גדול יותר, עוד קבינט או פחות עומס.` : r.eq.fix ? ' בקבינט הזה הממיר מובנה, ולכן אי אפשר לבחור את גודלו.' : ` בקבינט הזה בוחרים את הממיר: 50, 80 או 110, אחד או שניים.${r.eq.pw < r.eq.kw ? ` הסוללה עצמה נותנת עד ${fmt(r.eq.pw)} קילוואט.` : ''}`) + (guess() ? ' השיא כאן משוער.' : '')]);
+  if (S.src === 'bills') { c.push(['לפי חשבונות, בלי דוח רבע שעתי', 'הכמות מדויקת, אבל החלוקה לשעות ולשבתות משוערת לפי סוג המקום. לפני שקונים מערכת לשבת צריך דוח רבע שעתי או מדידה של שבת.']);
+    if (S.bill.mult > 1) c.push([`מכפלת המונה: ${S.bill.mult}`, 'הצריכה נלקחה מעמודת "צריכה בקוט"ש", שכבר כוללת את ההכפלה. לא מכפילים שוב.']);
+    if (S.bill.hv) c.push(['חיבור במתח גבוה', 'המחשבון עובד לפי תעריפי מתח נמוך. במתח גבוה המחירים נמוכים יותר, ולכן החיסכון בפועל יהיה קטן מהמוצג.']);
+    if (S.bill.fix) c.push(['יש תיקון חשבון', 'חברת החשמל תיקנה בחשבון קריאות של תקופות קודמות. התיקון לא נכלל כאן, וכדאי לבקש חשבון רגיל נוסף.']); }
+  else if (S.src !== 'est') c.push(['מכפלת המונה', 'בחיבור גדול המונה מציג רק חלק מהצריכה, ובחשבון כתוב "גורם הכפלה". השוו חודש אחד בין החשבון לדוח. אם הדוח קטן פי הגורם הזה, התוצאה כאן קטנה מדי.']);
+  if (S.meta.inj > 1) c.push(['כבר יש ייצור במקום', 'בדוח מופיעה הזרמה לרשת. הצריכה בו היא אחרי קיזוז, והתוצאה כאן חלקית.']);
+  if (r?.eq?.type === 'mod' && r.eq.n > 16) c.push(['מקום ומשקל', `${r.eq.n} מצברים צריכים חדר מתאים, אישור עומס לרצפה ותכנון בטיחות אש. חיבור במקביל בכמות כזו טעון אישור של היצרן.`]);
+  if (r?.kwp) c.push(['חיבור הסולארי לרשת', r.kwp > 15 ? 'מעל 15 קילוואט צריך לבדוק מקום פנוי ברשת, ותעריף המכירה תלוי במועד הגשת הבקשה.' : 'תעריף המכירה תלוי במועד הגשת הבקשה לחברת החשמל.']);
+  if (S.src === 'est') c.push(['בלי דוח רבע שעתי', 'התוצאה יכולה לזוז בעשרות אחוזים. את הדוח מבקשים באזור האישי באתר חברת החשמל, אם יש מונה חכם.']);
+  $('chk').innerHTML = c.map(([a, b]) => `<li><b>${a}</b><span class="muted">${b}</span></li>`).join('');
+}
+function charts(r) {
+  const w = $('cS').clientWidth || 500, H = 280, b = L.blocks.length > 70 ? L.blocks.filter((_, i) => i % 2 === 0) : L.blocks, lim = r?.shab ? cap(r) : 0, val = x => r?.shab ? need(x, r) : x.kwh, mx = Math.max(lim, ...b.map(val), 1) * 1.12, bw = w / Math.max(1, b.length), y = v => H - 26 - v / mx * (H - 46);
+  let s = b.map((x, i) => `<rect x="${w - (i + 1) * bw + bw * .18}" y="${y(val(x))}" width="${bw * .64}" height="${H - 26 - y(val(x))}" rx="2" fill="${lim && val(x) > lim ? 'none' : '#C9CACD'}" stroke="#C9CACD"><title>${(x.name || 'שבת') + ' ' + x.d.split('-').reverse().join('.') + ': ' + fmt(val(x))} קוט"ש</title></rect>`).join('');
+  if (lim) s += `<line x1="0" x2="${w}" y1="${y(lim)}" y2="${y(lim)}" stroke="#E6C992" stroke-width="1.5"/><text x="0" y="${y(lim) - 8}" text-anchor="end" style="fill:#E6C992;paint-order:stroke;stroke:#060709;stroke-width:6px">הסוללה: ${fmt(lim)} קוט"ש</text>`;
+  if (b.length) s += `<text x="${w}" y="${H - 6}">${b[0].d.split('-').reverse().slice(0, 2).join('.')}</text><text x="0" y="${H - 6}" text-anchor="end">${b.at(-1).d.split('-').reverse().slice(0, 2).join('.')}</text>`;
+  $('cS').setAttribute('viewBox', `0 0 ${w} ${H}`); $('cS').innerHTML = s;
+  const k = L.single.map(x => x.kwh); $('shabTxt').textContent = k.length ? `ממוצע ${fmt(k.reduce((a, c) => a + c) / k.length)} קוט"ש לשבת, השיא ${fmt(Math.max(...k))}.` + (lim ? ` עמודה חלולה: הסוללה לא מספיקה עד הסוף${r.kwp ? '. הגובה הוא מה שנשאר אחרי השמש' : ''}.` : '') : 'אין בדוח שבת מלאה.';
+  const av = t => { const d = L.days.filter(x => dayType(x.d) === t); return Array.from({ length: 24 }, (_, h) => d.length ? d.reduce((a, x) => a + x.q[h * 4] + x.q[h * 4 + 1] + x.q[h * 4 + 2] + x.q[h * 4 + 3], 0) / d.length : 0); }, A = av('wk'), Z = av('sat'), m2 = Math.max(...A, ...Z, 1) * 1.2, X = h => 30 + h / 23 * (w - 36), Y = v => H - 26 - v / m2 * (H - 46), P = a => a.map((v, h) => (h ? 'L' : 'M') + X(h).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  let q = `<rect x="${X(17)}" y="8" width="${X(22) - X(17)}" height="${H - 34}" fill="#1A1C21"/><text x="${X(19.5)}" y="24" text-anchor="middle">שעות יקרות</text>`;
+  for (const v of [m2 / 3, m2 / 1.5]) q += `<line x1="30" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1D1F23"/><text x="24" y="${Y(v) + 4}" text-anchor="start">${fmt(v)}</text>`;
+  q += `<path d="${P(Z)}" fill="none" stroke="#9A9CA1" stroke-width="2" stroke-dasharray="5 5"/><path d="${P(A)}" fill="none" stroke="#F2F2F0" stroke-width="2.5"/>` + [0, 6, 12, 18, 23].map(h => `<text x="${X(h)}" y="${H - 6}" text-anchor="middle">${h}:00</text>`).join('');
+  $('cD').setAttribute('viewBox', `0 0 ${w} ${H}`); $('cD').innerHTML = q; $('dayTxt').textContent = 'קילוואט ממוצע בכל שעה. קו מלא: יום חול. קו מקווקו: שבת וחג.';
+}
+$('copy').onclick = async () => { const r = R[S.goal], e = r.eq, t = [`הערכה ראשונית – ${GOALS[S.goal]}${S.name && S.view === 'm' ? ' – ' + S.name : ''}`, e && `סוללה: ${fmt(e.kwh)} קוט"ש, ממיר ${invT(e)} קילוואט`, r.kwp && `סולארי: ${r.kwp} קילוואט`, `עלות משוערת כולל מע"מ${e?.type === 'cab' ? ', בלי הובלה, הנפה והתקנה' : ''}: ${range(r.cost)}`, `חיסכון בשנה: ${r.save > 0 ? nis(Math.round(r.save / 100) * 100) : 'אין'} · החזר: ${payT(r)}`, $('say').textContent, 'הערכה בלבד, לא הצעת מחיר. צור מערכות, 02-6447181'].filter(Boolean).join('\n'); try { await navigator.clipboard.writeText(t); $('copy').textContent = 'הועתק'; } catch { $('copy').textContent = 'ההעתקה נחסמה'; } setTimeout(() => $('copy').textContent = 'העתקת סיכום', 1800); };
+// ---------- דוח במייל ----------
+const WHO = ['cName', 'cPhone', 'cMail', 'cAddr']; $('cName').oninput = () => $('mName').value = $('cName').value; $('cMail').oninput = () => $('mTo').value = $('cMail').value;
+let rep = null, pvT = 0, busy = false; const mailOk = v => /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/i.test(v);
+function repData() {
+  const r = R[S.goal], e = r.eq, c = compareTariffs(L, +S.shift / 100, inp.gen), sv = x => x.save > 0 ? nis(Math.round(x.save / 100) * 100) : 'אין', b = L.blocks, plain = t => { const d = document.createElement('i'); d.innerHTML = t; return d.textContent; }, da = d => d.split('-').reverse().join('.');
+  const src = S.src === 'est' ? `הערכה לפי סוג המקום, ${$('prof').selectedOptions[0].text}` : S.src === 'bills' ? `חשבונות חשמל, ${L.days.length} ימים` : `דוח רבע שעתי, ${L.days.length} ימים, ${da(L.days[0].d)} עד ${da(L.days.at(-1).d)}`;
+  return { name: $('mName').value.trim().replace(/^לכבוד\s+/, '').replace(/[,\s]+$/, ''), who: [$('cAddr').value.trim(), $('cPhone').value.trim()].filter(Boolean).join(' · '), date: new Date().toLocaleDateString('he-IL'), intro: `לפי הנתונים שמסרתם חישבנו מה מתאים למקום. המטרה שבחרתם: ${GOALS[S.goal]}.`,
+    kpi: [e && ['סוללה', fmt(e.kwh) + ' קוט"ש'], e && ['ממיר', invT(e) + ' קילוואט'], r.kwp && ['סולארי', r.kwp + ' קילוואט'], [e?.type === 'cab' ? 'עלות, בלי התקנה' : 'עלות, כולל מע"מ', range(r.cost)], ['חיסכון בשנה', sv(r)], ['החזר השקעה', payT(r)]].filter(Boolean),
+    say: $('say').textContent, lines: [...(e ? e.lines.map(l => l[0]) : []), ...(r.kwp ? [`${Math.ceil(r.kwp / .65)} פאנלים, ${r.kwp} קילוואט, מותקן`] : [])].map(t => t.startsWith('הובלה') ? t : t + ', או מוצר דומה'), incl: (e?.type === 'cab' ? 'טווח העלות כולל מע"מ. הובלה, הנפה והתקנה של הקבינט לא כלולות, והן מתומחרות אחרי ביקור. ' : 'טווח העלות כולל מע"מ, הובלה והתקנה רגילה. ') + 'עבודה חריגה באתר, כמו מנוף, הארכת קווים או הגדלת חיבור, מתומחרת אחרי ביקור.',
+    bars: r.shab && b.length ? { title: 'השבתות והחגים מול הסוללה', v: b.map(x => need(x, r)), lim: cap(r), note: `כל עמודה היא שבת או חג${guess() ? ', לפי הערכה' : ' מהדוח'}. הקו הוא מה שהסוללה נותנת, כ-${fmt(cap(r))} קוט"ש. עמודה חלולה: הסוללה לא מספיקה עד הסוף.` } : null,
+    inputs: [['מקור הנתונים', src], ['צריכה שנתית', `כ-${fmt(L.annual)} קוט"ש`], ['גודל חיבור', `3×${fmt(inp.amps)} אמפר`], ['גג פנוי', inp.roof ? `${fmt(inp.roof)} מ"ר` : 'לא הוזן']],
+    table: Object.keys(GOALS).map(g => { const x = R[g]; return { on: g === S.goal, cells: x ? [GOALS[g], x.eq ? fmt(x.eq.kwh) + ' קוט"ש' : '–', x.eq ? fmt(x.eq.kw) + ' קילוואט' : '–', x.kwp ? x.kwp + ' קילוואט' : '–', range(x.cost), sv(x), payT(x)] : [GOALS[g], 'צריך גג', '', '', '', '', ''] }; }),
+    tou: `${$('touLbl').textContent}-${$('touNum').textContent}, לעומת התעריף האחיד. ${$('touSay').textContent}`, checks: [...$('chk').children].map(li => [li.children[0].textContent, li.children[1].textContent]).filter(x => x[1]),
+    legal: 'הדוח הוא הערכה ראשונית, לפי הנתונים שנמסרו לנו. הוא לא הצעת מחיר ולא התחייבות. הכמויות והמחיר הסופיים נקבעים אחרי ביקור במקום ותכנון. התעריפים: רשות החשמל, בתוקף מ-1.1.2027.' };
+}
+const LOGO = 'logo.png', say2 = t => $('mMsg').textContent = t;
+async function preview() { const D = repData(), p = await reportPages(D, LOGO); rep = { D, p }; $('pv').replaceChildren(...p.map((v, i) => Object.assign(new Image(), { src: v.toDataURL('image/jpeg', .7), alt: `עמוד ${i + 1}` }))); }
+$('mail').onclick = () => { const m = S.view === 'm'; $('dT').textContent = m ? 'שליחת דוח ללקוח.' : 'הדוח שלכם.'; $('nL').textContent = m ? 'שם הלקוח, כמו שיופיע בדוח' : 'שם'; $('eL').textContent = m ? 'המייל של הלקוח' : 'המייל שלכם'; $('mSend').textContent = m ? 'שליחה ללקוח' : 'שלחו לי'; $('mName').value = $('cName').value; $('mTo').value = $('cMail').value; $('mPhone').value = $('cPhone').value; say2(''); $('d1').hidden = false; $('d2').hidden = true; $('mSend').disabled = false; $('dlg').showModal(); preview().catch(x => say2(x.message)); };
+$('mName').oninput = () => { $('cName').value = $('mName').value; clearTimeout(pvT); pvT = setTimeout(() => preview().catch(x => say2(x.message)), 350); }; $('mPhone').oninput = () => { $('cPhone').value = $('mPhone').value; }; $('mX').onclick = () => $('dlg').close(); $('mTo').oninput = () => { $('cMail').value = $('mTo').value; say2(''); $('mSend').disabled = busy; };
+$('d1').onsubmit = e => { e.preventDefault(); const to = $('mTo').value.trim(); if (busy) return; if (!mailOk(to)) { say2('כתובת המייל לא נראית תקינה. בדקו אותה.'); $('mTo').focus(); return; } if (!$('mName').value.trim() || $('cPhone').value.replace(/\D/g, '').length < 9) { say2('כדי לשלוח את הדוח צריך שם וטלפון.'); (($('mName').value.trim()) ? $('mPhone') : $('mName')).focus(); return; }
+  if (S.view === 'm') return send(to, null); $('cTxt').textContent = `הדוח יישלח אל ${to}. כדי לקבל אותו צריך לאשר לצור מערכות לשלוח לכתובת הזאת גם דיוור: עדכונים, מידע והצעות על אגירה, סולארי וחשמל לשבת.`; $('d1').hidden = true; $('d2').hidden = false; $('cYes').focus(); };
+$('cYes').onclick = () => send($('mTo').value.trim(), true); $('cNo').onclick = () => { $('d2').hidden = true; $('d1').hidden = false; say2('הדוח לא נשלח. בלי אישור דיוור אפשר לשמור אותו כ-PDF.'); };
+const b64 = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.onerror = no; f.readAsDataURL(b); });
+const FORM_URL = 'https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';
+async function send(to, ok) {
+  if (busy || !ok) return; busy = true; $('d1').hidden = false; $('d2').hidden = true; $('mSend').disabled = true; say2('מכינים ושולחים…');
+  try {
+    clearTimeout(pvT); await preview(); const { D, p } = rep, r = await fetch(FORM_URL, { method: 'POST', body: new URLSearchParams({ kind: 'inst-report', name: D.name, phone: $('cPhone').value.trim(), email: to, address: $('cAddr').value.trim(), consent: 'yes', website: $('hp').value, goal: S.goal, summary: D.kpi.map(([a, b]) => `${a}: ${b}`).join(' · '), inputs: D.inputs.map(([a, b]) => `${a}: ${b}`).join(' · '), pdf: await b64(await pagesToPdf(p)) }) }), j = await r.json();
+    if (!j.ok) throw { say: j.say };
+    say2(`הדוח נשלח אל ${to}. אם הוא לא הגיע תוך כמה דקות, בדקו בתיקיית הספאם.`); try { gtag('event', 'generate_lead', { form: 'institution_report' }); } catch {}
+  } catch (x) { $('mSend').disabled = false; say2(x?.say || 'לא קיבלנו אישור שהדוח נשלח. אפשר לשמור אותו כ-PDF, או להתקשר: 02-6447181.'); }
+  busy = false;
+}
+$('mPdf').onclick = async () => { try { clearTimeout(pvT); await preview(); const pdf = await pagesToPdf(rep.p), filename = 'דוח ראשוני - צור מערכות.pdf', a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(pdf), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } catch { say2('הקובץ לא נשמר. נסו שוב.'); } };
+$('form').onsubmit = e => e.preventDefault(); for (const i of FIELDS) $(i).addEventListener(i === 'prof' ? 'change' : 'input', () => run(i !== 'roof' && i !== 'amps'));
+function drawBills() { $('bills').innerHTML = S.bills.map((b, i) => `<div class="bl"><label><span>מתאריך</span><input type="date" id="b${i}from" data-i="${i}" data-k="from" value="${esc(b.from)}"></label><label><span>עד תאריך</span><input type="date" id="b${i}to" data-i="${i}" data-k="to" value="${esc(b.to)}"></label><button type="button" data-del="${i}" aria-label="מחיקת התקופה">×</button><label><span>פסגה${b.tou ? '' : ', אם יש'}</span><input type="number" id="b${i}peak" min="0" data-i="${i}" data-k="peak" value="${+b.peak || ''}"></label><label><span>${b.tou ? 'שפל' : 'סה"כ או שפל'}</span><input type="number" id="b${i}off" min="0" data-i="${i}" data-k="off" value="${+b.off || ''}"></label></div>`).join(''); }
+const good = b => b.from && b.to && b.from <= b.to && b.peak + b.off > 0;
+function useBills() { S.bills.sort((a, b) => a.from < b.from ? -1 : 1); drawBills(); if (S.bills.some(good)) { const keep = S.bills; S.bills = keep.filter(good); S.src = 'bills'; run(true); S.bills = keep; } }
+$('bills').onchange = e => { const { i, k } = e.target.dataset; if (!k) return; const b = S.bills[i]; b[k] = k === 'from' || k === 'to' ? e.target.value : Math.max(0, +e.target.value || 0); if (k === 'peak') b.tou = b.peak > 0; useBills(); };
+$('bills').onclick = e => { const i = e.target.dataset.del; if (i == null) return; S.bills.splice(i, 1); drawBills(); if (S.bills.some(good)) useBills(); else { S.src = 'est'; run(true); } };
+$('addBill').onclick = () => { const l = S.bills.at(-1), f = l?.to ? addDay(l.to, 1) : '2026-01-01'; S.bills.push({ from: f, to: addDay(f, 59), peak: 0, off: 0, tou: false }); drawBills(); };
+$('billFile').onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; $('billBox').hidden = false; const M = []; let n = 0; if (S.src !== 'bills') { S.bills = []; S.bill = {}; }
+  for (const f of fs) { $('billMsg').textContent = `קורא את ${f.name}…`; try {
+    const b = await readBill(f), P = b ? toPeriods(b) : []; if (!P.length) throw new Error('לא מצאנו טבלת צריכה. צריך את עמוד "פירוט החיובים", בדרך כלל עמוד 2.');
+    const fresh = P.filter(p => !S.bills.some(x => x.from <= p.to && x.to >= p.from)); if (fresh.length < P.length) M.push(`${f.name}: תקופה שכבר קיימת לא נוספה.`);
+    S.bills.push(...fresh); n++; S.bill = { mult: Math.max(S.bill.mult || 1, b.mult), demand: Math.max(S.bill.demand || 0, b.demand), fix: S.bill.fix || b.fix, hv: S.bill.hv || b.hv };
+    if (b.amps >= 25) $('amps').value = b.amps; S.tar = b.tariff;
+    if (b.off) M.push(`${f.name}: סכום השורות שונה מהסה"כ שבחשבון. בדקו שלא חסרה שורה.`);
+    if (b.rows.some(r => !r.ok)) M.push(`${f.name}: הקריאות והצריכה לא מתאימות באחת השורות. בדקו מול החשבון.`); if (b.ai) M.push(`${f.name}: נקרא מתמונה. בדקו את המספרים.`);
+  } catch (x) { M.push(`${f.name}: ${x?.code === 'not_granted' ? 'הקריאה מתמונה לא אושרה. אפשר להעלות PDF או להזין ידנית.' : x?.code === 'rate_limited' ? 'יש עומס כרגע. נסו שוב עוד מעט.' : x?.message || 'הקריאה נכשלה.'}`); } }
+  $('billMsg').textContent = [n ? `${n === 1 ? 'נקרא חשבון אחד' : `נקראו ${n} חשבונות`}. אפשר לתקן כאן כל מספר.` : '', ...M].filter(Boolean).join(' '); S.name = ''; S.meta = {};
+  if (n) { useBills(); $('fileTxt').textContent = 'בחירת קובץ, אקסל או CSV'; } else { drawBills(); }
+};
+$('noFile').onclick = () => { S.src = 'est'; S.name = ''; S.meta = {}; $('fileTxt').textContent = 'בחירת קובץ, אקסל או CSV'; run(true); };
+$('file').onchange = async e => { const f = e.target.files[0]; if (!f) return; $('fileTxt').textContent = 'קורא את הקובץ…'; try { const p = parseIec(/\.csv$/i.test(f.name) ? csvRows(await f.text()) : await readXlsxRows(await f.arrayBuffer())); S.days = p.days; S.name = p.name || ''; S.meta = { dup: p.dup, inj: p.inj }; S.src = 'file'; $('fileTxt').textContent = f.name; run(true); } catch (x) { $('fileTxt').textContent = 'בחירת קובץ אחר'; $('dataTxt').innerHTML = `<span class="err">${esc(x.message)}</span>`; } e.target.value = ''; };
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => L && charts(R[S.goal]), 120); });
+async function start(st) {
+  run(true); const upd = f => { drawBills(); if (S.src === 'bills') S.bills = S.bills.filter(good); };
+  if (st?.f) { const { f, ...o } = st; Object.assign(S, o); (o.who || []).forEach((v, k) => $(WHO[k]).value = v); FIELDS.forEach((i, k) => $(i).value = f[k]); upd(); if (S.src === 'bills' ? !S.bills.length : S.src !== 'est' && !S.days) S.src = 'est'; run(true); }
+}
+start();
+}
+</script></body></html>
