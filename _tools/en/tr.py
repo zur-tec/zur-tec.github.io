@@ -390,5 +390,7 @@ T = {
 "דוד חשמל (על שעון שבת)": "Electric water heater (on Shabbat timer)",
 "משאבת מים / מערכת לחץ מים": "Water pump / pressure system",
 "נתב אינטרנט / מצלמות / אזעקה": "Internet router / cameras / alarm",
-"מעל 250 משפחות ומוסדות כבר עובדים עם צור, ב-4 שנות פעילות.": "Over 250 families and institutions already work with Tzur, in 4 years of activity."
+"מעל 250 משפחות ומוסדות כבר עובדים עם צור, ב-4 שנות פעילות.": "Over 250 families and institutions already work with Tzur, in 4 years of activity.",
+"המדריך המלא לחשמל כשר לשבת": "The complete guide to kosher Shabbat power",
+"סרטוני הדרכה": "Training videos (Hebrew)"
 }
