@@ -5,7 +5,7 @@ for w in (200,300,400,500):
     ff+=f"@font-face{{font-family:'Noto Sans Hebrew';font-weight:{w};src:url('/_pdftmp/f/noto-sans-hebrew-hebrew-{w}-normal.woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}}\n"
     ff+=f"@font-face{{font-family:'Noto Sans Hebrew';font-weight:{w};src:url('/_pdftmp/f/noto-sans-hebrew-latin-{w}-normal.woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AA,U+2190-21FF}}\n"
     ff+=f"@font-face{{font-family:'Noto Sans';font-weight:{w};src:url('/_pdftmp/f/noto-sans-hebrew-latin-{w}-normal.woff2')}}\n"
-jobs=[('מרכז-הידע/שש-שאלות-לפני-שקונים-מצבר','six-questions-he.pdf'),('מרכז-הידע/פאנלים-או-עוד-מצבר','panels-or-batteries-he.pdf'),('en/knowledge/six-questions','six-questions-en.pdf'),('en/knowledge/panels-or-batteries','panels-or-batteries-en.pdf')]
+jobs=[('מרכז-הידע/שאלות-שמפילות-מוכרים','knockout-questions-he.pdf'),('en/knowledge/knockout-questions','knockout-questions-en.pdf'),('מרכז-הידע/שש-שאלות-לפני-שקונים-מצבר','six-questions-he.pdf'),('מרכז-הידע/פאנלים-או-עוד-מצבר','panels-or-batteries-he.pdf'),('en/knowledge/six-questions','six-questions-en.pdf'),('en/knowledge/panels-or-batteries','panels-or-batteries-en.pdf')]
 for src,pdf in jobs:
     h=open(src+'/index.html',encoding='utf-8').read().replace('</head>','<style>'+ff+'</style></head>')
     tmp='_pdftmp/'+pdf.replace('.pdf','.html'); open(tmp,'w',encoding='utf-8').write(h)

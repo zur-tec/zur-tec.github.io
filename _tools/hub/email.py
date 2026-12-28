@@ -13,6 +13,19 @@ FONT = "Arial,'Noto Sans Hebrew',sans-serif"
 def convert(body, rtl):
     al = 'right' if rtl else 'left'
     s = BeautifulSoup(body, 'html.parser')
+    for t in s.select('ol.hub-k'):
+        rows=''
+        for i, li in enumerate(t.find_all('li', recursive=False), 1):
+            h=li.find('h3').decode_contents(); why=li.select_one('p.hub-why'); fl=li.select_one('p.hub-flag')
+            wb=why.find('b').extract().decode_contents(); fb=fl.find('b').extract().decode_contents()
+            rows += (f'<div style="border-top:1px solid {LINE};padding:16px 0"><div style="font-size:12px;color:{GOLD}">{i:02d}</div>'
+                     f'<div style="font-size:19px;color:{INK};margin:4px 0 10px;line-height:1.35">{h}</div>'
+                     f'<div style="font-size:12px;color:{GOLD}">{wb}</div><div style="font-size:15px;color:{SOFT};line-height:1.65;margin:2px 0 10px">{why.decode_contents()}</div>'
+                     f'<div style="border-{"right" if rtl else "left"}:3px solid #B03A36;padding:4px 12px"><div style="font-size:12px;color:#B03A36">{fb}</div><div style="font-size:14px;color:{INK}">{fl.decode_contents()}</div></div></div>')
+        t.replace_with(BeautifulSoup(rows, 'html.parser'))
+    for t in s.select('div.hub-score'):
+        cells=''.join(f'<td width="33%" style="vertical-align:top;padding:12px;border:1px solid {LINE}"><div style="font-size:22px;color:{INK}">{d.find("b").decode_contents()}</div><div style="font-size:13px;color:{SOFT}">{d.find("span").decode_contents()}</div></td>' for d in t.find_all('div', recursive=False))
+        t.replace_with(BeautifulSoup(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="6" style="margin:10px 0"><tr>{cells}</tr></table>', 'html.parser'))
     for t in s.select('span.k'):
         t.attrs = {'style': f'display:block;font-size:12px;letter-spacing:1px;color:{GOLD};font-weight:normal;margin-bottom:4px'}
     for t in s.find_all('h2'):
@@ -107,6 +120,8 @@ def mail(A, lg, page_url):
 
 out = os.path.join(HERE, 'email'); os.makedirs(out, exist_ok=True)
 for A, lg, url, name in [
+    (HE.KNOCK, 'he', 'https://zur-tec.com/מרכז-הידע/שאלות-שמפילות-מוכרים/', 'knockout-questions-he'),
+    (EN.KNOCK, 'en', 'https://zur-tec.com/en/knowledge/knockout-questions/', 'knockout-questions-en'),
     (HE.SIX, 'he', 'https://zur-tec.com/מרכז-הידע/שש-שאלות-לפני-שקונים-מצבר/', 'six-questions-he'),
     (HE.PANELS, 'he', 'https://zur-tec.com/מרכז-הידע/פאנלים-או-עוד-מצבר/', 'panels-or-batteries-he'),
     (EN.SIX, 'en', 'https://zur-tec.com/en/knowledge/six-questions/', 'six-questions-en'),

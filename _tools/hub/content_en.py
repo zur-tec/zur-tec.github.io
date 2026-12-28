@@ -133,3 +133,54 @@ PANELS = dict(
     cta_p='Send us your roof size, an electricity bill and a list of the appliances you run on Shabbat.',
     fine='Written by Tzur\'s team of experts. Disclosure: Tzur Systems sells batteries and inverters. All figures are initial estimates for December 2026 and are not a quote; results differ from home to home. You may share this article in full, crediting the source: Tzur Systems.',
 )
+
+KNOCK = dict(
+    slug='knockout-questions',
+    title='What the seller won\'t tell you: 8 questions that sink a bad Shabbat battery',
+    desc='8 insider questions that unserious sellers fail: manufacturer or integrator, white-label "sticker" products, authorized or private importer, cell grade, written warranty and more.',
+    label='The seller test · Tzur Knowledge Center',
+    h1='Your battery may be<br>just a sticker.',
+    lead='8 questions from behind the scenes of the battery world. A serious seller answers them easily and in writing. Others start to stammer. Ask them before you pay, and see who is left standing.',
+    pdf='knockout-questions-en.pdf',
+    body='''
+<p class="hub-short">Most regrets don't come on installation day. They come on the day of the first fault, when you find out what you really bought, and from whom.</p>
+<p>Two quotes can look identical: same capacity, same warranty years, different price. The difference hides in places nobody explains. So here they are.</p>
+<ol class="hub-k">
+<li><h3>Is this battery from a manufacturer, or from an integrator?</h3>
+<p class="hub-why"><b>Why it matters</b>A manufacturer makes its own cells, which store the energy, and its own management system (BMS), which runs them. An integrator buys cells and a BMS from different suppliers and assembles them into a battery. With an integrator, one name can hide several quality levels, depending on which cells were bought that month. There are also what the trade calls "sticker products": a generic battery off a production line, wearing the label of a brand that doesn't actually make anything.</p>
+<p class="hub-flag"><b>Red flag</b>"It's our own brand" or "it's an excellent battery", with no name for the cell maker or the BMS.</p></li>
+<li><h3>Who made the cells, and what grade are they?</h3>
+<p class="hub-why"><b>Why it matters</b>Lithium cells are sold on the world market in grades. Top-grade cells passed all of the maker's tests. Lower-grade cells, or cells of unknown origin, sell cheaply and look the same from the outside. The difference shows up after a year or two, when capacity drops faster than expected.</p>
+<p class="hub-flag"><b>Red flag</b>"Lithium is lithium", or "that's a trade secret".</p></li>
+<li><h3>Is the importer authorized by the manufacturer, or private?</h3>
+<p class="hub-why"><b>Why it matters</b>An authorized importer has an agreement with the manufacturer: the manufacturer backs the warranty, sends spare parts and updates the software. A private importer buys stock wherever it's cheap, with no official link to the maker. So who will honor the warranty, and in how many years? And if he buys an integrator's product, he doesn't always know exactly what to order. For you, it's a pig in a poke.</p>
+<p class="hub-flag"><b>Red flag</b>No letter of authorization from the manufacturer, or "no need, we give the warranty ourselves".</p></li>
+<li><h3>Who gives the warranty, and can I see it in writing before I pay?</h3>
+<p class="hub-why"><b>Why it matters</b>"Five years' warranty" is a sentence. The question is whose: the seller's, the importer's or the manufacturer's, and what it covers. One more thing that's easy to miss: a deal with no invoice and no VAT may be cheaper today, but without a document you have no proof of the deal, and claiming a warranty becomes very hard.</p>
+<p class="hub-flag"><b>Red flag</b>A verbal promise, "we'll sort it out", or a special price "without a receipt".</p></li>
+<li><h3>On the day of a fault, who carries 130 kg down the stairs?</h3>
+<p class="hub-why"><b>Why it matters</b>A 15 kWh battery weighs about 130 kg. "Lab warranty" sometimes means you book an electrician to disconnect it, a porter to carry it down, transport to the lab, and then all of it again in reverse. Even when the repair itself is free, getting there can cost several hundred shekels and leave you without power on Shabbat.</p>
+<p class="hub-flag"><b>Red flag</b>"We send it to the lab", without saying who disconnects it, who transports it and who pays.</p></li>
+<li><h3>What is the exact model code, and is it in the quote?</h3>
+<p class="hub-why"><b>Why it matters</b>The same brand and the same capacity can be two different batteries, with different cells, BMS and warranty terms. Only the exact model code, in the quote and on the warranty certificate, says what you will actually get. When the battery arrives, photograph and keep the serial number: the warranty is claimed by it.</p>
+<p class="hub-flag"><b>Red flag</b>The quote only says "16 kWh battery".</p></li>
+<li><h3>How many usable kWh, not how many are on the label?</h3>
+<p class="hub-why"><b>Why it matters</b>The label shows total capacity. In practice the battery must not be drained completely, so the usable part is smaller, and it differs from model to model. Between two 16 kWh batteries the gap can reach a kWh and a half or more. On a long winter Shabbat, that's the difference between a fridge that runs until havdalah and one that shuts off at noon.</p>
+<p class="hub-flag"><b>Red flag</b>The seller only quotes the number on the label.</p></li>
+<li><h3>Does the battery "talk" to my inverter?</h3>
+<p class="hub-why"><b>Why it matters</b>A good battery connects to the inverter with a communication cable and reports at every moment how much charge is left and at what temperature. That's how the inverter charges and discharges correctly. A battery that isn't on the inverter's compatibility list works "blind", by voltage only. The system runs, but less precisely, and sometimes the battery turns out to empty early or never fully charge.</p>
+<p class="hub-flag"><b>Red flag</b>"It works with any inverter".</p></li>
+</ol>
+<h2><span class="k">Your score</span>How many clear answers did you get?</h2>
+<div class="hub-score">
+<div><b>8 of 8</b><span>A serious seller. Now you can compare prices.</span></div>
+<div><b>5 to 7</b><span>Ask for what's missing in writing, before you pay.</span></div>
+<div><b>Under 5</b><span>Don't rush. This is the time to keep looking.</span></div>
+</div>
+<p>At Tzur we answer all eight questions, in writing, before you pay. We work only with authorized importers and leading manufacturers.</p>
+''',
+    cta_h='Ask us.',
+    cta_p='Send us the questions, or a quote you received, and we\'ll answer each one in writing.',
+    fine='Written by Tzur\'s team of experts. Disclosure: Tzur Systems sells batteries and inverters. This is general information and does not refer to any specific company or brand. The binding details are those in the manufacturer\'s documents, the quote and the warranty certificate. You may share this guide in full, crediting the source: Tzur Systems.',
+)
+INDEX['cards'].insert(0, ('The seller test', 'Your battery may be just a sticker', '8 behind-the-scenes questions that unserious sellers fail. Ask before you pay.', 'knockout-questions', 'Read'))

@@ -70,7 +70,7 @@ def head(lg, title, desc, url):
 <link rel="stylesheet" href="/assets/zur.css?v=1">
 <link rel="stylesheet" href="/assets/extra.css?v=2">
 {l['extra_css']}
-<link rel="stylesheet" href="/assets/hub.css?v=2">
+<link rel="stylesheet" href="/assets/hub.css?v=3">
 {GA}
 </head>
 <body>
@@ -119,7 +119,7 @@ def write(url, html):
     open(path, 'w', encoding='utf-8').write(html)
     print('wrote', url)
 
-pairs = [(HE.INDEX, EN.INDEX, index), (HE.SIX, EN.SIX, article), (HE.PANELS, EN.PANELS, article)]
+pairs = [(HE.INDEX, EN.INDEX, index), (HE.KNOCK, EN.KNOCK, article), (HE.SIX, EN.SIX, article), (HE.PANELS, EN.PANELS, article)]
 for he, en, fn in pairs:
     he_url = L['he']['base'] + (he['slug'] + '/' if fn is article else '')
     en_url = L['en']['base'] + (en['slug'] + '/' if fn is article else '')
