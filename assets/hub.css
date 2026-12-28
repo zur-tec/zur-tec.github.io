@@ -60,6 +60,8 @@
   html,body{background:#fff !important;color:#111214 !important}
   header.top,footer.foot,.hub-draft,.no-print,.hub-cta .btns{display:none !important}
   .print-only{display:block}
+  .wm{position:fixed;top:0;left:0;right:0;bottom:0;display:flex !important;align-items:center;justify-content:center;pointer-events:none;z-index:9}
+  .wm img{width:78%;transform:rotate(-30deg)}
   .print-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #E6C992;padding-bottom:10px;margin-bottom:18px}
   .print-head img{height:34px}
   .print-head span{font-size:10pt;color:#3A3C41}

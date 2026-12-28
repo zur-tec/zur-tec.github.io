@@ -70,7 +70,7 @@ def head(lg, title, desc, url):
 <link rel="stylesheet" href="/assets/zur.css?v=1">
 <link rel="stylesheet" href="/assets/extra.css?v=2">
 {l['extra_css']}
-<link rel="stylesheet" href="/assets/hub.css?v=3">
+<link rel="stylesheet" href="/assets/hub.css?v=4">
 {GA}
 </head>
 <body>
@@ -79,7 +79,7 @@ def head(lg, title, desc, url):
 def shell(lg, url, other, title, desc, main):
     l = L[lg]
     draft = f'<div class="hub-draft">{l["draft"]}</div>\n' if DRAFT else ''
-    printhead = f'<div class="print-only print-head"><img src="/assets/hub/logo-print.png" alt="צור מערכות"><span>{l["bsd"]}</span></div>'
+    printhead = '<div class="print-only wm" aria-hidden="true"><img src="/assets/hub/watermark.png" alt=""></div>' + f'<div class="print-only print-head"><img src="/assets/hub/logo-print.png" alt="צור מערכות"><span>{l["bsd"]}</span></div>'
     return (head(lg, title, desc, url) + draft + l['header'].format(other=other) +
             f'\n<main>\n{printhead}\n{main}\n</main>\n' + l['footer'] +
             '\n<script src="/assets/motion.js?v=1"></script>\n</body>\n</html>\n')
