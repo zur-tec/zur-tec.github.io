@@ -5,7 +5,7 @@ import os, sys, re
 from bs4 import BeautifulSoup
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import content_he as HE, content_en as EN
+import content_he as HE, content_en as EN, more_he as MHE, more_en as MEN
 
 GOLD = '#8A6238'; INK = '#111214'; SOFT = '#3A3C41'; LINE = '#E2E2DF'
 FONT = "Arial,'Noto Sans Hebrew',sans-serif"
@@ -125,6 +125,7 @@ for A, lg, url, name in [
     (HE.SIX, 'he', 'https://zur-tec.com/מרכז-הידע/שש-שאלות-לפני-שקונים-מצבר/', 'six-questions-he'),
     (HE.PANELS, 'he', 'https://zur-tec.com/מרכז-הידע/פאנלים-או-עוד-מצבר/', 'panels-or-batteries-he'),
     (EN.SIX, 'en', 'https://zur-tec.com/en/knowledge/six-questions/', 'six-questions-en'),
-    (EN.PANELS, 'en', 'https://zur-tec.com/en/knowledge/panels-or-batteries/', 'panels-or-batteries-en')]:
+    (EN.PANELS, 'en', 'https://zur-tec.com/en/knowledge/panels-or-batteries/', 'panels-or-batteries-en')] + \
+    [x for h, e in zip(MHE.ARTICLES, MEN.ARTICLES) for x in ((h, 'he', 'https://zur-tec.com/מרכז-הידע/' + h['slug'] + '/', h['pdf'][:-4]), (e, 'en', 'https://zur-tec.com/en/knowledge/' + e['slug'] + '/', e['pdf'][:-4]))]:
     open(os.path.join(out, name + '.html'), 'w', encoding='utf-8').write(mail(A, lg, url))
     print(name)

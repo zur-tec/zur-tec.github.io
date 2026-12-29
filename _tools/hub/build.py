@@ -7,7 +7,7 @@ import os, sys, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-import content_he as HE, content_en as EN
+import content_he as HE, content_en as EN, more_he as MHE, more_en as MEN
 
 DRAFT = True
 GA = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
@@ -70,7 +70,7 @@ def head(lg, title, desc, url):
 <link rel="stylesheet" href="/assets/zur.css?v=1">
 <link rel="stylesheet" href="/assets/extra.css?v=2">
 {l['extra_css']}
-<link rel="stylesheet" href="/assets/hub.css?v=4">
+<link rel="stylesheet" href="/assets/hub.css?v=5">
 {GA}
 </head>
 <body>
@@ -80,9 +80,22 @@ def shell(lg, url, other, title, desc, main):
     l = L[lg]
     draft = f'<div class="hub-draft">{l["draft"]}</div>\n' if DRAFT else ''
     printhead = '<div class="print-only wm" aria-hidden="true"><img src="/assets/hub/watermark.png" alt=""></div>' + f'<div class="print-only print-head"><img src="/assets/hub/logo-print.png" alt="צור מערכות"><span>{l["bsd"]}</span></div>'
-    return (head(lg, title, desc, url) + draft + l['header'].format(other=other) +
+    hdr = l['header'].format(other=other)
+    if not DRAFT:  # אחרי האישור: מרכז הידע גם בתפריט של דפי המרכז
+        hdr = hdr.replace('<a href="/עונים-כהלכה/">עונים כהלכה</a>', '<a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/מרכז-הידע/">מרכז הידע</a>').replace('<a href="/en/faq/">Q&A</a>', '<a href="/en/faq/">Q&A</a><a href="/en/knowledge/">Knowledge</a>')
+    return (head(lg, title, desc, url) + draft + hdr +
             f'\n<main>\n{printhead}\n{main}\n</main>\n' + l['footer'] +
             '\n<script src="/assets/motion.js?v=1"></script>\n</body>\n</html>\n')
+
+RW = {'he': ('המשך קריאה', 'כל המאמרים', 'לקריאה ←'), 'en': ('Keep reading', 'All articles', 'Read →')}
+def related(lg, A):
+    pool = (HE.KNOCK, HE.SIX, HE.PANELS) + tuple(MHE.ARTICLES) if lg == 'he' else (EN.KNOCK, EN.SIX, EN.PANELS) + tuple(MEN.ARTICLES)
+    slugs = [x['slug'] for x in pool]
+    i = slugs.index(A['slug'])
+    picks = [pool[(i + k) % len(pool)] for k in (1, 2, 3)]
+    l = L[lg]; h, allx, go = RW[lg]
+    cards = ''.join(f'<a class="hub-card" href="{l["base"]}{x["slug"]}/"><span class="t">{x["label"].split(" · ")[0]}</span><h3>{x["title"]}</h3><span class="go">{go}</span></a>' for x in picks)
+    return f'<div class="hub-related no-print"><h2><span class="k">{h}</span><a href="{l["base"]}">{allx}</a></h2><div class="hub-cards">{cards}</div></div>'
 
 def article(lg, A, other):
     l = L[lg]
@@ -93,6 +106,7 @@ def article(lg, A, other):
 <div class="hub-meta no-print"><a href="/assets/hub/{A['pdf']}" download>{l['pdf']}</a><a href="{l['base']}">{l['back']}</a><span>{l['share']}</span></div></section>
 <section class="hub-wrap hub-body">
 {A['body']}
+{related(lg, A)}
 <div class="hub-cta"><h2>{A['cta_h']}</h2><p>{A['cta_p']}</p>
 <div class="btns" style="justify-content:center"><a class="btn btn-p" href="{l['contact']}">{l['contact_btn']}</a><a class="btn" href="mailto:office@zur-tec.com">office@zur-tec.com</a><a class="btn" href="tel:026447181" style="direction:ltr">02.644.71.81</a></div>
 <p class="print-only" style="margin:8px 0 0;direction:ltr">office@zur-tec.com · 02.644.71.81 · zur-tec.com</p></div>
@@ -107,10 +121,13 @@ def index(lg, I, other):
     for t, h, p, href, go in I['cards']:
         href = href if href.startswith('/') else l['base'] + href + '/'
         cards += f'<a class="hub-card rv" href="{href}"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{go} ←</span></a>' if lg == 'he' else f'<a class="hub-card rv" href="{href}"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{go} →</span></a>'
+    arrow = '←' if lg == 'he' else '→'
+    more = ''.join(f'<a class="hub-card rv" href="{l["base"]}{slug}/"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{I["go"]} {arrow}</span></a>' for t, h, p, slug in I['more'])
     main = f'''<section class="page-head wrap"><p class="label">{I['label']}</p>
 <h1 class="hero-title" style="font-size:clamp(48px,7vw,96px);margin-top:14px">{I['h1']}</h1>
 <p class="lead" style="margin-top:20px;max-width:720px">{I['lead']}</p></section>
-<section class="sec wrap"><div class="hub-cards">{cards}</div></section>'''
+<section class="sec wrap"><div class="hub-cards">{cards}</div></section>
+<section class="sec wrap" style="margin-top:40px"><p class="label">{I['more_label']}</p><h2 class="h2" style="margin-top:10px">{I['more_h']}</h2><div class="hub-cards">{more}</div></section>'''
     return url, shell(lg, url, other, I['title'], I['desc'], main)
 
 def write(url, html):
@@ -119,7 +136,9 @@ def write(url, html):
     open(path, 'w', encoding='utf-8').write(html)
     print('wrote', url)
 
-pairs = [(HE.INDEX, EN.INDEX, index), (HE.KNOCK, EN.KNOCK, article), (HE.SIX, EN.SIX, article), (HE.PANELS, EN.PANELS, article)]
+HE.INDEX.update(more=MHE.CARDS, more_label='מאמרי יסוד', more_h='להבין לעומק, נושא אחד בכל פעם.', go='לקריאה')
+EN.INDEX.update(more=MEN.CARDS, more_label='Foundation articles', more_h='Go deeper, one topic at a time.', go='Read')
+pairs = [(HE.INDEX, EN.INDEX, index), (HE.KNOCK, EN.KNOCK, article), (HE.SIX, EN.SIX, article), (HE.PANELS, EN.PANELS, article)] + [(h, e, article) for h, e in zip(MHE.ARTICLES, MEN.ARTICLES)]
 for he, en, fn in pairs:
     he_url = L['he']['base'] + (he['slug'] + '/' if fn is article else '')
     en_url = L['en']['base'] + (en['slug'] + '/' if fn is article else '')

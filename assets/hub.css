@@ -103,3 +103,10 @@
 .hub-score span{color:#A9ABB0;font-size:15px}
 @media(max-width:760px){.hub-score{grid-template-columns:1fr}}
 @media print{.hub-k>li{border-top-color:#D9D9D6;padding:12pt 0;break-inside:avoid}.hub-k>li>h3{color:#111214;font-size:15pt}.hub-k>li>h3::before{color:#8A6238}.hub-why b{color:#8A6238}.hub-flag{color:#111214;border-color:#B03A36}.hub-flag b{color:#B03A36}.hub-score{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.hub-score>div{border-color:#D9D9D6;padding:10pt}.hub-score b{color:#111214;font-size:22pt}.hub-score span{color:#3A3C41}}
+.hub-related{margin:60px 0 0}
+.hub-related h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hub-related h2 a{font-size:15px;font-weight:400}
+.hub-related .hub-cards{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.hub-related .hub-card h3{font-size:19px}
+.hub-body .hub-items>div[id]{scroll-margin-top:90px}
+@media(max-width:760px){.hub-related .hub-cards{grid-template-columns:1fr}}
