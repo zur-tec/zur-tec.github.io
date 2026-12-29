@@ -39,6 +39,8 @@ T = {
 "מתקינים מוסמכים בכל הארץ, וליווי עד שהמערכת עובדת.": "Certified installers across Israel, with dedicated support until your system is fully operational.",
 "עלינו": "About us",
 "כל האפשרויות. מחיר גלוי.": "Every option. Transparent pricing.",
+"מערכת לשבת החל מ-11,400 ₪": "Shabbat systems from ₪11,400",
+"מצבר ליתיום אחד וממיר 6 קילוואט, כולל מע״מ. הובלה והתקנה בתשלום נפרד, והמחיר הסופי נקבע לפי הצריכה שלכם.": "One lithium battery and a 6 kW inverter, VAT included. Delivery and installation are charged separately, and the final price depends on your needs.",
 "מוגן מים": "Water-resistant",
 "מצבר ליתיום BSL": "BSL lithium battery",
 "מפרט בעברית · אחריות יצרן": "Full specifications · Manufacturer's warranty",

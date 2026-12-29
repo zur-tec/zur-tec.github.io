@@ -10,6 +10,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, HERE)
 import more_he as MHE, more_en as MEN, content_he as HE, content_en as EN
 DRY = '--dry' in sys.argv
+# אותה רשימה כמו PUBLIC ב-build.py: מפנים רק לדפים פתוחים. כשפותחים הכול: PUBLIC = None
+PUBLIC = {'שאלות-שמפילות-מוכרים', 'שש-שאלות-לפני-שקונים-מצבר', 'פאנלים-או-עוד-מצבר', 'knockout-questions', 'six-questions', 'panels-or-batteries'}
+def pick(pool, slugs):
+    if PUBLIC is None: return slugs
+    a = [s for s in slugs if s in PUBLIC]
+    return (a + [x['slug'] for x in pool if x['slug'] in PUBLIC and x['slug'] not in a])[:3]
 MARK = '<!--hub-->'
 
 def by(pool, slug):
@@ -42,7 +48,7 @@ def strip(lg, slugs):
     k, h, allx, go = (('מרכז הידע', 'להבין לעומק, לפני שמחליטים.', 'לכל מרכז הידע ←', 'לקריאה ←') if lg == 'he'
                       else ('Knowledge Center', 'Understand it before you decide.', 'All of the Knowledge Center →', 'Read →'))
     cards = ''.join(f'<a class="hub-card rv" href="{base}{x["slug"]}/"><span class="t">{x["label"].split(" · ")[0]}</span><h3>{x["title"]}</h3><span class="go">{go}</span></a>'
-                    for x in (by(pool, s) for s in slugs))
+                    for x in (by(pool, s) for s in pick(pool, slugs)))
     return (f'{MARK}<link rel="stylesheet" href="/assets/hub.css?v=5"><section class="sec wrap hub-promo"><p class="label">{k}</p>'
             f'<h2 class="h2" style="margin-top:10px">{h}</h2><div class="hub-cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">{cards}</div>'
             f'<p style="margin-top:22px"><a href="{base}" style="color:#E6C992">{allx}</a></p></section>\n')

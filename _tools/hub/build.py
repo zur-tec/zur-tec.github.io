@@ -9,7 +9,14 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import content_he as HE, content_en as EN, more_he as MHE, more_en as MEN
 
-DRAFT = True
+DRAFT = True    # ברירת המחדל לכל דף שלא נמצא ב-PUBLIC
+# 29.12.2026: אבשי אישר לפתוח לציבור את הדף הראשי ואת שלושת המאמרים. שאר הדפים נסתרים עד אישור.
+# לפתוח עוד מאמר: להוסיף כאן את שמו בעברית ובאנגלית, להריץ build.py, promote.py ולעדכן את sitemap.xml
+PUBLIC = {'', 'שאלות-שמפילות-מוכרים', 'שש-שאלות-לפני-שקונים-מצבר', 'פאנלים-או-עוד-מצבר',
+          'knockout-questions', 'six-questions', 'panels-or-batteries'}
+def is_draft(url):
+    slug = url.replace('/מרכז-הידע/', '').replace('/en/knowledge/', '').strip('/')
+    return DRAFT and slug not in PUBLIC
 GA = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-KL8H0EVW8V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KL8H0EVW8V');</script>'''
 
@@ -50,7 +57,7 @@ L = {
 
 def head(lg, title, desc, url):
     l = L[lg]
-    robots = '<meta name="robots" content="noindex,nofollow">\n' if DRAFT else ''
+    robots = '<meta name="robots" content="noindex,nofollow">\n' if is_draft(url) else ''
     return f'''<!doctype html>
 <html lang="{l['lang']}" dir="{l['dir']}">
 <head>
@@ -78,10 +85,10 @@ def head(lg, title, desc, url):
 
 def shell(lg, url, other, title, desc, main):
     l = L[lg]
-    draft = f'<div class="hub-draft">{l["draft"]}</div>\n' if DRAFT else ''
+    draft = f'<div class="hub-draft">{l["draft"]}</div>\n' if is_draft(url) else ''
     printhead = '<div class="print-only wm" aria-hidden="true"><img src="/assets/hub/watermark.png" alt=""></div>' + f'<div class="print-only print-head"><img src="/assets/hub/logo-print.png" alt="צור מערכות"><span>{l["bsd"]}</span></div>'
     hdr = l['header'].format(other=other)
-    if not DRAFT:  # אחרי האישור: מרכז הידע גם בתפריט של דפי המרכז
+    if not is_draft(url):  # אחרי האישור: מרכז הידע גם בתפריט של דפי המרכז
         hdr = hdr.replace('<a href="/עונים-כהלכה/">עונים כהלכה</a>', '<a href="/עונים-כהלכה/">עונים כהלכה</a><a href="/מרכז-הידע/">מרכז הידע</a>').replace('<a href="/en/faq/">Q&A</a>', '<a href="/en/faq/">Q&A</a><a href="/en/knowledge/">Knowledge</a>')
     return (head(lg, title, desc, url) + draft + hdr +
             f'\n<main>\n{printhead}\n{main}\n</main>\n' + l['footer'] +
@@ -90,9 +97,10 @@ def shell(lg, url, other, title, desc, main):
 RW = {'he': ('המשך קריאה', 'כל המאמרים', 'לקריאה ←'), 'en': ('Keep reading', 'All articles', 'Read →')}
 def related(lg, A):
     pool = (HE.KNOCK, HE.SIX, HE.PANELS) + tuple(MHE.ARTICLES) if lg == 'he' else (EN.KNOCK, EN.SIX, EN.PANELS) + tuple(MEN.ARTICLES)
+    if A['slug'] in PUBLIC: pool = tuple(x for x in pool if x['slug'] in PUBLIC)   # דף פתוח לא מפנה לדף נסתר
     slugs = [x['slug'] for x in pool]
     i = slugs.index(A['slug'])
-    picks = [pool[(i + k) % len(pool)] for k in (1, 2, 3)]
+    picks = [pool[(i + k) % len(pool)] for k in range(1, min(4, len(pool)))]
     l = L[lg]; h, allx, go = RW[lg]
     cards = ''.join(f'<a class="hub-card" href="{l["base"]}{x["slug"]}/"><span class="t">{x["label"].split(" · ")[0]}</span><h3>{x["title"]}</h3><span class="go">{go}</span></a>' for x in picks)
     return f'<div class="hub-related no-print"><h2><span class="k">{h}</span><a href="{l["base"]}">{allx}</a></h2><div class="hub-cards">{cards}</div></div>'
@@ -122,12 +130,13 @@ def index(lg, I, other):
         href = href if href.startswith('/') else l['base'] + href + '/'
         cards += f'<a class="hub-card rv" href="{href}"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{go} ←</span></a>' if lg == 'he' else f'<a class="hub-card rv" href="{href}"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{go} →</span></a>'
     arrow = '←' if lg == 'he' else '→'
-    more = ''.join(f'<a class="hub-card rv" href="{l["base"]}{slug}/"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{I["go"]} {arrow}</span></a>' for t, h, p, slug in I['more'])
+    more = ''.join(f'<a class="hub-card rv" href="{l["base"]}{slug}/"><span class="t">{t}</span><h3>{h}</h3><p>{p}</p><span class="go">{I["go"]} {arrow}</span></a>' for t, h, p, slug in I['more'] if slug in PUBLIC or not DRAFT)
+    more_sec = f'<section class="sec wrap" style="margin-top:40px"><p class="label">{I["more_label"]}</p><h2 class="h2" style="margin-top:10px">{I["more_h"]}</h2><div class="hub-cards">{more}</div></section>' if more else ''
     main = f'''<section class="page-head wrap"><p class="label">{I['label']}</p>
 <h1 class="hero-title" style="font-size:clamp(48px,7vw,96px);margin-top:14px">{I['h1']}</h1>
 <p class="lead" style="margin-top:20px;max-width:720px">{I['lead']}</p></section>
 <section class="sec wrap"><div class="hub-cards">{cards}</div></section>
-<section class="sec wrap" style="margin-top:40px"><p class="label">{I['more_label']}</p><h2 class="h2" style="margin-top:10px">{I['more_h']}</h2><div class="hub-cards">{more}</div></section>'''
+{more_sec}'''
     return url, shell(lg, url, other, I['title'], I['desc'], main)
 
 def write(url, html):

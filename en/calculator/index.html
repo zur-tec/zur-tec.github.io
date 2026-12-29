@@ -24,24 +24,38 @@
 <link rel="stylesheet" href="/assets/en.css?v=4">
 <link rel="alternate" hreflang="he" href="https://zur-tec.com/מחשבון/">
 <link rel="alternate" hreflang="en" href="https://zur-tec.com/en/calculator/">
+<style>
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.steps li{border-top:1px solid var(--gold);padding-top:18px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+.steps .n{font-size:52px;line-height:1;font-weight:200;color:var(--gold)}
+.steps b{display:block;font-size:22px;font-weight:400;line-height:1.3}
+.steps span.d{display:block;font-size:16px;color:var(--soft);line-height:1.5}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:16px;margin-top:32px}.steps li{padding-top:14px}.steps .n{font-size:40px;min-width:32px}}
+.calc table:not(.adv) th:nth-child(5),.calc table:not(.adv) td:nth-child(5){display:none}
+.advnote{margin:18px 0 0;font-size:15px;color:var(--muted);max-width:760px}
+.advbtn{background:none;border:0;padding:6px 0;margin-top:14px;font:inherit;font-size:15px;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.advbtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/en/"><img src="/assets/symbol.svg" alt=""><span>Tzur</span></a>
-<nav class="nav" aria-label="Main navigation"><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/" aria-current="page">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/" aria-current="page">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/knowledge/">Knowledge</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></nav>
 <a class="lang" href="/en/calculator/" hreflang="en" lang="en">EN</a>
 <a class="lang" href="/מחשבון/" hreflang="he">עברית</a>
 <a class="phone" href="tel:026447181">02.644.71.81</a>
-<details class="menu"><summary>Menu</summary><div class="menu-list"><a href="/en/">Home</a><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="tel:026447181" style="color:#E6C992">02.644.71.81</a></div></details>
+<details class="menu"><summary>Menu</summary><div class="menu-list"><a href="/en/">Home</a><a href="/en/batteries/">Batteries</a><a href="/en/solar/">Solar Systems</a><a href="/en/calculator/">Calculator</a><a href="/en/faq/">Q&A</a><a href="/en/knowledge/">Knowledge</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="tel:026447181" style="color:#E6C992">02.644.71.81</a></div></details>
 </div></header>
 <main>
 
 <section class="page-head wrap"><p class="label">Simple calculations</p><h1 class="hero-title" style="font-size:clamp(44px,6.5vw,88px);margin-top:14px">How much electricity do you<br>need for Shabbat?</h1>
-<p class="lead">Select the appliances you use on Shabbat. Your refrigerator, freezer and lighting are already listed. Add or remove appliances as needed.</p></section>
+<p class="lead">Select the appliances you use on Shabbat. Your refrigerator, freezer and lighting are already listed. Add or remove appliances as needed.</p>
+<ol class="steps" aria-label="How it works"><li><span class="n" aria-hidden="true">1</span><div><b>Select</b><span class="d">what runs in your home on Shabbat</span></div></li><li><span class="n" aria-hidden="true">2</span><div><b>Set</b><span class="d">how many hours each appliance runs</span></div></li><li><span class="n" aria-hidden="true">3</span><div><b>See</b><span class="d">which system fits your home</span></div></li></ol></section>
 <section class="wrap calc" style="padding-top:56px">
-<div class="box" style="padding:32px"><div class="tablewrap"><table>
+<div class="box" style="padding:32px"><div class="tablewrap"><table id="ctable">
 <thead><tr><th style="min-width:200px">Appliance</th><th>Qty</th><th>Power (W)</th><th>Hours on Shabbat</th><th>Duty cycle (%)</th><th>kWh</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table></div>
+<p class="advnote">Refrigerators, freezers, air conditioners and heaters cycle on and off. The calculator already accounts for this.</p><button class="advbtn" type="button" id="advbtn" aria-expanded="false" aria-controls="ctable">Advanced settings</button><p class="advnote" id="advtext" hidden style="margin-top:8px">“Duty cycle” is the share of time an appliance actually draws power. For example, 45% for a refrigerator means its motor runs a little less than half the time. If you are not sure, keep the existing value.</p>
 <div class="btns" style="margin-top:20px"><button class="btn" type="button" id="add">+ Add appliance</button><button class="btn" type="button" id="reset">Start over</button></div></div>
 <div class="result" aria-live="polite">
 <div class="card"><p class="label">Shabbat energy consumption</p><div class="big" id="kwh">0 <small>kWh</small></div><p class="muted" style="font-size:14px">Includes a 20% safety margin for battery discharge</p></div>
@@ -51,7 +65,7 @@
 <div class="btns" style="justify-content:center"><a class="btn btn-p" id="send" href="/en/contact/">Request a personalized quote</a><a class="btn" href="tel:026447181">Speak to an advisor</a></div>
 </section>
 <script>
-var DEV={"LED light bulb": [15, 100, 26], "LED tube lighting": [18, 100, 26], "Recessed LED spotlight": [7, 100, 26], "LED strip / indirect lighting (per meter)": [10, 100, 26], "Night light": [5, 100, 26], "Small round ceiling light": [40, 100, 26], "Medium round ceiling light": [50, 100, 26], "Large round ceiling light": [60, 100, 26], "Large decorative LED light fixture": [100, 100, 26], "Standard refrigerator": [150, 45, 26], "Large refrigerator (4-door / extra large)": [250, 50, 26], "Small / office refrigerator": [90, 50, 26], "Large freezer": [150, 40, 26], "Small freezer (drawers)": [120, 50, 26], "Shabbat hot plate, small (2 pots)": [200, 100, 26], "Shabbat hot plate (4 pots)": [400, 100, 26], "Shabbat hot plate (6 pots)": [600, 100, 26], "Hot water urn, 40 cups – 50W": [50, 100, 26], "Hot water urn, 40 cups – 60W": [60, 100, 26], "Hot water urn, 40 cups – 80W": [80, 100, 26], "Hot water urn, 40 cups – 100W": [100, 100, 26], "Large hot water urn (40 cups)": [150, 100, 26], "Electric slow cooker for cholent": [200, 80, 26], "Air conditioner 1 HP": [745, 65, 26], "Air conditioner 1.25 HP": [930, 65, 26], "Air conditioner 1.5 HP": [1200, 65, 26], "Air conditioner 2 HP": [1500, 65, 26], "Air conditioner 2.5 HP": [1900, 65, 26], "Air conditioner 3 HP": [2300, 65, 26], "Air conditioner 3.5 HP": [2600, 65, 26], "Air conditioner 4 HP": [3000, 65, 26], "Air conditioner 4.5 HP": [3400, 65, 26], "Ducted air conditioner": [4500, 65, 26], "Fan": [55, 100, 26], "Ceiling fan": [75, 100, 26], "Small fan heater": [1000, 60, 26], "Space heater / oil radiator": [2000, 50, 26], "Electric water heater (on Shabbat timer)": [3000, 100, 2], "Water pump / pressure system": [750, 100, 2], "Internet router / cameras / alarm": [15, 100, 26]};
+var DEV={"LED light bulb": [15, 100, 26], "LED tube lighting": [18, 100, 26], "Recessed LED spotlight": [7, 100, 26], "LED strip / indirect lighting (per meter)": [10, 100, 26], "Night light": [5, 100, 26], "Small round ceiling light": [40, 100, 26], "Medium round ceiling light": [50, 100, 26], "Large round ceiling light": [60, 100, 26], "Large decorative LED light fixture": [100, 100, 26], "Standard refrigerator": [150, 45, 26], "Large refrigerator (4-door / extra large)": [250, 50, 26], "Small / office refrigerator": [90, 50, 26], "Large freezer": [150, 40, 26], "Small freezer (drawers)": [120, 50, 26], "Shabbat hot plate, small (2 pots)": [200, 100, 26], "Shabbat hot plate (4 pots)": [400, 100, 26], "Shabbat hot plate (6 pots)": [600, 100, 26], "Hot water urn, 40 cups – 50W": [50, 100, 26], "Hot water urn, 40 cups – 60W": [60, 100, 26], "Hot water urn, 40 cups – 80W": [80, 100, 26], "Hot water urn, 40 cups – 100W": [100, 100, 26], "Large hot water urn (40 cups)": [150, 100, 26], "Electric slow cooker for cholent": [200, 80, 26], "Air conditioner 1 HP": [745, 65, 26], "Air conditioner 1.25 HP": [930, 65, 26], "Air conditioner 1.5 HP": [1200, 65, 26], "Air conditioner 2 HP": [1500, 65, 26], "Air conditioner 2.5 HP": [1900, 65, 26], "Air conditioner 3 HP": [2300, 65, 26], "Air conditioner 3.5 HP": [2600, 65, 26], "Air conditioner 4 HP": [3000, 65, 26], "Air conditioner 4.5 HP": [3400, 65, 26], "Ducted air conditioner": [4500, 65, 26], "Fan": [55, 100, 26], "Ceiling fan": [75, 100, 26], "Small fan heater": [1000, 60, 26], "Space heater / oil radiator": [2000, 75, 26], "Electric water heater (on Shabbat timer)": [3000, 100, 2], "Water pump / pressure system": [750, 100, 2], "Internet router / cameras / alarm": [15, 100, 26]};
 var rows=document.getElementById('rows');
 function opt(sel){var o='<option value="">Other appliance</option>';for(var k in DEV)o+='<option'+(k===sel?' selected':'')+'>'+k+'</option>';return o;}
 function add(name){var d=DEV[name]||[0,100,10];var tr=document.createElement('tr');
@@ -67,12 +81,14 @@ var m='I used the calculator on your site: Shabbat consumption about '+need.toFi
 document.getElementById('send').href='/en/contact/?m='+encodeURIComponent(m);}
 function start(){rows.innerHTML='';add('Standard refrigerator');add('Large freezer');add('LED light bulb');}
 document.getElementById('add').onclick=function(){add('');};document.getElementById('reset').onclick=start;start();
+document.getElementById('advbtn').onclick=function(){var on=document.getElementById('ctable').classList.toggle('adv');document.getElementById('advtext').hidden=!on;this.setAttribute('aria-expanded',on);this.textContent=on?'Close advanced settings':'Advanced settings';};
 </script>
 </main>
+<!--hub--><link rel="stylesheet" href="/assets/hub.css?v=5"><section class="sec wrap hub-promo"><p class="label">Knowledge Center</p><h2 class="h2" style="margin-top:10px">Understand it before you decide.</h2><div class="hub-cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><a class="hub-card rv" href="/en/knowledge/knockout-questions/"><span class="t">The seller test</span><h3>What the seller won't tell you: 8 questions that sink a bad Shabbat battery</h3><span class="go">Read →</span></a><a class="hub-card rv" href="/en/knowledge/six-questions/"><span class="t">Short guide</span><h3>Six questions before you buy a Shabbat battery</h3><span class="go">Read →</span></a><a class="hub-card rv" href="/en/knowledge/panels-or-batteries/"><span class="t">Article</span><h3>Solar panels or another battery: which pays off?</h3><span class="go">Read →</span></a></div><p style="margin-top:22px"><a href="/en/knowledge/" style="color:#E6C992">All of the Knowledge Center →</a></p></section>
 <footer class="foot"><div class="wrap">
 <a href="/en/"><img src="/assets/logo.svg" alt="Tzur Advanced Electrical Systems"></a>
 <div class="info">Tzur Advanced Electrical Systems Ltd.<br>67 Midbar Sinai St., Jerusalem<br>Already a Tzur customer? For technical support, call 02.644.71.81 and press 9.</div>
-<div class="info" style="direction:ltr;text-align:left"><a class="tel" href="tel:026447181">02.644.71.81</a><br><a href="mailto:office@zur-tec.com">office@zur-tec.com</a></div>
+<div class="info" style="direction:ltr;text-align:left"><a class="tel" href="tel:026447181">02.644.71.81</a><br><a href="mailto:office@zur-tec.com">office@zur-tec.com</a><br><a href="/en/knowledge/">Tzur Knowledge Center</a></div>
 </div></footer>
 <script src="/assets/motion.js?v=1"></script>
 </body>
