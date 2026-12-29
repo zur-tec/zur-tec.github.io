@@ -5,13 +5,13 @@
     python3 _tools/hub/promote.py --dry    (רק מראה מה ישתנה)
 להריץ שוב אחרי כל בנייה מחדש של האתר האנגלי (_tools/en/build.py), כי היא דורסת את הדפים. ההרצה בטוחה לחזרה: מה שכבר הוכנס לא נכנס פעמיים.
 """
-import os, sys, glob
+import os, sys, glob, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import more_he as MHE, more_en as MEN, content_he as HE, content_en as EN
 DRY = '--dry' in sys.argv
 # אותה רשימה כמו PUBLIC ב-build.py: מפנים רק לדפים פתוחים. כשפותחים הכול: PUBLIC = None
-PUBLIC = {'שאלות-שמפילות-מוכרים', 'שש-שאלות-לפני-שקונים-מצבר', 'פאנלים-או-עוד-מצבר', 'knockout-questions', 'six-questions', 'panels-or-batteries'}
+PUBLIC = None  # 29.12.2026: כל מרכז הידע פתוח
 def pick(pool, slugs):
     if PUBLIC is None: return slugs
     a = [s for s in slugs if s in PUBLIC]
@@ -73,11 +73,12 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=T
         if l == lg and 'מרכז הידע של צור</a>' not in s and 'Tzur Knowledge Center</a>' not in s:
             s = s.replace(a, b, 1)
     pages = HE_PAGES if lg == 'he' else EN_PAGES
-    if rel in pages and MARK not in s:
+    if rel in pages:
+        s = re.sub(re.escape(MARK) + r'.*?</section>\n', '', s, flags=re.S)
         s = s.replace('<footer class="foot">', strip(lg, pages[rel]) + '<footer class="foot">', 1)
     if s != o:
         changed += 1
-        print(('ישתנה: ' if DRY else 'עודכן: ') + rel, '(+פס)' if MARK in s and MARK not in o else '')
+        print(('ישתנה: ' if DRY else 'עודכן: ') + rel, '(פס)' if rel in pages else '')
         if not DRY:
             open(path, 'w', encoding='utf-8').write(s)
 print('סה"כ', changed, 'דפים')

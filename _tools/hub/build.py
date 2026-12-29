@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import content_he as HE, content_en as EN, more_he as MHE, more_en as MEN
 
-DRAFT = True    # ברירת המחדל לכל דף שלא נמצא ב-PUBLIC
+DRAFT = False   # 29.12.2026: אבשי אישר לפרסם לציבור גם את 11 המאמרים החדשים – כל מרכז הידע פתוח
 # 29.12.2026: אבשי אישר לפתוח לציבור את הדף הראשי ואת שלושת המאמרים. שאר הדפים נסתרים עד אישור.
 # לפתוח עוד מאמר: להוסיף כאן את שמו בעברית ובאנגלית, להריץ build.py, promote.py ולעדכן את sitemap.xml
 PUBLIC = {'', 'שאלות-שמפילות-מוכרים', 'שש-שאלות-לפני-שקונים-מצבר', 'פאנלים-או-עוד-מצבר',
@@ -97,7 +97,7 @@ def shell(lg, url, other, title, desc, main):
 RW = {'he': ('המשך קריאה', 'כל המאמרים', 'לקריאה ←'), 'en': ('Keep reading', 'All articles', 'Read →')}
 def related(lg, A):
     pool = (HE.KNOCK, HE.SIX, HE.PANELS) + tuple(MHE.ARTICLES) if lg == 'he' else (EN.KNOCK, EN.SIX, EN.PANELS) + tuple(MEN.ARTICLES)
-    if A['slug'] in PUBLIC: pool = tuple(x for x in pool if x['slug'] in PUBLIC)   # דף פתוח לא מפנה לדף נסתר
+    if DRAFT and A['slug'] in PUBLIC: pool = tuple(x for x in pool if x['slug'] in PUBLIC)   # דף פתוח לא מפנה לדף נסתר
     slugs = [x['slug'] for x in pool]
     i = slugs.index(A['slug'])
     picks = [pool[(i + k) % len(pool)] for k in range(1, min(4, len(pool)))]
