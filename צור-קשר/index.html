@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="he" href="https://zur-tec.com/צור-קשר/">
 <link rel="alternate" hreflang="en" href="https://zur-tec.com/en/contact/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "צור מערכות חשמל מתקדמות", "alternateName": ["צור מערכות", "Tzur Systems"], "description": "צור מערכות חשמל מתקדמות מירושלים מתכננת ומתקינה מערכות אגירת חשמל כשר לשבת ומערכות סולאריות לבתים ולמוסדות בכל הארץ.", "url": "https://zur-tec.com/", "logo": "https://zur-tec.com/assets/logo.svg", "telephone": "+972-2-644-7181", "email": "office@zur-tec.com", "address": {"@type": "PostalAddress", "streetAddress": "מדבר סיני 67", "addressLocality": "ירושלים", "addressCountry": "IL"}, "areaServed": {"@type": "Country", "name": "ישראל"}, "knowsAbout": ["חשמל כשר לשבת", "מערכות אגירה", "מצברי ליתיום", "ממירים היברידיים", "מערכות סולאריות"]}</script>
+<style>.form,.form label{min-width:0;grid-template-columns:minmax(0,1fr)}.form select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -42,16 +43,17 @@
 <label>שם<input name="name" required autocomplete="name"></label>
 <label>טלפון<input name="phone" type="tel" required autocomplete="tel" dir="ltr" style="text-align:right"></label>
 <label>אימייל<input name="email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></label>
+<label>מתי תרצו שהמערכת תהיה אצלכם?<select name="when" id="when"><option value="">בחרו (לא חובה)</option><option>דחוף לי, אשמח לקדימות בטיפול</option><option>בחודש הקרוב</option><option>בחודשים הקרובים</option><option>רק מבררים בינתיים</option></select><small style="font-size:13px;line-height:1.5">מועד האספקה הסופי נקבע לפי המלאי, ויימסר לכם בשיחה.</small></label>
 <label>איך שמעתם עלינו?<select name="source"><option value="">בחרו (לא חובה)</option><option>חיפוש בגוגל</option><option>ChatGPT או צ'אט אחר</option><option>מודעה בעיתון</option><option>המלצה של חבר או משפחה</option><option>לקוח קיים של צור</option><option>אחר</option></select></label>
 <label>הודעה<textarea name="message" id="msg"></textarea></label>
-<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none" aria-hidden="true">
 <button class="btn btn-p" type="submit" id="sendbtn">שלחו</button>
 <p id="formerr" class="muted" style="display:none;font-size:14px">משהו השתבש. אפשר להתקשר: 02.644.71.81</p>
 </form>
 </section>
 <script>var FORM_URL='https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
 var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='שולח...';
-fetch(FORM_URL,{method:'POST',mode:'no-cors',body:(function(){var d=new FormData(f);if(d.get('source'))d.set('message',(d.get('message')||'')+'\n\nאיך שמעו עלינו: '+d.get('source'));return new URLSearchParams(d);})()}).then(function(){location.href='/תודה/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='שלחו';});});})();</script>
+fetch(FORM_URL,{method:'POST',mode:'no-cors',body:(function(){var d=new FormData(f);if(d.get('source'))d.set('message',(d.get('message')||'')+'\n\nאיך שמעו עלינו: '+d.get('source'));return new URLSearchParams(d);})()}).then(function(){location.href='/תודה/'+(f.when.selectedIndex===1?'?u=1':'');}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='שלחו';});});})();</script>
 </main>
 <footer class="foot"><div class="wrap">
 <a href="/"><img src="/assets/logo.svg" alt="צור מערכות חשמל מתקדמות"></a>

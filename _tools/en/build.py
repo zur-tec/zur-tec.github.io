@@ -20,11 +20,15 @@ def translate(h):
           ("' <small>קוט״ש</small>'", "' <small>kWh</small>'"), ("' <small>וואט</small>'", "' <small>W</small>'")]
     for a, b in JS: h = h.replace(a, b)
     OPT = [('בחרו (לא חובה)','Select (optional)'),('חיפוש בגוגל','Google search'),("ChatGPT או צ'אט אחר",'ChatGPT or another AI chat'),
-           ('מודעה בעיתון','Newspaper ad'),('המלצה של חבר או משפחה','Recommendation from friends or family'),('לקוח קיים של צור','Existing Tzur customer'),('אחר','Other')]
+           ('מודעה בעיתון','Newspaper ad'),('המלצה של חבר או משפחה','Recommendation from friends or family'),('לקוח קיים של צור','Existing Tzur customer'),('אחר','Other'),
+           ('דחוף לי, אשמח לקדימות בטיפול','It\'s urgent. Please prioritize my request'),('בחודש הקרוב','Within the next month'),('בחודשים הקרובים','In the coming months'),('רק מבררים בינתיים','Just exploring for now')]
     for he_, en_ in OPT:
         if he_.startswith('בחרו'): h = h.replace('<option value="">'+he_+'</option>', '<option value="">'+en_+'</option>')
         else: h = h.replace('<option>'+he_+'</option>', '<option value="'+he_+'">'+en_+'</option>')
     h = h.replace('איך שמעתם עלינו?', 'How did you hear about us?')
+    h = h.replace('מתי תרצו שהמערכת תהיה אצלכם?', 'When would you like your system?')
+    h = h.replace('מועד האספקה הסופי נקבע לפי המלאי, ויימסר לכם בשיחה.', "The final delivery date depends on stock. We'll confirm it when we call.")
+    h = h.replace('קיבלנו את הפרטים, וסימנו שדחוף לכם. אתם מקבלים קדימות, ויועץ יחזור אליכם בהקדם האפשרי.', "We\\'ve received your details and marked your request as urgent. You have priority, and an advisor will call you as soon as possible.")
     h = h.replace("d.get('source'));return", "d.get('source'));d.set('message',(d.get('message')||'')+'\\n\\nשפת האתר: אנגלית');return")
     PROTECT = ["איך שמעו עלינו: ", "שפת האתר: אנגלית"] + [x for x,_ in OPT[1:]]
     h = re.sub(r'מזגן (\d(?:\.\d+)?) (?:כח סוס|כ״ס)', r'Air conditioner \1 HP', h)

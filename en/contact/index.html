@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/assets/en.css?v=4">
 <link rel="alternate" hreflang="he" href="https://zur-tec.com/צור-קשר/">
 <link rel="alternate" hreflang="en" href="https://zur-tec.com/en/contact/">
+<style>.form,.form label{min-width:0;grid-template-columns:minmax(0,1fr)}.form select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -46,16 +47,17 @@
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Phone<input name="phone" type="tel" required autocomplete="tel" dir="ltr"></label>
 <label>Email<input name="email" type="email" autocomplete="email" dir="ltr"></label>
+<label>When would you like your system?<select name="when" id="when"><option value="">Select (optional)</option><option value="דחוף לי, אשמח לקדימות בטיפול">It's urgent. Please prioritize my request</option><option value="בחודש הקרוב">Within the next month</option><option value="בחודשים הקרובים">In the coming months</option><option value="רק מבררים בינתיים">Just exploring for now</option></select><small style="font-size:13px;line-height:1.5">The final delivery date depends on stock. We'll confirm it when we call.</small></label>
 <label>How did you hear about us?<select name="source"><option value="">Select (optional)</option><option value="חיפוש בגוגל">Google search</option><option value="ChatGPT או צ'אט אחר">ChatGPT or another AI chat</option><option value="מודעה בעיתון">Newspaper ad</option><option value="המלצה של חבר או משפחה">Recommendation from friends or family</option><option value="לקוח קיים של צור">Existing Tzur customer</option><option value="אחר">Other</option></select></label>
 <label>Message<textarea name="message" id="msg"></textarea></label>
-<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none" aria-hidden="true">
 <button class="btn btn-p" type="submit" id="sendbtn">Send</button>
 <p id="formerr" class="muted" style="display:none;font-size:14px">Something went wrong. Please call us at 02.644.71.81.</p>
 </form>
 </section>
 <script>var FORM_URL='https://script.google.com/macros/s/AKfycbzhuM3KwoAiYueaRuwlIc0iA8L4qsSRdsd4UNsKlsx_L2vbfrEf4X0bB49S1EVVNzRW4A/exec';(function(){var p=new URLSearchParams(location.search).get('m');if(p)document.getElementById('msg').value=p;
 var f=document.getElementById('lead');f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;var b=document.getElementById('sendbtn');b.disabled=true;b.textContent='Sending...';
-fetch(FORM_URL,{method:'POST',mode:'no-cors',body:(function(){var d=new FormData(f);if(d.get('source'))d.set('message',(d.get('message')||'')+'\n\nאיך שמעו עלינו: '+d.get('source'));d.set('message',(d.get('message')||'')+'\n\nשפת האתר: אנגלית');return new URLSearchParams(d);})()}).then(function(){location.href='/en/thanks/';}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='Send';});});})();</script>
+fetch(FORM_URL,{method:'POST',mode:'no-cors',body:(function(){var d=new FormData(f);if(d.get('source'))d.set('message',(d.get('message')||'')+'\n\nאיך שמעו עלינו: '+d.get('source'));d.set('message',(d.get('message')||'')+'\n\nשפת האתר: אנגלית');return new URLSearchParams(d);})()}).then(function(){location.href='/en/thanks/'+(f.when.selectedIndex===1?'?u=1':'');}).catch(function(){document.getElementById('formerr').style.display='block';b.disabled=false;b.textContent='Send';});});})();</script>
 </main>
 <footer class="foot"><div class="wrap">
 <a href="/en/"><img src="/assets/logo.svg" alt="Tzur Advanced Electrical Systems"></a>
